@@ -1,0 +1,553 @@
+<title>QCM Bloc 3 — CP8·CP9·CP10 (Guide Formateur)</title>
+<style>
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1413; --surface: #101c1b; --surface-2: #16211f;
+      --ink: #e7eeec; --ink-soft: #9fb0ac; --line: #24332f;
+      --accent: #3fc2b9; --accent-ink: #bff3ee; --accent-dim: #1c3a38;
+      --success: #4fbe7b; --success-dim: #16302170;
+      --danger: #e2685d; --danger-dim: #3a1c1970;
+      --warning: #e0ac55; --warning-dim: #3a2f1670; --shadow: 0 12px 32px -16px rgba(0,0,0,.55);
+    }
+  }
+  :root {
+    --bg: #f3f6f4; --surface: #ffffff; --surface-2: #e9edeb;
+    --ink: #142221; --ink-soft: #526460; --line: #d9e1de;
+    --accent: #0e7c86; --accent-ink: #063c42; --accent-dim: #dcefee;
+    --success: #2e8b57; --success-dim: #e3f3e8;
+    --danger: #c1443b; --danger-dim: #fbe7e5;
+    --warning: #a3701f; --warning-dim: #f7ecda; --shadow: 0 12px 32px -18px rgba(20,40,38,.28);
+    --font-mono: ui-monospace, "Cascadia Code", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    --font-sans: "Segoe UI", "Segoe UI Variable", "Helvetica Neue", Arial, sans-serif;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1413; --surface: #101c1b; --surface-2: #16211f;
+    --ink: #e7eeec; --ink-soft: #9fb0ac; --line: #24332f;
+    --accent: #3fc2b9; --accent-ink: #bff3ee; --accent-dim: #1c3a38;
+    --success: #4fbe7b; --success-dim: #16302170;
+    --danger: #e2685d; --danger-dim: #3a1c1970;
+    --warning: #e0ac55; --warning-dim: #3a2f1670; --shadow: 0 12px 32px -16px rgba(0,0,0,.55);
+  }
+  :root[data-theme="light"] {
+    --bg: #f3f6f4; --surface: #ffffff; --surface-2: #e9edeb;
+    --ink: #142221; --ink-soft: #526460; --line: #d9e1de;
+    --accent: #0e7c86; --accent-ink: #063c42; --accent-dim: #dcefee;
+    --success: #2e8b57; --success-dim: #e3f3e8;
+    --danger: #c1443b; --danger-dim: #fbe7e5;
+    --warning: #a3701f; --warning-dim: #f7ecda; --shadow: 0 12px 32px -18px rgba(20,40,38,.28);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink); font-family: var(--font-sans);
+    line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 80px; }
+
+  .topbar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding-top: 6px; padding-bottom: 10px; }
+  .linkbar { height: 6px; border-radius: 4px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--line); }
+  .linkbar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-ink)); transition: width .35s ease; }
+  .topmeta { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); letter-spacing: .02em; }
+
+  .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  h1 { font-size: clamp(24px, 4vw, 32px); line-height: 1.15; margin: 0 0 12px; text-wrap: balance; letter-spacing: -.01em; }
+  h2 { font-size: 19px; margin: 0 0 10px; text-wrap: balance; }
+  p { color: var(--ink-soft); margin: 0 0 14px; }
+  strong { color: var(--ink); }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; box-shadow: var(--shadow); }
+  .grid4 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 22px; }
+  @media (max-width: 620px) { .grid4 { grid-template-columns: 1fr; } }
+  .comp-tile { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--surface-2); }
+  .comp-tile .tag { font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: .05em; }
+  .comp-tile .name { font-size: 13.5px; margin-top: 3px; color: var(--ink); }
+
+  button.primary {
+    font-family: var(--font-mono); font-size: 14px; letter-spacing: .02em; cursor: pointer;
+    background: var(--accent); color: var(--surface); border: none; border-radius: 9px;
+    padding: 13px 22px; box-shadow: var(--shadow);
+  }
+  button.primary:hover { filter: brightness(1.06); }
+  button.primary:focus-visible, button.ghost:focus-visible, .opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button.ghost {
+    font-family: var(--font-mono); font-size: 13px; cursor: pointer; background: transparent;
+    color: var(--ink-soft); border: 1px solid var(--line); border-radius: 9px; padding: 11px 18px;
+  }
+  button.ghost:hover { color: var(--ink); border-color: var(--ink-soft); }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  .btnrow { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; padding: 4px 9px; border-radius: 100px; border: 1px solid var(--line); color: var(--ink-soft); background: var(--surface-2); text-transform: uppercase; }
+
+  .qhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .qnum { font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .qtext { font-size: 17px; color: var(--ink); margin: 0 0 8px; text-wrap: balance; }
+  .qhint { font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin: 0 0 14px; text-transform: uppercase; letter-spacing: .05em; min-height: 14px; }
+
+  .opt { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px; margin-bottom: 9px; cursor: pointer; font-family: var(--font-sans); font-size: 14.5px; color: var(--ink); transition: border-color .15s, background .15s; }
+  .opt:hover { border-color: var(--accent); }
+  .opt .letter { font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 5px; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; flex: none; margin-top: 1px; }
+  .opt.selected { border-color: var(--accent); background: var(--accent-dim); }
+  .opt.correct { border-color: var(--success); background: var(--success-dim); }
+  .opt.incorrect { border-color: var(--danger); background: var(--danger-dim); }
+  .opt.missed { border-color: var(--warning); background: var(--warning-dim); }
+  .opt.correct .letter { border-color: var(--success); color: var(--success); }
+  .opt.incorrect .letter { border-color: var(--danger); color: var(--danger); }
+  .opt.missed .letter { border-color: var(--warning); color: var(--warning); }
+  .opt.disabled { cursor: default; }
+
+  .explain { display: none; margin-top: 4px; padding: 13px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); font-size: 13.5px; color: var(--ink-soft); }
+  .explain.show { display: block; }
+  .explain b { color: var(--ink); }
+  .explain .src { display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--accent); }
+
+  .scorewrap { display: flex; align-items: center; gap: 22px; margin-bottom: 20px; flex-wrap: wrap; }
+  .scoregauge { position: relative; width: 128px; height: 128px; flex: none; }
+  .scoregauge svg { transform: rotate(-90deg); }
+  .scoregauge .num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--font-mono); }
+  .scoregauge .num .val { font-size: 26px; font-variant-numeric: tabular-nums; }
+  .scoregauge .num .max { font-size: 11px; color: var(--ink-soft); }
+  .level-badge { font-family: var(--font-mono); font-size: 13px; letter-spacing: .02em; padding: 5px 11px; border-radius: 100px; display: inline-block; margin-bottom: 6px; }
+
+  .barrow { display: grid; grid-template-columns: 150px 1fr 48px; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .barrow .lbl { font-size: 13px; color: var(--ink); }
+  .barrow .track { height: 9px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .barrow .fill { height: 100%; border-radius: 6px; }
+  .barrow .pct { font-family: var(--font-mono); font-size: 12px; text-align: right; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+  .col2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0; }
+  @media (max-width: 560px) { .col2 { grid-template-columns: 1fr; } }
+  .verdict-box { border-radius: 12px; padding: 16px 17px; border: 1px solid var(--line); }
+  .verdict-box.good { background: var(--success-dim); border-color: var(--success); }
+  .verdict-box.bad { background: var(--danger-dim); border-color: var(--danger); }
+  .verdict-box .vt { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+  .verdict-box.good .vt { color: var(--success); }
+  .verdict-box.bad .vt { color: var(--danger); }
+  .verdict-box ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink); }
+  .verdict-box li { margin-bottom: 4px; }
+
+  .reviewfilters { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 16px; }
+  .filterbtn { font-family: var(--font-mono); font-size: 12px; padding: 7px 12px; border-radius: 100px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-soft); cursor: pointer; }
+  .filterbtn.active { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+
+  .reviewitem { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; background: var(--surface-2); }
+  .reviewitem.wrong { border-left: 3px solid var(--danger); }
+  .reviewitem.right { border-left: 3px solid var(--success); }
+  .reviewitem .rtop { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .reviewitem .rq { font-size: 14px; color: var(--ink); margin-bottom: 6px; }
+  .reviewitem .ryour { font-size: 13px; margin-bottom: 3px; }
+  .reviewitem .rcorrect { font-size: 13px; color: var(--success); margin-bottom: 6px; }
+  .reviewitem .rexp { font-size: 13px; color: var(--ink-soft); }
+  .reviewitem .rsrc { font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin-top: 4px; }
+
+  footer.note { margin-top: 26px; font-size: 12px; color: var(--ink-soft); font-family: var(--font-mono); }
+  .hidden { display: none !important; }
+</style>
+
+<div class="wrap">
+  <div class="topbar hidden" id="topbar">
+    <div class="linkbar"><span id="progressFill" style="width:0%"></span></div>
+    <div class="topmeta">
+      <span id="progressText">Question 0/61</span>
+      <span id="scoreLiveText">Score provisoire : 0</span>
+    </div>
+  </div>
+
+  <section id="screenIntro">
+    <p class="eyebrow">TP-01352 · Millésime 02 · Guide formateur REAC/RE</p>
+    <h1>QCM Bloc 3 — Participer à la gestion<br>de la cybersécurité</h1>
+    <p>Construit à partir du <strong>Guide de révision stagiaire Bloc 3</strong> (1355 paragraphes, lu intégralement). Le guide le rappelle : « le vocabulaire seul ne suffit pas. Une réponse de niveau AIS doit relier un risque à un actif, une menace, une vulnérabilité, une mesure de sécurité, une preuve de contrôle et un résultat mesurable. » Les questions couvrent les 3 compétences, y compris les fiches réflexes de réponse à incident.</p>
+
+    <div class="card">
+      <h2>Répartition par compétence</h2>
+      <div class="grid4">
+        <div class="comp-tile"><div class="tag">CP8</div><div class="name">Mesurer et analyser le niveau de sécurité</div></div>
+        <div class="comp-tile"><div class="tag">CP9</div><div class="name">Élaborer et mettre en œuvre la PSSI</div></div>
+        <div class="comp-tile"><div class="tag">CP10</div><div class="name">Détecter et traiter les incidents</div></div>
+      </div>
+      <p id="introCount">Chargement…</p>
+      <p style="margin-bottom:0">Une seule bonne réponse par question, sauf mention « plusieurs réponses possibles » — pas de retour en arrière.</p>
+      <div class="btnrow">
+        <button class="primary" id="startBtn">Commencer le QCM →</button>
+      </div>
+    </div>
+    <footer class="note">Source unique : AIS_Bloc3_Guide_revision_stagiaire.docx (REAC/RE, TP-01352, millésime 2023).</footer>
+  </section>
+
+  <section id="screenQuiz" class="hidden">
+    <div class="card">
+      <div class="qhead">
+        <span class="chip" id="compChip">CP8</span>
+        <span class="qnum" id="qNumLabel">Q1</span>
+      </div>
+      <p class="qtext" id="qText"></p>
+      <p class="qhint" id="qHint"></p>
+      <div id="optsWrap"></div>
+      <div class="explain" id="explainBox"></div>
+      <div class="btnrow">
+        <button class="primary hidden" id="validateBtn" disabled>Valider ma réponse</button>
+        <button class="primary" id="nextBtn" disabled>Question suivante →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenResults" class="hidden">
+    <p class="eyebrow">Résultat</p>
+    <h1 id="resultsTitle">Bilan de votre passage blanc</h1>
+
+    <div class="card">
+      <div class="scorewrap">
+        <div class="scoregauge">
+          <svg width="128" height="128" viewBox="0 0 128 128">
+            <circle cx="64" cy="64" r="54" fill="none" stroke="var(--surface-2)" stroke-width="12"/>
+            <circle id="gaugeCircle" cx="64" cy="64" r="54" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="339" stroke-dashoffset="339"/>
+          </svg>
+          <div class="num"><span class="val" id="scoreVal">0</span><span class="max" id="scoreMax">/ 0</span></div>
+        </div>
+        <div>
+          <span class="level-badge" id="levelBadge">—</span>
+          <p id="levelDesc" style="margin:0; max-width:420px;"></p>
+        </div>
+      </div>
+
+      <h2>Score par compétence</h2>
+      <div id="compBars"></div>
+
+      <div class="col2">
+        <div class="verdict-box good">
+          <div class="vt">Points forts</div>
+          <ul id="strengthsList"></ul>
+        </div>
+        <div class="verdict-box bad">
+          <div class="vt">Points à consolider</div>
+          <ul id="weaknessesList"></ul>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:30px;">Corrigé détaillé</h2>
+    <div class="reviewfilters" id="reviewFilters">
+      <button class="filterbtn active" data-f="all">Toutes</button>
+      <button class="filterbtn" data-f="wrong">Erreurs</button>
+      <button class="filterbtn" data-f="CP8">CP8</button>
+      <button class="filterbtn" data-f="CP9">CP9</button>
+      <button class="filterbtn" data-f="CP10">CP10</button>
+    </div>
+    <div id="reviewList"></div>
+
+    <div class="btnrow">
+      <button class="ghost" id="restartBtn">Recommencer un passage</button>
+    </div>
+    <footer class="note">Auto-évaluation générée localement dans votre navigateur — aucune donnée n'est envoyée.</footer>
+  </section>
+</div>
+
+<script>
+const COMP_NAMES = {
+  CP8: "Mesurer et analyser le niveau de sécurité",
+  CP9: "Élaborer et mettre en œuvre la PSSI",
+  CP10: "Détecter et traiter les incidents"
+};
+
+const QUESTIONS = [
+{comp:"CP8", q:"Une vulnérabilité critique est identifiée sur un serveur, mais il est isolé sur un réseau sans accès externe, avec des mesures compensatoires en place. Le guide considère-t-il qu'une vulnérabilité constitue automatiquement un risque critique ?", opts:["Non : le contexte compte (actif concerné, exposition, droits, exploitabilité, mesures compensatoires, impact métier et probabilité réelle)", "Oui, toute vulnérabilité technique critique doit systématiquement être traitée en priorité absolue, sans exception", "Non, car seules les vulnérabilités présentes dans la base CVE comptent réellement", "Oui, mais uniquement si un correctif officiel existe déjà"], correct:0, exp:"Le guide est explicite : « Une vulnérabilité n'est pas automatiquement un risque critique. Le contexte compte. » L'exposition, les droits, l'exploitabilité réelle et les mesures compensatoires doivent être évalués avant de conclure à un risque critique.", srcLabel:"cf. 1.1 — Vocabulaire fondamental du risque"},
+{comp:"CP8", q:"Pourquoi le guide déconseille-t-il une formulation de scénario de risque telle que « risque de piratage » ?", opts:["Parce qu'elle est trop vague : un scénario utile décrit une chaîne cohérente et vérifiable (actif, source, vulnérabilité, chemin d'attaque, événement redouté, impact, mesures existantes)", "Parce que le mot « piratage » est interdit dans les rapports officiels", "Parce qu'un scénario de risque ne doit jamais mentionner d'attaquant", "Parce que cette formulation ne peut concerner que des risques informatiques, jamais organisationnels"], correct:0, exp:"Un scénario de risque exploitable relie précisément un actif essentiel, une source de risque, une vulnérabilité, un chemin d'attaque, un événement redouté, un impact et les mesures existantes — une formulation vague ne permet ni analyse ni traitement priorisé.", srcLabel:"cf. 1.2 — Construire un scénario de risque"},
+{comp:"CP8", q:"Dans la démarche d'analyse de risques du guide, que faut-il faire après avoir identifié les sources de risque, menaces, vulnérabilités et scénarios possibles ?", opts:["Évaluer les impacts, la vraisemblance, les mesures existantes et le risque résiduel", "Rédiger immédiatement le plan de remédiation sans évaluation préalable", "Clôturer directement l'analyse de risques", "Supprimer tous les actifs jugés vulnérables"], correct:0, exp:"La démarche en 7 étapes du guide place l'évaluation (impact, vraisemblance, mesures existantes, risque résiduel) juste après l'identification des scénarios, avant la décision de traitement (réduire/éviter/transférer/accepter).", srcLabel:"cf. 1.3 — Démarche d'analyse de risques"},
+{comp:"CP8", q:"D'après la matrice de criticité du guide, à quel niveau correspond un impact « Majeur » (niveau 3) combiné à une vraisemblance « Possible » (niveau 2) ?", opts:["Élevé", "Modéré", "Critique", "Faible"], correct:0, exp:"La matrice du guide place l'intersection Impact « Majeur » (ligne 3) × Vraisemblance « Possible » (colonne 2) au niveau « Élevé » — à ne pas confondre avec « Modéré » (Majeur × Faible) ou « Critique » (Majeur × Très probable).", srcLabel:"cf. 1.4 — Matrice de criticité"},
+{comp:"CP8", q:"Que doit-on obtenir impérativement par écrit avant de réaliser un scan intrusif, un test d'exploitation ou une collecte sensible dans le cadre d'un audit de sécurité ?", opts:["Une autorisation formelle", "Un rapport CVSS de référence", "Une attestation d'assurance cyber", "Un accès administrateur permanent"], correct:0, exp:"Le guide alerte : un scan ou test d'intrusion réalisé sans autorisation formelle peut perturber la production et engager des responsabilités. Le périmètre et les techniques autorisées doivent être écrits avant toute action.", srcLabel:"cf. 1.5 — Préparer un audit de sécurité / ATTENTION"},
+{comp:"CP8", q:"Dans une lettre de mission d'audit, quelle rubrique précise les scans, revues de configuration, tests d'intrusion ou ingénierie sociale explicitement autorisés (ou exclus) ?", opts:["Techniques autorisées", "Contexte et commanditaire", "Responsabilités", "Gestion des données"], correct:0, exp:"La rubrique « Techniques autorisées » liste précisément les types d'actions permises (scan, revue de config, pentest, ingénierie sociale) ou les exclusions explicites — distincte de la rubrique « Méthode » qui couvre référentiels, outils et profondeur.", srcLabel:"cf. 1.6 — Contenu d'une lettre de mission"},
+{comp:"CP8", q:"Quel type d'audit fournit très peu d'informations préalables, simule une vision externe et mesure l'exposition réelle, au risque de manquer des faiblesses internes ?", opts:["Black box", "White box", "Grey box", "Audit de configuration"], correct:0, exp:"Le black box reproduit la vision d'un attaquant externe sans information préalable : il mesure l'exposition réelle mais peut manquer des faiblesses internes et consommer du temps de découverte — à l'opposé du white box qui dispose de l'architecture, des comptes et des configurations.", srcLabel:"cf. 1.7 — Types d'audit et niveaux de connaissance"},
+{comp:"CP8", q:"Un scanner de vulnérabilités signale automatiquement une faille sur un serveur. Le guide considère-t-il ce signalement comme suffisant pour conclure à un risque réel ?", opts:["Non : un scanner signale une possibilité ; la validation humaine détermine si l'élément existe réellement, s'il est exploitable dans le contexte, quel actif est touché et quelle priorité lui attribuer", "Oui, tout résultat de scanner doit être traité immédiatement comme un incident confirmé", "Non, car les scanners de vulnérabilités ne produisent jamais de faux positifs", "Oui, à condition que le scanner soit un produit commercial reconnu"], correct:0, exp:"Le MÉMO du guide distingue clairement le signalement automatique (scan de vulnérabilités) de la validation humaine qui seule détermine la réalité, l'exploitabilité, l'actif concerné et la priorité — le scan de vulnérabilités n'est pas un test d'intrusion validé.", srcLabel:"cf. 1.8 — Audit de configuration, scan de vulnérabilités et test d'intrusion"},
+{comp:"CP8", q:"Une vulnérabilité affiche un score CVSS élevé. Cela signifie-t-il automatiquement qu'elle doit être traitée en priorité maximale dans un système d'information donné ?", opts:["Non : un score CVSS élevé ne signifie pas automatiquement une priorité maximale dans chaque SI ; il doit être combiné au contexte métier (valeur de l'actif, impact, dépendances, mesures existantes)", "Oui, le score CVSS constitue à lui seul le critère unique et suffisant de priorisation", "Non, car le score CVSS ne concerne que les vulnérabilités réseau, jamais applicatives", "Oui, mais uniquement si la vulnérabilité possède également un identifiant CWE"], correct:0, exp:"Le guide précise que le CVSS décrit la sévérité technique, mais qu'un score élevé doit être combiné au contexte métier (valeur de l'actif, impact, dépendances, mesures existantes) pour déterminer la priorité réelle — le CVE, lui, ne fournit qu'un identifiant, pas le risque métier.", srcLabel:"cf. 1.9 — CVE, CWE, CVSS et contexte métier"},
+{comp:"CP8", q:"Quel outil ou quelle source est spécifiquement associé, dans le guide, à l'audit de systèmes Linux (SSH, sudo, services, permissions, mises à jour, pare-feu, logs) ?", opts:["Lynis", "Greenbone/OpenVAS", "PowerShell", "Nmap"], correct:0, exp:"Le guide associe Lynis (avec scripts, gestionnaire de paquets, journaux) aux contrôles Linux ; Greenbone/OpenVAS et Nessus ciblent les vulnérabilités, PowerShell les systèmes Windows, et Nmap la découverte réseau.", srcLabel:"cf. 1.10 — Outils et contrôles utiles"},
+{comp:"CP8", q:"Sous Linux, à quoi sert la commande `find / -xdev -perm -4000 -type f` mentionnée dans le guide ?", opts:["Inventorier les exécutables SUID sur le système de fichiers local", "Lister les correctifs de sécurité installés", "Afficher les membres du groupe administrateurs", "Calculer une empreinte d'intégrité d'un fichier"], correct:0, exp:"Cette commande recherche les fichiers exécutables portant le bit SUID (permission 4000), souvent utilisés pour l'élévation de privilèges — un point de contrôle défensif classique lors d'un audit Linux.", srcLabel:"cf. 1.11 — Commandes défensives de collecte et de vérification"},
+{comp:"CP8", q:"Avant de conclure qu'un résultat de scan est un vrai positif, quelle est la première étape recommandée par le guide pour valider un résultat et gérer les faux positifs ?", opts:["Identifier précisément l'actif, l'adresse, le service, la version et la date du contrôle", "Corriger immédiatement la vulnérabilité sans vérification supplémentaire", "Supprimer l'alerte du système de suivi", "Informer directement la direction avant toute analyse technique"], correct:0, exp:"La démarche en 7 étapes du guide commence par l'identification précise de l'actif et du contexte du contrôle, avant de vérifier la qualité de la détection, comparer à une source fiable, reproduire le constat et documenter le résultat.", srcLabel:"cf. 1.12 — Valider un résultat et gérer les faux positifs"},
+{comp:"CP8", q:"Parmi les critères de priorisation des corrections du guide, lequel correspond à la question « la faiblesse facilite-t-elle l'élévation de privilèges, la persistance ou le mouvement latéral ? »", opts:["Propagation", "Exposition", "Détection", "Délai et risque du correctif"], correct:0, exp:"Le critère « Propagation » évalue si une faiblesse facilite l'élévation de privilèges, la persistance ou le mouvement latéral — distinct de l'exposition (accessibilité depuis Internet) ou de la détection (rapidité de repérage d'une exploitation).", srcLabel:"cf. 1.13 — Prioriser les corrections"},
+{comp:"CP8", type:"multi", q:"Selon la structure de rapport de contrôle recommandée par le guide, quels éléments doivent figurer dans les constats détaillés ?", opts:["La preuve associée au constat", "L'actif concerné", "Le risque, l'impact et la criticité", "Une recommandation exploitable", "Le nom personnel de l'auditeur en gras sur chaque page", "Une déclaration générique « sécuriser le serveur » sans détail"], correct:[0,1,2,3], exp:"Le guide détaille les constats attendus : preuve, actif, risque, impact, criticité et recommandation. Le POINT JURY précise explicitement qu'une recommandation du type « sécuriser le serveur » n'est pas suffisante — elle doit décrire l'action, la priorité, le responsable, le délai et la méthode de validation.", srcLabel:"cf. 1.14 — Structure d'un rapport de contrôle"},
+{comp:"CP8", q:"En évaluant le rapport remis par un prestataire d'audit, pourquoi est-il important que les faux positifs et les limites du contrôle soient clairement indiqués ?", opts:["Parce qu'un rapport sans mention des limites et des faux positifs ne permet pas d'évaluer la fiabilité réelle des constats ni de distinguer ce qui a été vérifié de ce qui reste incertain", "Parce que la loi interdit tout rapport d'audit contenant des faux positifs", "Parce que les faux positifs n'ont aucune importance dans un rapport professionnel", "Parce que cela permet uniquement de réduire la facture du prestataire"], correct:0, exp:"La checklist d'évaluation d'un rapport prestataire du guide inclut explicitement la vérification que les faux positifs et les limites sont indiqués — un rapport qui les omet ne permet pas de juger la fiabilité réelle des constats et recommandations.", srcLabel:"cf. 1.15 — Évaluer le rapport d'un prestataire"},
+{comp:"CP8", q:"Quelle différence distingue le score CVSS de la notion d'exploitabilité réelle décrite dans le guide ?", opts:["Le CVSS est un score technique de sévérité, tandis que l'exploitabilité réelle dépend de l'exposition, des prérequis, des privilèges nécessaires, de l'interaction utilisateur et de la disponibilité d'un code d'exploitation public", "Le CVSS et l'exploitabilité désignent exactement la même mesure, exprimée différemment", "L'exploitabilité ne concerne que les vulnérabilités réseau, jamais applicatives", "Le CVSS intègre déjà automatiquement le contexte métier de chaque organisation"], correct:0, exp:"Le guide sépare la sévérité technique théorique (CVSS) de l'exploitabilité réelle, qui dépend de facteurs concrets : exposition, prérequis, privilèges, interaction utilisateur nécessaire, existence d'un exploit public — deux angles complémentaires pour prioriser correctement.", srcLabel:"cf. 1.9 — CVE, CWE, CVSS et contexte métier"},
+{comp:"CP8", q:"Selon le MÉMO du guide, quel est le véritable objectif d'un audit de sécurité ?", opts:["Répondre à une question de sécurité sur un périmètre défini, avec une méthode reproductible, des preuves fiables et des recommandations priorisées — pas produire le plus grand nombre d'alertes", "Générer le maximum d'alertes possibles pour démontrer l'exhaustivité du contrôle", "Remplacer entièrement la nécessité d'une politique de sécurité écrite", "Justifier l'achat systématique de nouveaux outils de sécurité"], correct:0, exp:"Le MÉMO est explicite : l'objectif n'est pas la quantité d'alertes produites, mais la capacité à répondre précisément à une question de sécurité, avec une méthode reproductible, des preuves fiables et des recommandations réellement priorisées.", srcLabel:"cf. 1. Finalité de la compétence CP8 — MÉMO"},
+
+{comp:"CP9", q:"Quel acteur de la gouvernance sécurité pilote la sécurité, propose la PSSI et coordonne les risques, contrôles et incidents ?", opts:["Le RSSI", "Le DSI / RSI", "Le propriétaire d'actif", "Le DPO"], correct:0, exp:"Le RSSI pilote la sécurité et propose la PSSI ; le DSI/RSI organise les services informatiques et la production ; le propriétaire d'actif définit les besoins et accepte les risques de son périmètre ; le DPO conseille sur la protection des données personnelles.", srcLabel:"cf. 2.1 — Gouvernance et rôles"},
+{comp:"CP9", q:"Dans la hiérarchie documentaire du guide, quel type de document décrit précisément qui fait quoi, dans quel ordre et avec quels contrôles ?", opts:["Une procédure", "Une politique", "Un standard / une règle", "Une charte"], correct:0, exp:"La procédure décrit qui fait quoi, dans quel ordre et avec quels contrôles (ex. activation/révocation du MFA) ; la politique fixe objectifs et principes, le standard une exigence mesurable, la charte les règles d'usage pour les utilisateurs.", srcLabel:"cf. 2.2 — Hiérarchie documentaire"},
+{comp:"CP9", q:"Dans le tableau de transformation d'une règle PSSI en dispositif opérationnel, à quoi correspond l'« indicateur » associé à une règle imposant le MFA sur les comptes privilégiés ?", opts:["Le taux de comptes privilégiés sous MFA et le nombre d'exceptions", "Le nom du responsable ayant validé la règle", "Le prix d'achat de la solution MFA choisie", "La date de rédaction initiale de la PSSI"], correct:0, exp:"L'indicateur permet de suivre concrètement l'application de la règle dans le temps — ici le taux de couverture MFA et le nombre d'exceptions ouvertes, à distinguer du paramétrage technique ou de la procédure elle-même.", srcLabel:"cf. 2.3 — Transformer une règle en dispositif opérationnel"},
+{comp:"CP9", q:"Quelle différence distingue la « séparation des comptes » de la « séparation des tâches » dans la gestion des identités et des accès ?", opts:["La séparation des comptes distingue compte bureautique et compte d'administration pour une même personne, tandis que la séparation des tâches évite qu'une seule personne puisse initier, valider et dissimuler seule une opération sensible", "Les deux notions désignent exactement la même pratique, appliquée à des contextes différents", "La séparation des tâches ne concerne que les comptes de service, jamais les comptes humains", "La séparation des comptes s'applique uniquement aux comptes de sauvegarde"], correct:0, exp:"Ce sont deux principes distincts et complémentaires : la séparation des comptes limite le risque au niveau individuel (bureautique vs admin), tandis que la séparation des tâches empêche qu'une seule personne contrôle l'intégralité d'un processus sensible sans contrôle croisé.", srcLabel:"cf. 2.4 — Gestion des identités et des accès"},
+{comp:"CP9", q:"Le MFA est déployé sur tous les comptes privilégiés d'une organisation. Le POINT JURY du guide considère-t-il que cela suffit à sécuriser entièrement ces comptes ?", opts:["Non : la MFA réduit le risque lié au vol d'un mot de passe, mais ne remplace ni la gestion des droits, ni la sécurité du poste, ni la détection des sessions anormales, ni la révocation rapide des accès", "Oui, le MFA rend inutile toute autre mesure de sécurité sur les comptes privilégiés", "Non, car le MFA n'a aucun effet réel sur la sécurité des comptes", "Oui, à condition que le mot de passe associé soit changé une fois par an"], correct:0, exp:"Le POINT JURY précise que le MFA réduit un risque spécifique (vol de mot de passe) sans se substituer à la gestion des droits, à la sécurité du poste, à la détection d'anomalies ni à la révocation rapide — des mesures complémentaires restent nécessaires.", srcLabel:"cf. 2.4 — POINT JURY"},
+{comp:"CP9", q:"Quel principe de sécurité repose sur l'absence de confiance implicite liée à la localisation réseau, avec une évaluation continue de chaque demande d'accès selon l'identité, l'appareil, le contexte et le risque ?", opts:["Zero Trust", "La défense périmétrique classique", "Le principe de moindre surprise", "La haute disponibilité"], correct:0, exp:"Zero Trust élimine la confiance implicite basée sur la localisation (« interne = fiable ») : chaque accès est évalué explicitement selon l'identité, l'état de l'appareil, le contexte et le risque, avec un contrôle continu plutôt qu'une confiance acquise une fois pour toutes.", srcLabel:"cf. 2.5 — Principe Zero Trust"},
+{comp:"CP9", q:"Dans le tableau de durcissement du guide, quelle mesure relève spécifiquement du domaine « Protocoles » ?", opts:["Privilégier SSH, TLS, SNMPv3, SMB chiffré et interdire les versions obsolètes", "Supprimer les comptes par défaut et inactifs", "Activer les événements utiles et protéger les journaux", "Inventorier, qualifier et planifier les mises à jour"], correct:0, exp:"Le domaine « Protocoles » du tableau de durcissement couvre le choix de protocoles sécurisés (SSH, TLS, SNMPv3, SMB chiffré) et l'interdiction des versions obsolètes — distinct des domaines Comptes, Journalisation ou Correctifs.", srcLabel:"cf. 2.6 — Durcissement des systèmes et équipements"},
+{comp:"CP9", q:"Une entreprise crée plusieurs VLAN pour séparer utilisateurs, serveurs et administration, sans définir de règles de filtrage entre eux. Le guide considère-t-il que cela garantit l'isolation ?", opts:["Non : la création de VLAN sans règles de filtrage ne garantit pas l'isolation ; la segmentation devient une mesure de sécurité seulement associée à un contrôle des flux, des routes, des accès d'administration et des journaux", "Oui, la simple existence de VLAN distincts garantit à elle seule une isolation de sécurité complète", "Non, car les VLAN ne peuvent techniquement jamais être utilisés à des fins de sécurité", "Oui, à condition qu'il y ait au moins trois VLAN différents"], correct:0, exp:"Le guide met en garde : sans filtrage des flux associé, un VLAN reste une segmentation logique de commodité, pas une mesure de sécurité réelle — celle-ci nécessite un contrôle effectif des flux, routes, accès d'administration et journaux.", srcLabel:"cf. 2.7 — Segmentation, filtrage et administration / ATTENTION"},
+{comp:"CP9", q:"Pourquoi le guide précise-t-il qu'« un hash seul détecte une modification mais n'identifie pas toujours l'auteur » ?", opts:["Parce que le hachage garantit l'intégrité d'une donnée (détection de modification) mais pas son authenticité (identification fiable de l'auteur), qui nécessite un certificat ou une signature numérique", "Parce qu'un hash ne peut techniquement jamais détecter une modification de fichier", "Parce que l'authenticité et l'intégrité désignent exactement le même concept", "Parce qu'un hash remplace entièrement le besoin de certificats numériques"], correct:0, exp:"Le guide distingue clairement intégrité (hachage/MAC/signature : détecte une modification) et authenticité (certificat, signature numérique, chaîne de confiance : identifie fiablement l'auteur) — deux besoins de sécurité différents avec des mécanismes différents.", srcLabel:"cf. 2.8 — Chiffrement, certificats et signatures"},
+{comp:"CP9", q:"Dans la démarche de gestion des vulnérabilités et correctifs du guide, que faire si un correctif ne peut pas être appliqué immédiatement sur un système critique ?", opts:["Mettre en place une mesure compensatoire", "Ignorer la vulnérabilité jusqu'à la prochaine fenêtre de maintenance annuelle", "Désactiver définitivement le système concerné", "Supprimer la vulnérabilité de l'inventaire pour ne plus la suivre"], correct:0, exp:"Le guide prévoit explicitement cette étape : lorsqu'un correctif ne peut être appliqué immédiatement, une mesure compensatoire doit être mise en place, sans pour autant abandonner le suivi ni la vulnérabilité elle-même.", srcLabel:"cf. 2.9 — Gestion des vulnérabilités et correctifs"},
+{comp:"CP9", q:"Les comptes utilisés pour réaliser les sauvegardes d'une organisation ne sont ni séparés, ni protégés par MFA, ni limités. Quel risque le guide met-il en avant dans ce cas ?", opts:["Une compromission de l'annuaire ou des serveurs pourrait permettre de supprimer toutes les sauvegardes, y compris les copies censées protéger contre un incident majeur", "Aucun risque particulier, les comptes de sauvegarde n'étant jamais ciblés par un attaquant", "Ce risque ne concerne que les sauvegardes stockées dans le cloud", "Le seul risque serait un ralentissement des performances de sauvegarde"], correct:0, exp:"Le tableau du guide pose explicitement la question « une compromission de l'AD ou des serveurs peut-elle supprimer toutes les sauvegardes ? » — sans séparation et protection des comptes de sauvegarde, la dernière ligne de défense contre un incident majeur (dont un ransomware) peut elle-même être détruite.", srcLabel:"cf. 2.10 — Sauvegarde et restauration"},
+{comp:"CP9", q:"Quelle différence distingue le PRI du PCI dans le vocabulaire de continuité du guide ?", opts:["Le PRI organise la reprise des services informatiques après une interruption, tandis que le PCI vise à maintenir ou rétablir les fonctions informatiques essentielles pendant la crise", "Le PRI et le PCI désignent exactement la même chose, à des échelles d'organisation différentes", "Le PCI concerne exclusivement le niveau de l'organisation entière, jamais l'informatique", "Le PRI ne s'applique qu'aux sauvegardes, jamais aux autres services"], correct:0, exp:"Le guide distingue quatre niveaux : PRI (reprise des services informatiques), PCI (maintien des fonctions informatiques essentielles pendant la crise), et PRA/PCA (reprise ou continuité au niveau de l'organisation entière, avec analyse d'impact, RPO, RTO et site de repli).", srcLabel:"cf. 2.11 — Continuité, reprise et haute disponibilité"},
+{comp:"CP9", q:"Quel dispositif de détection corrèle spécifiquement les signaux entre terminaux, identités, messagerie, réseau et cloud, sur plusieurs couches de sécurité ?", opts:["XDR", "EDR", "SIEM", "SOAR"], correct:0, exp:"Le XDR corrèle les signaux entre plusieurs couches (terminaux, identités, messagerie, réseau, cloud) ; l'EDR se limite aux postes et serveurs, le SIEM centralise des journaux de sources multiples, et le SOAR orchestre et automatise des processus de sécurité.", srcLabel:"cf. 2.12 — Choisir des dispositifs de détection"},
+{comp:"CP9", q:"Une organisation achète un SIEM performant. Le guide considère-t-il que cet achat garantit à lui seul une détection efficace ?", opts:["Non : l'achat d'un SIEM ou d'un EDR ne garantit pas la détection ; les sources, règles, seuils, procédures, compétences, responsabilités et tests déterminent l'efficacité réelle du dispositif", "Oui, l'achat d'un SIEM suffit à garantir une détection fiable de tout incident de sécurité", "Non, car un SIEM ne peut techniquement recevoir aucun journal externe", "Oui, à condition que le SIEM soit le produit le plus cher du marché"], correct:0, exp:"Le guide alerte : la simple acquisition d'un outil (SIEM, EDR) ne garantit rien. Ce sont les sources connectées, les règles de détection, les seuils, les procédures, les compétences des équipes et les tests réguliers qui déterminent l'efficacité réelle.", srcLabel:"cf. 2.12 — ATTENTION"},
+{comp:"CP9", q:"Lors d'une campagne de sensibilisation à la sécurité, quelle approche le guide recommande-t-il face aux erreurs commises par les utilisateurs (ex. clic sur un lien de phishing) ?", opts:["Éviter la culpabilisation et favoriser une remontée rapide des erreurs et événements suspects", "Sanctionner systématiquement tout utilisateur ayant cliqué sur un lien suspect", "Ne jamais informer les utilisateurs des incidents survenus dans l'organisation", "Limiter la sensibilisation aux seuls administrateurs système"], correct:0, exp:"Le guide recommande explicitement d'éviter la culpabilisation et de favoriser une remontée rapide — un utilisateur qui craint la sanction signale moins vite un clic suspect, ce qui retarde la détection et aggrave l'impact potentiel.", srcLabel:"cf. 2.13 — Sensibilisation des utilisateurs"},
+{comp:"CP9", q:"Combien de comportements mémorisables et applicables le guide recommande-t-il d'inclure dans le « message clé » d'une action de sensibilisation ?", opts:["Trois à cinq", "Un seul, pour une mémorisation parfaite", "Vingt, pour une couverture exhaustive du sujet", "Aucun nombre n'est recommandé, la longueur étant indifférente"], correct:0, exp:"Le guide préconise « trois à cinq comportements mémorisables et applicables » comme message clé — suffisamment concis pour être retenu, suffisamment complet pour couvrir l'essentiel.", srcLabel:"cf. 2.14 — Préparer une action courte de sensibilisation"},
+{comp:"CP9", q:"Parmi les indicateurs d'évaluation de l'application de la PSSI du guide, lequel mesure le « temps moyen de déploiement des correctifs critiques » ?", opts:["Délai", "Couverture", "Conformité", "Qualité"], correct:0, exp:"L'indicateur « Délai » mesure le temps moyen de déploiement des correctifs critiques ; « Couverture » mesure par exemple le pourcentage de comptes sensibles sous MFA, « Conformité » le pourcentage de serveurs conformes au standard de durcissement.", srcLabel:"cf. 2.15 — Évaluer l'application de la PSSI"},
+{comp:"CP9", q:"Quel est le rôle spécifique d'une solution PAM (Privileged Access Management) / bastion, par rapport au simple ajout d'un MFA sur les comptes privilégiés ?", opts:["Centraliser et tracer l'utilisation des privilèges, en plus de l'authentification renforcée apportée par le MFA", "Remplacer entièrement le besoin de MFA sur les comptes sensibles", "Servir uniquement à la sauvegarde des configurations réseau", "Se substituer à la séparation des comptes bureautique et administration"], correct:0, exp:"Le PAM/bastion centralise et trace l'utilisation des privilèges (sessions enregistrées, accès contrôlés), une fonction complémentaire au MFA qui, lui, ne fait que renforcer l'authentification — les deux mesures répondent à des besoins différents.", srcLabel:"cf. 2.4 — Gestion des identités et des accès"},
+
+{comp:"CP10", q:"Un outil d'administration légitime déclenche une alerte de sécurité alors qu'aucun comportement malveillant réel n'est en cours. Comment le guide qualifie-t-il cette situation ?", opts:["Un faux positif", "Un faux négatif", "Un incident confirmé", "Une alerte critique"], correct:0, exp:"Le faux positif est une alerte déclenchée sans comportement malveillant réel (ex. outil d'administration légitime détecté comme suspect) — à l'inverse, le faux négatif désigne une activité malveillante réelle qui n'a PAS été détectée.", srcLabel:"cf. 3.1 — Événement, alerte et incident"},
+{comp:"CP10", q:"Dans la chaîne de détection du guide, quelle étape consiste à ajouter l'identité, l'actif, la criticité, la réputation ou la localisation à un événement collecté ?", opts:["Enrichir", "Normaliser", "Corréler", "Qualifier"], correct:0, exp:"L'étape « Enrichir » ajoute du contexte (identité, actif, criticité, réputation, localisation) à l'événement, après la normalisation des formats et avant la corrélation de plusieurs signaux dans une fenêtre temporelle.", srcLabel:"cf. 3.2 — Chaîne de détection"},
+{comp:"CP10", q:"Quelle source de journaux fournit typiquement les connexions, échecs, élévations, groupes, comptes et tickets Kerberos, selon le guide ?", opts:["Active Directory / identité", "Pare-feu et VPN", "DNS", "Messagerie"], correct:0, exp:"Les journaux Active Directory / identité couvrent connexions, échecs, élévations, groupes, comptes, tickets Kerberos et changements de politique — une source prioritaire pour la détection d'incidents liés aux identités.", srcLabel:"cf. 3.3 — Sources de journaux prioritaires"},
+{comp:"CP10", q:"Pourquoi la synchronisation temporelle (NTP) de tous les systèmes et équipements de sécurité est-elle essentielle en réponse à incident, selon le guide ?", opts:["Parce qu'une chronologie fiable des événements repose sur des horodatages cohérents ; une dérive d'horloge fausse la corrélation entre les sources et complique la reconstruction des faits", "Parce que NTP chiffre automatiquement les journaux collectés", "Parce que la synchronisation temporelle empêche techniquement tout faux positif", "Parce qu'elle est uniquement nécessaire pour les serveurs de messagerie"], correct:0, exp:"Le guide insiste sur la nécessité de synchroniser systèmes, équipements réseau, hyperviseurs et solutions de sécurité avec des sources NTP maîtrisées, car toute dérive d'horloge compromet la fiabilité de la chronologie reconstruite lors d'un incident.", srcLabel:"cf. 3.4 — Synchronisation temporelle et qualité des traces"},
+{comp:"CP10", q:"Dans les questions de triage du guide, quel axe correspond à la question « un compte, service, tâche, clé, règle ou tunnel maintient-il l'accès ? »", opts:["Persistance", "Légitimité", "Chronologie", "Propagation"], correct:0, exp:"L'axe « Persistance » interroge spécifiquement le maintien de l'accès par un attaquant (compte, service, tâche planifiée, clé, règle, tunnel) — distinct de « Propagation » qui concerne les connexions latérales et rebonds.", srcLabel:"cf. 3.6 — Questions de triage"},
+{comp:"CP10", q:"Un compte sensible est compromis, un serveur critique est concerné et une propagation semble possible, avec des données potentiellement exposées. Quel niveau de gravité le guide associe-t-il à ce scénario ?", opts:["Élevé", "Faible", "Modéré", "Critique"], correct:0, exp:"Le tableau de gravité du guide associe précisément ce scénario (compte sensible, serveur critique, propagation possible, données exposées) au niveau « Élevé », avec pour réponse d'activer l'équipe de réponse, contenir rapidement et informer les responsables — le niveau « Critique » est réservé à un impact majeur avéré (ransomware, exfiltration confirmée, arrêt de service essentiel).", srcLabel:"cf. 3.7 — Gravité et priorité"},
+{comp:"CP10", q:"Selon le POINT JURY du guide, la gravité d'un incident dépend-elle uniquement de la signature technique déclenchée par l'outil de détection ?", opts:["Non : la gravité dépend de l'actif, de l'identité, du périmètre, de l'impact, de la propagation et de la capacité à contenir — pas uniquement de la signature de l'alerte", "Oui, la signature technique de l'alerte suffit à elle seule à déterminer la gravité réelle de l'incident", "Non, car la gravité ne peut être évaluée qu'après la clôture complète de l'incident", "Oui, à condition que l'outil de détection soit certifié par l'ANSSI"], correct:0, exp:"Le POINT JURY précise que la gravité résulte d'une évaluation contextuelle (actif touché, identité, périmètre, impact réel, risque de propagation, capacité à contenir), pas de la seule sévérité technique affichée par l'outil.", srcLabel:"cf. 3.7 — POINT JURY"},
+{comp:"CP10", q:"Dans le cycle de réponse à incident du guide, quelle phase suit directement la « détection et analyse » ?", opts:["Endiguement", "Éradication", "Rétablissement", "RETEX"], correct:0, exp:"Le cycle du guide suit l'ordre : préparation → détection et analyse → endiguement → éradication → rétablissement → RETEX. L'endiguement vise à limiter la propagation et l'impact tout en préservant les preuves, avant l'éradication de la cause.", srcLabel:"cf. 3.8 — Cycle de réponse à incident"},
+{comp:"CP10", type:"multi", q:"Quelles décisions relèvent de la phase d'endiguement d'un incident, selon le guide ?", opts:["Isoler un poste ou une VM du réseau via l'EDR, le commutateur ou le pare-feu", "Désactiver ou restreindre un compte compromis et révoquer les sessions et jetons", "Bloquer une adresse, un domaine ou un hash validé sans masquer l'origine de l'incident", "Éteindre immédiatement tous les systèmes du périmètre sans autre analyse", "Renforcer temporairement la journalisation et la surveillance du périmètre concerné"], correct:[0,1,2,4], exp:"L'endiguement combine isolation ciblée, restriction de comptes, blocage d'indicateurs validés et surveillance renforcée — pas un arrêt généralisé et immédiat, qui risquerait de supprimer des données volatiles et de masquer la chronologie sans réduire réellement le risque de propagation.", srcLabel:"cf. 3.9 — Endiguement : décisions possibles"},
+{comp:"CP10", q:"Pourquoi le guide déconseille-t-il d'éteindre immédiatement un système dont la compromission est suspectée, sans réflexion préalable ?", opts:["Parce qu'éteindre immédiatement un système peut supprimer des données volatiles, interrompre une collecte en cours ou masquer la chronologie des événements", "Parce qu'un système éteint devient automatiquement plus vulnérable qu'un système allumé", "Parce que l'extinction d'un système supprime automatiquement toutes les preuves stockées sur disque", "Parce que la procédure impose de toujours laisser un système compromis fonctionner indéfiniment"], correct:0, exp:"Le guide met en garde : l'extinction immédiate peut faire perdre des données volatiles précieuses (mémoire, connexions actives) et interrompre une collecte utile. La décision d'arrêt doit dépendre de l'impact, du risque de propagation, des procédures et des compétences disponibles.", srcLabel:"cf. 3.9 — ATTENTION"},
+{comp:"CP10", q:"Avant de restaurer des systèmes touchés par un incident depuis une sauvegarde, que doit-on impérativement vérifier selon la phase d'éradication du guide ?", opts:["Que les sauvegardes utilisées pour la reprise sont saines et antérieures à la compromission", "Que la sauvegarde la plus récente disponible est systématiquement utilisée, quelle que soit sa date", "Que le mot de passe administrateur a été communiqué à l'ensemble des utilisateurs", "Que l'incident a été entièrement documenté avant toute action technique"], correct:0, exp:"Le guide insiste : restaurer depuis une sauvegarde compromise ou postérieure à l'infection réintroduirait la menace. Il faut vérifier que la source de restauration est saine et antérieure à la compromission — un point également rappelé pour les scénarios de ransomware.", srcLabel:"cf. 3.10 — Éradication"},
+{comp:"CP10", q:"Selon le guide, à quel moment un incident peut-il être considéré comme réellement clôturé après le rétablissement des services ?", opts:["Uniquement lorsque les preuves, actions, responsabilités et suivis sont documentés", "Dès que le service technique redevient accessible aux utilisateurs", "Dès que la direction a été informée de la fin de l'incident, indépendamment du reste", "Automatiquement 24 heures après le rétablissement du service"], correct:0, exp:"Le guide précise que la clôture n'intervient qu'après documentation complète des preuves, actions menées, responsabilités et éléments de suivi restants — la simple disponibilité technique du service ne suffit pas.", srcLabel:"cf. 3.11 — Rétablissement sécurisé"},
+{comp:"CP10", q:"Parmi les principes de préservation des preuves numériques du guide, lequel correspond à « calculer une empreinte, protéger l'original et travailler sur une copie lorsque possible » ?", opts:["Intégrité", "Traçabilité", "Minimisation", "Chronologie"], correct:0, exp:"Le principe « Intégrité » impose de calculer une empreinte et de préserver l'original en travaillant sur une copie — la « Traçabilité », elle, consigne qui a collecté quoi, quand et comment, et la « Minimisation » limite la collecte au strict nécessaire.", srcLabel:"cf. 3.12 — Préservation des traces et preuves numériques"},
+{comp:"CP10", q:"Selon l'ordre de volatilité décrit par le guide, quel type de donnée doit être collecté en priorité, avant qu'il ne disparaisse ?", opts:["Les processus, connexions, sessions et commandes en cours de mémoire et d'exécution", "Les archives et journaux centralisés stockés depuis plusieurs mois", "Les images disque complètes réalisées lors d'une sauvegarde planifiée", "Les journaux conservés par des sources externes comme le pare-feu ou le cloud"], correct:0, exp:"L'ordre de volatilité place en premier la mémoire et l'état d'exécution (processus, connexions, sessions, clés temporaires, commandes en cours), qui disparaissent le plus rapidement — suivi de l'état réseau/système, puis des journaux, des disques/sauvegardes, et enfin des sources externes.", srcLabel:"cf. 3.13 — Ordre de volatilité"},
+{comp:"CP10", q:"Quelle différence distingue les indicateurs techniques (IP, domaine, hash) des comportements/TTP dans la détection d'incidents, selon le guide ?", opts:["Les indicateurs techniques peuvent changer rapidement ou être partagés avec des services légitimes, tandis que les comportements/TTP sont plus durables mais demandent davantage de corrélation et d'analyse", "Les indicateurs techniques sont toujours plus fiables et durables que les TTP", "Les TTP ne s'appliquent qu'aux attaques réseau, jamais aux comptes ou systèmes", "Les indicateurs techniques et les TTP désignent exactement la même chose"], correct:0, exp:"Le guide distingue la volatilité des indicateurs techniques (IP/domaine/hash, changeants et parfois partagés avec des usages légitimes) de la relative stabilité des comportements/TTP (persistance, découverte, mouvement latéral), qui exigent en contrepartie plus de corrélation pour être exploités — MITRE ATT&CK structure ce vocabulaire.", srcLabel:"cf. 3.14 — Indicateurs de compromission et TTP"},
+{comp:"CP10", type:"multi", q:"Quels signaux évoquent, selon le guide, un scénario de ransomware en cours ?", opts:["Création massive de fichiers et extensions modifiées", "Sauvegardes supprimées", "EDR désactivé", "Un seul échec de connexion isolé sur un compte utilisateur standard", "Forte activité disque anormale"], correct:[0,1,2,4], exp:"Le guide associe au ransomware : extensions modifiées, fichiers chiffrés en masse, EDR désactivé, suppression de sauvegardes et forte activité disque — un échec de connexion isolé sur un compte standard n'est, à lui seul, pas un signal caractéristique de ransomware.", srcLabel:"cf. 3.15 — Exemples de signaux à corréler"},
+{comp:"CP10", q:"Sous Linux, à quoi servent les commandes `last` et `lastb` dans une première analyse défensive ?", opts:["Examiner les connexions réussies et échouées disponibles sur le système", "Lister les tâches planifiées configurées sur la machine", "Calculer une empreinte d'intégrité d'un fichier suspect", "Afficher la hiérarchie complète des processus en cours d'exécution"], correct:0, exp:"`last` affiche l'historique des connexions réussies, `lastb` celui des tentatives échouées — un point de départ utile pour repérer des connexions suspectes lors d'une première analyse, à ne pas confondre avec `ps auxf` (hiérarchie des processus) ou `sha256sum` (intégrité).", srcLabel:"cf. 3.16 — Commandes défensives de première analyse"},
+{comp:"CP10", q:"Pourquoi le guide met-il en garde sur l'usage des commandes de première analyse (comme `ps`, `ss`, `last`) lors d'une investigation ?", opts:["Parce qu'elles ne remplacent pas un protocole forensique et peuvent elles-mêmes modifier certaines métadonnées ou journaux ; leur utilisation doit être maîtrisée et tracée", "Parce que ces commandes sont interdites par la réglementation sur la protection des données", "Parce qu'elles ne fonctionnent que sur des systèmes Windows, jamais sous Linux", "Parce qu'elles suppriment automatiquement les journaux du système analysé"], correct:0, exp:"Le guide alerte : ces commandes de première analyse rapide ne suivent pas un protocole forensique rigoureux et peuvent altérer certaines métadonnées ou journaux — leur usage doit rester maîtrisé, limité et tracé, en particulier avant toute collecte plus formelle.", srcLabel:"cf. 3.16 — ATTENTION"},
+{comp:"CP10", q:"Quel destinataire reçoit typiquement, selon le guide, des informations sur la gravité, le périmètre, l'impact, les décisions, les risques, les besoins et les échéances d'un incident en cours ?", opts:["Le RSSI / la cellule incident", "Les utilisateurs finaux", "Le prestataire ou le CERT", "La direction / le métier"], correct:0, exp:"Le RSSI / la cellule incident reçoit gravité, périmètre, impact, décisions, risques, besoins et échéances — un niveau de détail différent de celui transmis à la direction (services touchés, conséquences, état de reprise) ou aux utilisateurs (consignes claires et canal officiel).", srcLabel:"cf. 3.17 — Communication et escalade"},
+{comp:"CP10", q:"Selon le POINT JURY du guide, que doit impérativement distinguer une communication de crise pendant un incident de sécurité ?", opts:["Les faits confirmés, les hypothèses, les actions réalisées, les risques et les décisions attendues", "Uniquement les aspects techniques, sans jamais mentionner les conséquences métier", "Le nom des personnes suspectées d'avoir causé l'incident", "Le coût financier détaillé de l'incident, avant toute autre information"], correct:0, exp:"Le POINT JURY précise qu'une affirmation non vérifiée peut provoquer de mauvaises décisions ou une diffusion inadaptée — la communication doit donc clairement séparer ce qui est confirmé de ce qui reste une hypothèse.", srcLabel:"cf. 3.17 — POINT JURY"},
+{comp:"CP10", q:"Dans la structure du compte rendu d'incident du guide, quel élément figure en tout premier ?", opts:["Identifiant, date, classification et responsables", "Le plan de remédiation détaillé et priorisé", "Les risques résiduels et la surveillance renforcée", "La liste complète des annexes techniques"], correct:0, exp:"Le compte rendu du guide commence par l'identifiant, la date, la classification et les responsables, avant le résumé, la chronologie, les mesures prises, les preuves collectées et enfin les risques résiduels et la clôture.", srcLabel:"cf. 3.18 — Compte rendu d'incident"},
+{comp:"CP10", q:"Selon la MÉTHODE du guide, quel est le véritable objectif d'un RETEX (retour d'expérience) après un incident ?", opts:["Rechercher l'amélioration du système, pas un coupable — les actions identifiées doivent être suivies jusqu'à leur validation et intégrées aux procédures, règles et formations", "Identifier et sanctionner la personne responsable de l'incident", "Clore administrativement le dossier sans action de suivi particulière", "Comparer les performances des différents membres de l'équipe technique"], correct:0, exp:"La MÉTHODE du guide est explicite : le RETEX vise l'amélioration du système (procédures, règles de détection, architecture, formations, tests), pas la recherche d'un coupable — les actions issues du RETEX doivent être suivies jusqu'à leur validation effective.", srcLabel:"cf. 3.19 — RETEX"},
+{comp:"CP10", q:"Quelles sont, selon le guide, les deux sources françaises officielles à consulter en priorité dans le cadre de la veille cybersécurité ?", opts:["L'ANSSI et le CERT-FR", "Uniquement les bulletins commerciaux des éditeurs de logiciels", "Les réseaux sociaux professionnels sans autre vérification", "La documentation interne de l'entreprise exclusivement"], correct:0, exp:"Le guide recommande de consulter les alertes et recommandations de l'ANSSI et de CERT-FR, en complément des bulletins éditeurs correspondant aux actifs réellement utilisés et des bases MITRE ATT&CK/CVE.", srcLabel:"cf. 3.20 — Veille cybersécurité"},
+{comp:"CP10", q:"Face à une suspicion de ransomware, quelle est la priorité immédiate décrite dans la fiche réflexe du guide, avant même l'éradication complète ?", opts:["Limiter immédiatement la propagation vers les partages, hyperviseurs, sauvegardes et comptes privilégiés", "Éteindre instantanément l'intégralité du système d'information sans distinction", "Contacter en priorité la presse pour informer du sinistre", "Restaurer immédiatement l'ensemble des systèmes depuis la sauvegarde la plus récente"], correct:0, exp:"La fiche réflexe « Suspicion de ransomware » place en priorité absolue la limitation de la propagation vers les partages, hyperviseurs, sauvegardes et comptes privilégiés — avant même de restaurer quoi que ce soit, ce qui serait prématuré et risqué tant que le vecteur n'est pas maîtrisé.", srcLabel:"cf. 4.3 — Suspicion de ransomware"},
+{comp:"CP10", q:"Pourquoi la fiche réflexe « Suspicion de ransomware » précise-t-elle que la restauration ne doit pas commencer tant que le périmètre, la persistance et le vecteur initial ne sont pas suffisamment maîtrisés ?", opts:["Parce que restaurer trop tôt risquerait de réintroduire l'attaquant dans un environnement fraîchement restauré, qui pourrait alors être compromis de nouveau", "Parce que la restauration est toujours plus lente que l'éradication, quel que soit le contexte", "Parce qu'une restauration prématurée est légalement interdite dans tous les cas", "Parce que les sauvegardes ne peuvent techniquement être utilisées qu'après validation par un tribunal"], correct:0, exp:"Le guide met en garde : sans maîtrise du périmètre, de la persistance et du vecteur initial, l'environnement restauré peut être compromis à nouveau presque immédiatement — l'éradication doit précéder ou accompagner la restauration, pas la suivre aveuglément.", srcLabel:"cf. 4.3 — ATTENTION"},
+{comp:"CP10", q:"Dans la fiche réflexe « Compte utilisateur potentiellement compromis », que fait-on en phase d'endiguement, après avoir qualifié l'alerte ?", opts:["Désactiver ou restreindre le compte, révoquer les sessions et jetons actifs, et bloquer les accès jugés risqués", "Envoyer immédiatement un nouveau mot de passe à l'utilisateur par messagerie non sécurisée", "Supprimer définitivement le compte utilisateur sans possibilité de restauration", "Attendre la fin de la journée de travail avant toute action, quelle que soit la gravité"], correct:0, exp:"La fiche réflexe prévoit, en phase d'endiguement, de désactiver ou restreindre le compte, révoquer les sessions et jetons actifs, et bloquer les accès risqués — avant l'éradication (réinitialisation des secrets, correction du vecteur initial) et le rétablissement supervisé.", srcLabel:"cf. 4.1 — Compte utilisateur potentiellement compromis"}
+];
+
+function isCorrectAnswer(item, ans) {
+  if (item.type === "multi") {
+    if (!Array.isArray(ans) || ans.length === 0) return false;
+    return ans.slice().sort().join(",") === item.correct.slice().sort().join(",");
+  }
+  return ans === item.correct;
+}
+
+let current = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+let locked = false;
+let multiSelected = new Set();
+
+const screenIntro = document.getElementById("screenIntro");
+const screenQuiz = document.getElementById("screenQuiz");
+const screenResults = document.getElementById("screenResults");
+const topbar = document.getElementById("topbar");
+
+document.getElementById("introCount").textContent = QUESTIONS.length + " questions au total. Comptez environ " + Math.round(QUESTIONS.length * 0.6) + " minutes.";
+document.getElementById("scoreMax").textContent = "/ " + QUESTIONS.length;
+
+document.getElementById("startBtn").addEventListener("click", () => {
+  screenIntro.classList.add("hidden");
+  screenQuiz.classList.remove("hidden");
+  topbar.classList.remove("hidden");
+  renderQuestion();
+});
+
+function renderQuestion() {
+  locked = false;
+  multiSelected = new Set();
+  const item = QUESTIONS[current];
+  const isMulti = item.type === "multi";
+  document.getElementById("compChip").textContent = item.comp;
+  document.getElementById("qNumLabel").textContent = "Q" + (current + 1) + "/" + QUESTIONS.length;
+  document.getElementById("qText").textContent = item.q;
+  document.getElementById("qHint").textContent = isMulti ? "Plusieurs réponses possibles — sélectionnez-les puis cliquez sur Valider." : "";
+  document.getElementById("progressFill").style.width = ((current) / QUESTIONS.length * 100) + "%";
+  document.getElementById("progressText").textContent = "Question " + (current + 1) + "/" + QUESTIONS.length;
+  const scoreSoFar = answers.filter((a,i) => a !== null && isCorrectAnswer(QUESTIONS[i], a)).length;
+  document.getElementById("scoreLiveText").textContent = "Score provisoire : " + scoreSoFar;
+
+  const explainBox = document.getElementById("explainBox");
+  explainBox.classList.remove("show");
+  explainBox.innerHTML = "";
+
+  const wrap = document.getElementById("optsWrap");
+  wrap.innerHTML = "";
+  const letters = ["A","B","C","D","E","F"];
+  item.opts.forEach((optText, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "opt";
+    btn.innerHTML = '<span class="letter">' + letters[idx] + '</span><span>' + optText + '</span>';
+    btn.addEventListener("click", () => isMulti ? toggleMulti(idx, btn) : selectAnswer(idx));
+    wrap.appendChild(btn);
+  });
+
+  const validateBtn = document.getElementById("validateBtn");
+  if (isMulti) { validateBtn.classList.remove("hidden"); validateBtn.disabled = true; }
+  else { validateBtn.classList.add("hidden"); }
+
+  document.getElementById("nextBtn").disabled = true;
+  document.getElementById("nextBtn").textContent = (current === QUESTIONS.length - 1) ? "Voir mon bilan →" : "Question suivante →";
+}
+
+function toggleMulti(idx, btn) {
+  if (locked) return;
+  if (multiSelected.has(idx)) { multiSelected.delete(idx); btn.classList.remove("selected"); }
+  else { multiSelected.add(idx); btn.classList.add("selected"); }
+  document.getElementById("validateBtn").disabled = multiSelected.size === 0;
+}
+
+document.getElementById("validateBtn").addEventListener("click", () => {
+  if (locked || multiSelected.size === 0) return;
+  locked = true;
+  const item = QUESTIONS[current];
+  answers[current] = Array.from(multiSelected);
+  const correctSet = new Set(item.correct);
+  const opts = document.querySelectorAll("#optsWrap .opt");
+  opts.forEach((el, i) => {
+    el.classList.add("disabled");
+    const wasSelected = multiSelected.has(i);
+    const isCorrectOpt = correctSet.has(i);
+    if (isCorrectOpt && wasSelected) el.classList.add("correct");
+    else if (isCorrectOpt && !wasSelected) el.classList.add("missed");
+    else if (!isCorrectOpt && wasSelected) el.classList.add("incorrect");
+  });
+  const ok = isCorrectAnswer(item, answers[current]);
+  const explainBox = document.getElementById("explainBox");
+  explainBox.innerHTML = (ok ? "<b>✓ Bonne réponse.</b> " : "<b>✗ Réponse incomplète ou incorrecte.</b> ") + item.exp + '<span class="src">' + item.srcLabel + '</span>';
+  explainBox.classList.add("show");
+  document.getElementById("validateBtn").classList.add("hidden");
+  document.getElementById("nextBtn").disabled = false;
+});
+
+function selectAnswer(idx) {
+  if (locked) return;
+  locked = true;
+  answers[current] = idx;
+  const item = QUESTIONS[current];
+  const opts = document.querySelectorAll("#optsWrap .opt");
+  opts.forEach((el, i) => {
+    el.classList.add("disabled");
+    if (i === item.correct) el.classList.add("correct");
+    if (i === idx && idx !== item.correct) el.classList.add("incorrect");
+    if (i === idx) el.classList.add("selected");
+  });
+  const explainBox = document.getElementById("explainBox");
+  explainBox.innerHTML = (idx === item.correct ? "<b>✓ Bonne réponse.</b> " : "<b>✗ Réponse incorrecte.</b> ") + item.exp + '<span class="src">' + item.srcLabel + '</span>';
+  explainBox.classList.add("show");
+  document.getElementById("nextBtn").disabled = false;
+}
+
+document.getElementById("nextBtn").addEventListener("click", () => {
+  current++;
+  if (current >= QUESTIONS.length) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+});
+
+function showResults() {
+  screenQuiz.classList.add("hidden");
+  topbar.classList.add("hidden");
+  screenResults.classList.remove("hidden");
+
+  const total = QUESTIONS.length;
+  const score = answers.filter((a,i) => isCorrectAnswer(QUESTIONS[i], a)).length;
+  const pct = Math.round(score / total * 100);
+
+  document.getElementById("scoreVal").textContent = score;
+  const circumference = 339;
+  const offset = circumference - (pct/100)*circumference;
+  document.getElementById("gaugeCircle").style.strokeDashoffset = offset;
+
+  let levelLabel, levelDesc, levelColorVar;
+  if (pct >= 90) { levelLabel = "Prêt pour le jury"; levelDesc = "Vous maîtrisez l'audit, la PSSI opérationnelle et la réponse à incident au niveau attendu. Relisez uniquement vos erreurs ci-dessous."; levelColorVar = "success"; }
+  else if (pct >= 75) { levelLabel = "Bon niveau, quelques révisions ciblées"; levelDesc = "Le socle CP8/CP9/CP10 est solide. Reprenez la compétence la moins bien notée et entraînez-vous aux fiches réflexes."; levelColorVar = "success"; }
+  else if (pct >= 60) { levelLabel = "Niveau correct, révision ciblée nécessaire"; levelDesc = "Plusieurs distinctions clés (gravité, endiguement, PSSI opérationnelle...) restent à consolider avant l'entretien."; levelColorVar = "warning"; }
+  else if (pct >= 40) { levelLabel = "Fragile — travail de fond requis"; levelDesc = "Trop d'écarts pour se présenter sereinement. Reprenez méthodiquement chaque section du guide en dessous de 60% ci-dessous."; levelColorVar = "danger"; }
+  else { levelLabel = "À reprendre depuis le début"; levelDesc = "Une relecture complète et active du guide Bloc 3 est nécessaire avant tout passage."; levelColorVar = "danger"; }
+
+  const badge = document.getElementById("levelBadge");
+  badge.textContent = levelLabel;
+  badge.style.background = "var(--" + levelColorVar + "-dim, var(--surface-2))";
+  badge.style.color = "var(--" + levelColorVar + ")";
+  badge.style.border = "1px solid var(--" + levelColorVar + ")";
+  document.getElementById("levelDesc").textContent = levelDesc;
+
+  const comps = ["CP8","CP9","CP10"];
+  const compStats = {};
+  comps.forEach(c => {
+    const idxs = QUESTIONS.map((q,i) => q.comp === c ? i : -1).filter(i => i >= 0);
+    const correctCount = idxs.filter(i => isCorrectAnswer(QUESTIONS[i], answers[i])).length;
+    compStats[c] = { correct: correctCount, total: idxs.length, pct: Math.round(correctCount / idxs.length * 100) };
+  });
+
+  const barsWrap = document.getElementById("compBars");
+  barsWrap.innerHTML = "";
+  comps.forEach(c => {
+    const s = compStats[c];
+    const color = s.pct >= 75 ? "var(--success)" : s.pct >= 50 ? "var(--warning)" : "var(--danger)";
+    const row = document.createElement("div");
+    row.className = "barrow";
+    row.innerHTML = '<span class="lbl">' + c + " — " + COMP_NAMES[c] + '</span>' +
+      '<span class="track"><span class="fill" style="width:' + s.pct + '%; background:' + color + ';"></span></span>' +
+      '<span class="pct">' + s.correct + "/" + s.total + '</span>';
+    barsWrap.appendChild(row);
+  });
+
+  const sorted = comps.slice().sort((a,b) => compStats[b].pct - compStats[a].pct);
+  const strengths = sorted.filter(c => compStats[c].pct >= 65).slice(0,2);
+  const weaknesses = sorted.filter(c => compStats[c].pct < 65);
+  const strengthsList = document.getElementById("strengthsList");
+  const weaknessesList = document.getElementById("weaknessesList");
+  strengthsList.innerHTML = "";
+  weaknessesList.innerHTML = "";
+  if (strengths.length === 0) {
+    strengthsList.innerHTML = "<li>Aucune compétence au-dessus de 65% pour l'instant — voir le plan de révision à droite.</li>";
+  } else {
+    strengths.forEach(c => { const li = document.createElement("li"); li.textContent = c + " — " + COMP_NAMES[c] + " (" + compStats[c].pct + "%)"; strengthsList.appendChild(li); });
+  }
+  if (weaknesses.length === 0) {
+    weaknessesList.innerHTML = "<li>Aucune faiblesse marquée — toutes les compétences sont à 65% ou plus.</li>";
+  } else {
+    weaknesses.forEach(c => { const li = document.createElement("li"); li.textContent = c + " — " + COMP_NAMES[c] + " (" + compStats[c].pct + "%)"; weaknessesList.appendChild(li); });
+  }
+
+  renderReview("all");
+  document.querySelectorAll(".filterbtn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filterbtn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderReview(btn.dataset.f);
+    });
+  });
+}
+
+function renderReview(filter) {
+  const list = document.getElementById("reviewList");
+  list.innerHTML = "";
+  const letters = ["A","B","C","D","E","F"];
+  QUESTIONS.forEach((item, i) => {
+    const ans = answers[i];
+    const isCorrect = isCorrectAnswer(item, ans);
+    if (filter === "wrong" && isCorrect) return;
+    if (["CP8","CP9","CP10"].includes(filter) && item.comp !== filter) return;
+    const div = document.createElement("div");
+    div.className = "reviewitem " + (isCorrect ? "right" : "wrong");
+    let yourAnswerText;
+    if (ans === null || (Array.isArray(ans) && ans.length === 0)) yourAnswerText = "(sans réponse)";
+    else if (Array.isArray(ans)) yourAnswerText = ans.slice().sort().map(x => letters[x] + ". " + item.opts[x]).join(" ; ");
+    else yourAnswerText = letters[ans] + ". " + item.opts[ans];
+    let correctText;
+    if (Array.isArray(item.correct)) correctText = item.correct.slice().sort().map(x => letters[x] + ". " + item.opts[x]).join(" ; ");
+    else correctText = letters[item.correct] + ". " + item.opts[item.correct];
+    div.innerHTML =
+      '<div class="rtop"><span class="chip">' + item.comp + (item.type === "multi" ? " · choix multiples" : "") + '</span><span class="chip">' + (isCorrect ? "Correct" : "Erreur") + '</span></div>' +
+      '<div class="rq">' + (i+1) + ". " + item.q + '</div>' +
+      '<div class="ryour" style="color:' + (isCorrect ? "var(--success)" : "var(--danger)") + '">Votre réponse : ' + yourAnswerText + '</div>' +
+      (isCorrect ? "" : '<div class="rcorrect">Bonne réponse : ' + correctText + '</div>') +
+      '<div class="rexp">' + item.exp + '</div>' +
+      '<div class="rsrc">' + item.srcLabel + '</div>';
+    list.appendChild(div);
+  });
+}
+
+document.getElementById("restartBtn").addEventListener("click", () => {
+  current = 0;
+  answers = new Array(QUESTIONS.length).fill(null);
+  screenResults.classList.add("hidden");
+  screenIntro.classList.remove("hidden");
+});
+</script>

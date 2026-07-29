@@ -1,0 +1,488 @@
+<title>QCM Bloc 2 — CP5·CP6·CP7 (Guide Formateur)</title>
+<style>
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1413; --surface: #101c1b; --surface-2: #16211f;
+      --ink: #e7eeec; --ink-soft: #9fb0ac; --line: #24332f;
+      --accent: #3fc2b9; --accent-ink: #bff3ee; --accent-dim: #1c3a38;
+      --success: #4fbe7b; --success-dim: #16302170;
+      --danger: #e2685d; --danger-dim: #3a1c1970;
+      --warning: #e0ac55; --shadow: 0 12px 32px -16px rgba(0,0,0,.55);
+    }
+  }
+  :root {
+    --bg: #f3f6f4; --surface: #ffffff; --surface-2: #e9edeb;
+    --ink: #142221; --ink-soft: #526460; --line: #d9e1de;
+    --accent: #0e7c86; --accent-ink: #063c42; --accent-dim: #dcefee;
+    --success: #2e8b57; --success-dim: #e3f3e8;
+    --danger: #c1443b; --danger-dim: #fbe7e5;
+    --warning: #a3701f; --shadow: 0 12px 32px -18px rgba(20,40,38,.28);
+    --font-mono: ui-monospace, "Cascadia Code", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    --font-sans: "Segoe UI", "Segoe UI Variable", "Helvetica Neue", Arial, sans-serif;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1413; --surface: #101c1b; --surface-2: #16211f;
+    --ink: #e7eeec; --ink-soft: #9fb0ac; --line: #24332f;
+    --accent: #3fc2b9; --accent-ink: #bff3ee; --accent-dim: #1c3a38;
+    --success: #4fbe7b; --success-dim: #16302170;
+    --danger: #e2685d; --danger-dim: #3a1c1970;
+    --warning: #e0ac55; --shadow: 0 12px 32px -16px rgba(0,0,0,.55);
+  }
+  :root[data-theme="light"] {
+    --bg: #f3f6f4; --surface: #ffffff; --surface-2: #e9edeb;
+    --ink: #142221; --ink-soft: #526460; --line: #d9e1de;
+    --accent: #0e7c86; --accent-ink: #063c42; --accent-dim: #dcefee;
+    --success: #2e8b57; --success-dim: #e3f3e8;
+    --danger: #c1443b; --danger-dim: #fbe7e5;
+    --warning: #a3701f; --shadow: 0 12px 32px -18px rgba(20,40,38,.28);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink); font-family: var(--font-sans);
+    line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 80px; }
+
+  .topbar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding-top: 6px; padding-bottom: 10px; }
+  .linkbar { height: 6px; border-radius: 4px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--line); }
+  .linkbar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-ink)); transition: width .35s ease; }
+  .topmeta { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); letter-spacing: .02em; }
+
+  .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  h1 { font-size: clamp(24px, 4vw, 32px); line-height: 1.15; margin: 0 0 12px; text-wrap: balance; letter-spacing: -.01em; }
+  h2 { font-size: 19px; margin: 0 0 10px; text-wrap: balance; }
+  p { color: var(--ink-soft); margin: 0 0 14px; }
+  strong { color: var(--ink); }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; box-shadow: var(--shadow); }
+  .grid4 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 22px; }
+  @media (max-width: 620px) { .grid4 { grid-template-columns: 1fr; } }
+  .comp-tile { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--surface-2); }
+  .comp-tile .tag { font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: .05em; }
+  .comp-tile .name { font-size: 13.5px; margin-top: 3px; color: var(--ink); }
+
+  button.primary {
+    font-family: var(--font-mono); font-size: 14px; letter-spacing: .02em; cursor: pointer;
+    background: var(--accent); color: var(--surface); border: none; border-radius: 9px;
+    padding: 13px 22px; box-shadow: var(--shadow);
+  }
+  button.primary:hover { filter: brightness(1.06); }
+  button.primary:focus-visible, button.ghost:focus-visible, .opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button.ghost {
+    font-family: var(--font-mono); font-size: 13px; cursor: pointer; background: transparent;
+    color: var(--ink-soft); border: 1px solid var(--line); border-radius: 9px; padding: 11px 18px;
+  }
+  button.ghost:hover { color: var(--ink); border-color: var(--ink-soft); }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  .btnrow { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; padding: 4px 9px; border-radius: 100px; border: 1px solid var(--line); color: var(--ink-soft); background: var(--surface-2); text-transform: uppercase; }
+
+  .qhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .qnum { font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .qtext { font-size: 17px; color: var(--ink); margin: 0 0 18px; text-wrap: balance; }
+
+  .opt { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px; margin-bottom: 9px; cursor: pointer; font-family: var(--font-sans); font-size: 14.5px; color: var(--ink); transition: border-color .15s, background .15s; }
+  .opt:hover { border-color: var(--accent); }
+  .opt .letter { font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 5px; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; flex: none; margin-top: 1px; }
+  .opt.selected { border-color: var(--accent); background: var(--accent-dim); }
+  .opt.correct { border-color: var(--success); background: var(--success-dim); }
+  .opt.incorrect { border-color: var(--danger); background: var(--danger-dim); }
+  .opt.correct .letter { border-color: var(--success); color: var(--success); }
+  .opt.incorrect .letter { border-color: var(--danger); color: var(--danger); }
+  .opt.disabled { cursor: default; }
+
+  .explain { display: none; margin-top: 4px; padding: 13px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); font-size: 13.5px; color: var(--ink-soft); }
+  .explain.show { display: block; }
+  .explain b { color: var(--ink); }
+  .explain .src { display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--accent); }
+
+  .scorewrap { display: flex; align-items: center; gap: 22px; margin-bottom: 20px; flex-wrap: wrap; }
+  .scoregauge { position: relative; width: 128px; height: 128px; flex: none; }
+  .scoregauge svg { transform: rotate(-90deg); }
+  .scoregauge .num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--font-mono); }
+  .scoregauge .num .val { font-size: 26px; font-variant-numeric: tabular-nums; }
+  .scoregauge .num .max { font-size: 11px; color: var(--ink-soft); }
+  .level-badge { font-family: var(--font-mono); font-size: 13px; letter-spacing: .02em; padding: 5px 11px; border-radius: 100px; display: inline-block; margin-bottom: 6px; }
+
+  .barrow { display: grid; grid-template-columns: 150px 1fr 48px; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .barrow .lbl { font-size: 13px; color: var(--ink); }
+  .barrow .track { height: 9px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .barrow .fill { height: 100%; border-radius: 6px; }
+  .barrow .pct { font-family: var(--font-mono); font-size: 12px; text-align: right; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+  .col2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0; }
+  @media (max-width: 560px) { .col2 { grid-template-columns: 1fr; } }
+  .verdict-box { border-radius: 12px; padding: 16px 17px; border: 1px solid var(--line); }
+  .verdict-box.good { background: var(--success-dim); border-color: var(--success); }
+  .verdict-box.bad { background: var(--danger-dim); border-color: var(--danger); }
+  .verdict-box .vt { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+  .verdict-box.good .vt { color: var(--success); }
+  .verdict-box.bad .vt { color: var(--danger); }
+  .verdict-box ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink); }
+  .verdict-box li { margin-bottom: 4px; }
+
+  .reviewfilters { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 16px; }
+  .filterbtn { font-family: var(--font-mono); font-size: 12px; padding: 7px 12px; border-radius: 100px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-soft); cursor: pointer; }
+  .filterbtn.active { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+
+  .reviewitem { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; background: var(--surface-2); }
+  .reviewitem.wrong { border-left: 3px solid var(--danger); }
+  .reviewitem.right { border-left: 3px solid var(--success); }
+  .reviewitem .rtop { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .reviewitem .rq { font-size: 14px; color: var(--ink); margin-bottom: 6px; }
+  .reviewitem .ryour { font-size: 13px; margin-bottom: 3px; }
+  .reviewitem .rcorrect { font-size: 13px; color: var(--success); margin-bottom: 6px; }
+  .reviewitem .rexp { font-size: 13px; color: var(--ink-soft); }
+  .reviewitem .rsrc { font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin-top: 4px; }
+
+  footer.note { margin-top: 26px; font-size: 12px; color: var(--ink-soft); font-family: var(--font-mono); }
+  .hidden { display: none !important; }
+</style>
+
+<div class="wrap">
+  <div class="topbar hidden" id="topbar">
+    <div class="linkbar"><span id="progressFill" style="width:0%"></span></div>
+    <div class="topmeta">
+      <span id="progressText">Question 0/0</span>
+      <span id="scoreLiveText">Score provisoire : 0</span>
+    </div>
+  </div>
+
+  <section id="screenIntro">
+    <p class="eyebrow">TP-01352 · Millésime 02 · Guide formateur REAC/RE</p>
+    <h1>QCM Bloc 2 — Concevoir et mettre en œuvre une solution<br>en réponse à un besoin d'évolution</h1>
+    <p>Construit à partir du <strong>Guide de révision stagiaire Bloc 2</strong> (1333 paragraphes, lu intégralement). Le guide le rappelle : une solution n'est pas le nom d'un produit — une réponse complète décrit l'architecture, les flux, la sécurité, les tests, les coûts et les limites. Les questions ci-dessous couvrent les 3 compétences sans raccourci, y compris les tableaux chiffrés et les pièges signalés par le guide lui-même.</p>
+
+    <div class="card">
+      <h2>Répartition par compétence</h2>
+      <div class="grid4">
+        <div class="comp-tile"><div class="tag">CP5</div><div class="name">Concevoir une solution technique</div></div>
+        <div class="comp-tile"><div class="tag">CP6</div><div class="name">Mettre en production</div></div>
+        <div class="comp-tile"><div class="tag">CP7</div><div class="name">Superviser l'infrastructure</div></div>
+      </div>
+      <p id="introCount">Chargement…</p>
+      <p style="margin-bottom:0">Une seule bonne réponse par question, pas de retour en arrière — comme à l'entretien technique.</p>
+      <div class="btnrow">
+        <button class="primary" id="startBtn">Commencer le QCM →</button>
+      </div>
+    </div>
+    <footer class="note">Source unique : AIS_Bloc2_Guide_revision_stagiaire.docx (REAC/RE, TP-01352, millésime 2023).</footer>
+  </section>
+
+  <section id="screenQuiz" class="hidden">
+    <div class="card">
+      <div class="qhead">
+        <span class="chip" id="compChip">CP5</span>
+        <span class="qnum" id="qNumLabel">Q1</span>
+      </div>
+      <p class="qtext" id="qText"></p>
+      <div id="optsWrap"></div>
+      <div class="explain" id="explainBox"></div>
+      <div class="btnrow">
+        <button class="primary" id="nextBtn" disabled>Question suivante →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenResults" class="hidden">
+    <p class="eyebrow">Résultat</p>
+    <h1 id="resultsTitle">Bilan de votre passage blanc</h1>
+
+    <div class="card">
+      <div class="scorewrap">
+        <div class="scoregauge">
+          <svg width="128" height="128" viewBox="0 0 128 128">
+            <circle cx="64" cy="64" r="54" fill="none" stroke="var(--surface-2)" stroke-width="12"/>
+            <circle id="gaugeCircle" cx="64" cy="64" r="54" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="339" stroke-dashoffset="339"/>
+          </svg>
+          <div class="num"><span class="val" id="scoreVal">0</span><span class="max" id="scoreMax">/ 0</span></div>
+        </div>
+        <div>
+          <span class="level-badge" id="levelBadge">—</span>
+          <p id="levelDesc" style="margin:0; max-width:420px;"></p>
+        </div>
+      </div>
+
+      <h2>Score par compétence</h2>
+      <div id="compBars"></div>
+
+      <div class="col2">
+        <div class="verdict-box good">
+          <div class="vt">Points forts</div>
+          <ul id="strengthsList"></ul>
+        </div>
+        <div class="verdict-box bad">
+          <div class="vt">Points à consolider</div>
+          <ul id="weaknessesList"></ul>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:30px;">Corrigé détaillé</h2>
+    <div class="reviewfilters" id="reviewFilters">
+      <button class="filterbtn active" data-f="all">Toutes</button>
+      <button class="filterbtn" data-f="wrong">Erreurs</button>
+      <button class="filterbtn" data-f="CP5">CP5</button>
+      <button class="filterbtn" data-f="CP6">CP6</button>
+      <button class="filterbtn" data-f="CP7">CP7</button>
+    </div>
+    <div id="reviewList"></div>
+
+    <div class="btnrow">
+      <button class="ghost" id="restartBtn">Recommencer un passage</button>
+    </div>
+    <footer class="note">Auto-évaluation générée localement dans votre navigateur — aucune donnée n'est envoyée.</footer>
+  </section>
+</div>
+
+<script>
+const COMP_NAMES = {
+  CP5: "Concevoir une solution technique",
+  CP6: "Mettre en production les évolutions",
+  CP7: "Mettre en œuvre et optimiser la supervision"
+};
+
+const QUESTIONS = [
+{comp:"CP5", q:"Un client exprime le besoin suivant : « mettre en place un cluster ». Selon le guide, comment un candidat AIS doit-il traiter cette demande avant toute proposition technique ?", opts:["La reformuler en objectifs mesurables : disponibilité attendue, charge, RTO/RPO, budget, compétences de maintenance et niveau de sécurité", "Choisir immédiatement la technologie de clustering la plus répandue du marché et la proposer telle quelle", "Refuser la demande tant qu'aucun budget précis n'a été communiqué par écrit", "Demander uniquement le nombre de serveurs physiques disponibles dans le datacenter"], correct:0, exp:"Le guide met en garde : « Ne pas convertir immédiatement le besoin en produit ». Une demande formulée comme une technologie doit être retraduite en exigences fonctionnelles, non fonctionnelles et contraintes mesurables avant toute proposition.", srcLabel:"cf. 1.1 — Comprendre le cahier des charges"},
+{comp:"CP5", q:"« La solution doit être performante » est un objectif jugé trop vague par le guide. Quelle reformulation illustre correctement un objectif non fonctionnel réellement testable ?", opts:["Le temps de réponse doit rester inférieur à 2 secondes pour 95 % des requêtes avec 300 utilisateurs simultanés", "La solution utilisera la dernière version disponible du logiciel choisi", "L'équipe technique jugera la performance satisfaisante après la mise en production", "Le fournisseur garantit la performance dans sa documentation commerciale"], correct:0, exp:"Un objectif non fonctionnel doit être mesurable et vérifiable par un test : seuil chiffré, pourcentage de réussite et charge simultanée précisée, contrairement à une formulation qualitative non testable.", srcLabel:"cf. 1.2 — Besoins fonctionnels et non fonctionnels"},
+{comp:"CP5", q:"Lors de l'analyse de l'existant, un candidat propose un dimensionnement basé sur des estimations non datées et non sourcées de la charge actuelle. Que dit le point de vigilance du guide sur cette pratique ?", opts:["Une architecture cible ne peut pas être correctement dimensionnée à partir d'estimations non justifiées ; les mesures doivent être datées, représentatives et sourcées", "C'est acceptable tant que le chiffre final semble cohérent avec l'expérience du candidat", "Seules les données fournies verbalement par le client comptent, aucune mesure technique n'est nécessaire", "Cette pratique est recommandée pour accélérer la phase d'analyse"], correct:0, exp:"Le POINT DE VIGILANCE est explicite : sans mesures datées, représentatives et sourcées de l'existant, tout dimensionnement de l'architecture cible repose sur des hypothèses non vérifiables.", srcLabel:"cf. 1.3 — Analyse de l'existant"},
+{comp:"CP5", q:"Un schéma d'architecture présenté en soutenance accumule de nombreux logos de produits, sans légende ni sens de circulation des flux. Que dit le guide sur ce type de schéma ?", opts:["Il ne permet pas d'évaluer la solution : un schéma lisible doit montrer les frontières de sécurité et les flux principaux", "C'est la meilleure façon de démontrer une bonne maîtrise technique auprès du jury", "Le nombre de logos affichés est le principal critère de qualité d'un schéma d'architecture", "Ce type de présentation est recommandé pour un public non technique uniquement"], correct:0, exp:"Le guide prévient qu'une accumulation de logos sans légende, sans sens de circulation ni dépendances ne permet pas d'évaluer la solution — un schéma doit faire apparaître zones, flux et frontières de sécurité.", srcLabel:"cf. 1.4 — Architecture logique, physique et flux"},
+{comp:"CP5", q:"Concernant la fiabilisation des informations utilisées pour concevoir une solution, quelle distinction le guide demande-t-il de faire systématiquement ?", opts:["Distinguer une capacité annoncée par un fournisseur d'une capacité réellement validée dans l'environnement de l'entreprise", "Ne consulter que la documentation en français, quelle que soit sa date de publication", "Se limiter à une seule source par choix technique afin de gagner du temps", "Considérer que toute documentation éditeur est valide indéfiniment, sans vérifier sa date"], correct:0, exp:"Le guide insiste sur la vérification de la date, de la version et du périmètre de validité d'une information, et sur la distinction entre une capacité annoncée commercialement et une capacité validée dans le contexte réel de l'entreprise.", srcLabel:"cf. 1.5 — Rechercher et fiabiliser les informations"},
+{comp:"CP5", q:"Lors de la comparaison de plusieurs solutions techniques avec des critères pondérés, que dit le guide à propos de l'attribution des notes ?", opts:["Les notes doivent être justifiées par des faits, des tests ou des sources ; il est incorrect de favoriser la solution déjà préférée sans démontrer l'écart", "La solution la moins chère doit systématiquement recevoir la meilleure note globale", "Il suffit qu'un seul critère soit favorable pour valider le choix final", "Les critères n'ont pas besoin d'être définis avant l'attribution des notes"], correct:0, exp:"Le guide met en garde contre les notations orientées : chaque note attribuée dans une matrice de décision doit reposer sur des faits, tests ou sources vérifiables, et non sur une préférence a priori.", srcLabel:"cf. 1.6 — Comparer plusieurs solutions"},
+{comp:"CP5", q:"D'après l'exemple de matrice de décision pondérée du guide (Sécurité 25 %, Disponibilité 20 %, TCO sur 3 ans 20 %, Exploitabilité 15 %, Évolutivité 10 %, Réversibilité 10 %), avec les notes A(4,4,3,5,4,4), B(5,5,2,3,5,2) et C(3,3,5,4,3,5) sur /5, quelle solution obtient le meilleur score pondéré global ?", opts:["La solution A, avec un score pondéré de 3,95/5, légèrement supérieur à B (3,80) malgré des notes individuelles parfois inférieures", "La solution B, car elle obtient les meilleures notes sur les deux critères les plus lourdement pondérés (sécurité et disponibilité)", "La solution C, car elle obtient la meilleure note sur le TCO, critère financier jugé prioritaire", "Les trois solutions obtiennent un score strictement identique une fois les pondérations appliquées"], correct:0, exp:"Le calcul pondéré donne A = 3,95, B = 3,80, C = 3,75. Bien que B domine sur sécurité et disponibilité, sa faiblesse marquée sur le TCO et la réversibilité fait basculer le score global en faveur de A — un piège classique si l'on se fie uniquement aux critères les mieux pondérés sans faire le calcul complet.", srcLabel:"cf. 1.7 — Exemple de matrice de décision"},
+{comp:"CP5", q:"Quelle différence le guide établit-il entre une maquette et un POC (Proof of Concept) ?", opts:["La maquette reproduit une architecture simplifiée pour vérifier le fonctionnement général, tandis que le POC démontre la faisabilité d'un point critique ou différenciant, sans valider toute la solution", "Une maquette et un POC désignent exactement la même démarche, appliquée à des échelles de projet différentes", "Le POC se déroule toujours après la mise en production, contrairement à la maquette", "La maquette valide systématiquement l'exploitation complète en production, contrairement au POC"], correct:0, exp:"La maquette vérifie le fonctionnement général avec des volumes et performances souvent réduits ; le POC cible un point précis et critique sans valider automatiquement l'ensemble de la solution ni son exploitation en production.", srcLabel:"cf. 1.8 — POC, maquette, pilote et environnement de test"},
+{comp:"CP5", q:"Un test consiste à simuler la perte d'un lien réseau et l'arrêt d'un nœud du cluster pour vérifier le basculement. À quelle catégorie de test cela correspond-il selon le guide ?", opts:["Résilience", "Régression", "Exploitabilité", "Connectivité"], correct:0, exp:"La catégorie « Résilience » couvre explicitement la perte d'un lien, l'arrêt d'un nœud, l'indisponibilité d'un service et le basculement — à distinguer des tests de régression (fonctions existantes non dégradées) ou de connectivité (DNS, routage, ports).", srcLabel:"cf. 1.9 — Types de tests à prévoir"},
+{comp:"CP5", q:"Une équipe projet ajoute un pare-feu, un antivirus et un MFA juste avant la mise en production, après avoir figé l'architecture. Cette pratique correspond-elle à une démarche Security by Design selon le guide ?", opts:["Non : les risques et mesures de sécurité doivent influencer l'architecture, les flux, les rôles, les tests et les procédures dès le début du projet, pas être ajoutés à la fin", "Oui, l'essentiel est que les trois mesures soient présentes au moment de la mise en production", "Oui, à condition que le MFA soit configuré en dernier pour ne pas retarder les tests fonctionnels", "Non, mais uniquement si le budget sécurité n'a pas été anticipé dans le TCO"], correct:0, exp:"Le guide est explicite : ajouter des mesures de sécurité en fin de projet ne constitue pas une démarche Security by Design. La sécurité doit être intégrée dès la conception, et non plaquée après coup.", srcLabel:"cf. 1.10 — Security by Design et conformité"},
+{comp:"CP5", q:"Une architecture met en place une réplication synchrone entre deux sites pour améliorer la disponibilité. Cette réplication protège-t-elle, à elle seule, contre une suppression accidentelle ou un chiffrement par rançongiciel ?", opts:["Non : une réplication synchrone peut améliorer la disponibilité tout en reproduisant immédiatement une suppression ou un chiffrement malveillant sur le site répliqué", "Oui, la réplication synchrone protège systématiquement contre toute forme de perte de données", "Non, car la réplication synchrone ne fonctionne jamais entre deux sites distincts", "Oui, à condition que la réplication soit exécutée au moins une fois par semaine"], correct:0, exp:"Le guide distingue haute disponibilité, sauvegarde et PRA : une réplication synchrone propage instantanément les écritures, y compris une suppression malveillante ou un chiffrement — seule une sauvegarde indépendante, isolée dans le temps, protège contre ce scénario.", srcLabel:"cf. 1.11 — Disponibilité, continuité et dépendances"},
+{comp:"CP5", q:"Un cluster de deux nœuds est correctement dimensionné pour supporter la charge normale de l'entreprise. Le guide alerte sur quel scénario souvent négligé lors du dimensionnement ?", opts:["La capacité restante après la perte d'un nœud : un cluster capable de supporter la charge normale peut devenir insuffisant après la panne d'un hôte", "Le coût d'acquisition initial du second nœud, qui doit toujours être identique au premier", "Le nombre de licences nécessaires en environnement de développement uniquement", "La compatibilité entre les deux nœuds avec la version la plus ancienne du système d'exploitation"], correct:0, exp:"Le guide insiste : le dimensionnement doit vérifier le scénario de panne prévu (perte d'un nœud dans une architecture redondante), pas uniquement la situation nominale à pleine capacité.", srcLabel:"cf. 1.12 — Dimensionnement et capacity planning"},
+{comp:"CP5", q:"Dans une étude de coûts, des licences perpétuelles et du matériel acheté à l'installation relèvent de quelle famille de coûts, par opposition aux abonnements et à l'énergie consommée en exploitation ?", opts:["CAPEX (dépense d'investissement initiale), par opposition à l'OPEX (dépense récurrente d'exploitation)", "OPEX, par opposition au CAPEX qui couvre uniquement les abonnements", "Coût de projet, catégorie qui englobe indifféremment CAPEX et OPEX", "Coût de fin de vie, car tout achat matériel finit par être démantelé"], correct:0, exp:"CAPEX regroupe les dépenses d'investissement initiales (matériel, licences perpétuelles, câblage) ; OPEX regroupe les dépenses récurrentes (abonnements, support, énergie, exploitation) — une distinction essentielle pour construire un TCO complet.", srcLabel:"cf. 1.13 — TCO, CAPEX, OPEX et licences"},
+{comp:"CP5", q:"Dans le vocabulaire de gestion de projet du guide, quelle différence distingue le RACI du registre RAID (Risks, Assumptions, Issues, Dependencies) — à ne pas confondre avec la technologie de stockage du même nom ?", opts:["Le RACI clarifie qui réalise, valide, conseille et doit être informé pour chaque tâche, tandis que le RAID (projet) suit risques, hypothèses, problèmes et dépendances", "RACI et RAID désignent tous deux exclusivement des technologies de résilience de stockage à disques multiples", "Le RAID (projet) sert uniquement à visualiser les durées et jalons, comme un diagramme de Gantt", "Le RACI est un registre de risques, tandis que le RAID (projet) répartit les rôles de l'équipe"], correct:0, exp:"Piège volontaire de vocabulaire : dans ce guide, RAID désigne un outil de suivi de gestion de projet (Risks, Assumptions, Issues, Dependencies), homonyme sans rapport avec le RAID de stockage disque. RACI, lui, répartit les responsabilités (Réalise/Approuve/Consulté/Informé).", srcLabel:"cf. 1.14 — Gestion de projet"},
+{comp:"CP5", q:"Lors de la présentation d'une proposition technique au jury, quelle formulation est jugée insuffisante par le POINT JURY du guide ?", opts:["« Cette solution est la meilleure », sans préciser le critère satisfait, la preuve associée, le coût et les limites", "« Cette solution satisfait le critère de disponibilité avec un test de basculement réussi en moins de 5 minutes, pour un coût de X euros, avec la limite suivante… »", "Une argumentation qui relie chaque décision à un besoin ou une contrainte précise", "Une proposition qui distingue clairement ce qui a été testé de ce qui reste à prévoir"], correct:0, exp:"Le POINT JURY est explicite : affirmer qu'une solution est « la meilleure » sans preuve est insuffisant. Chaque décision doit être reliée à un critère, une preuve, un coût et des limites explicites.", srcLabel:"cf. 1.15 — Rédiger et présenter la proposition"},
+
+{comp:"CP6", q:"Un changement est répétitif, à faible risque, documenté et préautorisé selon une procédure déjà connue. Quel type de changement le guide lui attribue-t-il ?", opts:["Changement standard", "Changement normal", "Changement urgent", "Changement majeur"], correct:0, exp:"Le changement standard est défini par le guide comme faible risque, répétitif, documenté et préautorisé — à distinguer du changement normal (analyse et validation adaptées au risque) et du changement urgent (procédure accélérée avec revue a posteriori).", srcLabel:"cf. 2.1 — Demande de changement et gouvernance"},
+{comp:"CP6", q:"Une intervention urgente doit être réalisée en pleine nuit pour répondre à un incident critique. Le guide autorise-t-il de s'affranchir de la traçabilité et de la validation dans ce contexte ?", opts:["Non : l'urgence ne supprime ni la traçabilité ni la validation, le changement urgent doit être documenté, contrôlé et revu après l'intervention", "Oui, un changement urgent est par définition exempté de toute documentation", "Oui, mais uniquement si l'intervention dure moins de 30 minutes", "Non, mais uniquement pour les changements affectant plus de 50 utilisateurs"], correct:0, exp:"Le guide est catégorique : même en urgence, le changement doit être documenté, contrôlé et faire l'objet d'une revue a posteriori — l'urgence justifie une procédure accélérée, pas l'absence de traçabilité.", srcLabel:"cf. 2.1 — ATTENTION"},
+{comp:"CP6", q:"Pourquoi le guide insiste-t-il sur le fait que les écarts entre l'environnement de préproduction et celui de production doivent être connus avant une mise en production ?", opts:["Parce que des différences de versions, volumes, réseau, identité, certificats, stockage ou règles de sécurité peuvent invalider les résultats obtenus en préproduction", "Parce que la préproduction et la production doivent toujours être strictement identiques en tout point, sans exception", "Parce que seule la préproduction est soumise aux SLA et à la sécurité, contrairement à la production", "Parce que les tests réalisés en préproduction n'ont légalement aucune valeur probante"], correct:0, exp:"Le MÉMO précise que les écarts (versions, volumes, réseau, identité, certificats, stockage, performances, données, sauvegardes, règles de sécurité) doivent être identifiés, car ils peuvent expliquer qu'un comportement validé en préproduction diffère en production.", srcLabel:"cf. 2.2 — Environnements et promotion vers la production"},
+{comp:"CP6", q:"Dans un plan de mise en production, à quoi correspond la rubrique « Hypercare » ?", opts:["Une surveillance renforcée, avec équipe disponible, pendant une durée définie après le déploiement, avec des critères de sortie", "La liste des accès d'administration nécessaires avant le début de l'intervention", "Le document décrivant uniquement les étapes de retour arrière en cas d'échec", "La phase de test de charge réalisée avant tout déploiement en préproduction"], correct:0, exp:"L'hypercare est une période de surveillance et de support renforcés après la mise en production, avec des critères de sortie définis — distincte de la préparation, de l'exécution ou du retour arrière.", srcLabel:"cf. 2.3 — Contenu d'un plan de mise en production"},
+{comp:"CP6", q:"Avant une mise en production, un snapshot de la machine virtuelle a été pris pour « sécuriser » l'opération. Le guide considère-t-il cela suffisant en remplacement d'une sauvegarde indépendante ?", opts:["Non : un snapshot peut faciliter un retour local rapide, mais ne remplace pas une sauvegarde indépendante ni un plan de reprise ; sa durée de conservation et son impact sur les performances doivent être maîtrisés", "Oui, un snapshot pris juste avant l'intervention remplace entièrement une sauvegarde et un plan de reprise", "Non, car un snapshot ne peut techniquement être pris que sur des machines physiques, jamais virtuelles", "Oui, à condition que le snapshot soit conservé indéfiniment sur le même datastore"], correct:0, exp:"Le guide reprend ce point de vigilance déjà présent en préparation d'une mise en production : le snapshot est un filet local temporaire, pas un substitut à une sauvegarde indépendante testée.", srcLabel:"cf. 2.4 — Préparation et prérequis"},
+{comp:"CP6", q:"Dans la matrice risques/Go-No-Go du guide, quel est le déclencheur de rollback associé au risque « sauvegarde non exploitable » ?", opts:["Restauration impossible ou preuve de restauration absente", "Seuil de saturation de capacité dépassé", "Service critique non joignable lors du test de dépendance", "Aucun intervenant habilité disponible pendant la fenêtre"], correct:0, exp:"Le tableau associe explicitement au risque « sauvegarde non exploitable » la mesure préventive « test de restauration et contrôle d'intégrité » et le déclencheur No-Go « restauration impossible ou preuve absente ».", srcLabel:"cf. 2.5 — Analyse des risques et critères Go/No-Go"},
+{comp:"CP6", q:"Une nouvelle version d'une application est exposée à une petite part des utilisateurs, avec un routage précis et des métriques automatiques permettant une détection progressive des anomalies. Quelle stratégie de déploiement cela décrit-il ?", opts:["Canary", "Blue/Green", "Big bang", "Rolling"], correct:0, exp:"Le déploiement Canary expose la nouvelle version à une petite part du trafic ou des utilisateurs, avec un besoin de routage, de métriques et de critères automatiques pour une détection progressive — à distinguer de Blue/Green (bascule complète entre deux environnements).", srcLabel:"cf. 2.6 — Stratégies de déploiement"},
+{comp:"CP6", q:"Une équipe affirme qu'une stratégie de déploiement Blue/Green est toujours simple à mettre en œuvre puisque le retour arrière consiste juste à rebasculer le trafic vers l'ancien environnement. Le guide valide-t-il cette affirmation dans tous les cas ?", opts:["Non : Blue/Green n'est pas automatiquement simple lorsqu'une base de données a été modifiée, car les données peuvent ne plus être compatibles entre les deux environnements", "Oui, Blue/Green est par définition simple dans toutes les situations, sans exception", "Non, car Blue/Green ne peut jamais être utilisé avec une base de données", "Oui, à condition que les deux environnements utilisent la même adresse IP"], correct:0, exp:"Le guide nuance : la simplicité apparente du retour arrière Blue/Green disparaît si la base de données a été modifiée entre les deux environnements, rendant la bascule arrière incompatible avec les nouvelles données.", srcLabel:"cf. 2.6 — ATTENTION"},
+{comp:"CP6", q:"Quelle différence distingue la recette technique de la recette fonctionnelle lors des tests de mise en production ?", opts:["La recette technique valide l'intégration, les performances, la sécurité et l'exploitation, tandis que la recette fonctionnelle valide que les utilisateurs ou le métier obtiennent le résultat attendu", "Les deux recettes désignent exactement la même démarche, réalisée par des équipes différentes", "La recette fonctionnelle ne peut être réalisée qu'après la mise en production complète", "La recette technique est facultative dès lors que la recette fonctionnelle est validée"], correct:0, exp:"Le guide distingue deux angles complémentaires : la recette technique porte sur l'intégration/performance/sécurité/sauvegardes/exploitation, la recette fonctionnelle porte sur le résultat obtenu du point de vue métier/utilisateur.", srcLabel:"cf. 2.7 — Tests et recette"},
+{comp:"CP6", q:"Après une migration de données, la copie de l'ensemble des fichiers s'est déroulée sans erreur. Cela suffit-il, selon le guide, à démontrer que l'application fonctionne correctement avec ces données ?", opts:["Non : une copie de fichiers réussie ne démontre pas que l'application fonctionne ; droits, métadonnées, liens, dépendances, encodages, performances et contrôles métier doivent aussi être validés", "Oui, une copie de fichiers sans erreur garantit à elle seule le bon fonctionnement applicatif", "Non, car une migration de données ne peut historiquement porter que sur des bases de données, jamais des fichiers", "Oui, à condition que le volume total de données copiées corresponde exactement au volume source"], correct:0, exp:"Le guide alerte : le succès technique d'une copie ne prouve rien sur le fonctionnement applicatif réel — droits, métadonnées, liens, dépendances, encodages et contrôles métier doivent être vérifiés séparément.", srcLabel:"cf. 2.8 — Migration des données et services"},
+{comp:"CP6", q:"Dans un plan de retour arrière, à quoi correspond le « point de non-retour » ?", opts:["L'étape après laquelle le retour nécessite une procédure différente ou devient impossible", "Le moment précis où la fenêtre de maintenance officielle se termine", "Le premier test technique réalisé en environnement de préproduction", "La date de signature du contrat de support avec le fournisseur"], correct:0, exp:"Le point de non-retour marque la limite au-delà de laquelle un rollback simple n'est plus possible ou doit suivre une procédure totalement différente — un élément clé à identifier avant toute mise en production.", srcLabel:"cf. 2.9 — Plan de retour arrière"},
+{comp:"CP6", q:"Un candidat affirme en entretien technique : « en cas de problème, on restaure la sauvegarde ». Le POINT JURY du guide considère-t-il cette réponse suffisante pour décrire un plan de retour arrière ?", opts:["Non : il faut préciser les volumes concernés, la durée réelle, les dépendances et l'ordre de reprise, sinon l'affirmation reste insuffisante", "Oui, mentionner la restauration de la sauvegarde suffit à démontrer la maîtrise du retour arrière", "Non, car un plan de retour arrière ne doit jamais mentionner de sauvegarde", "Oui, à condition que la sauvegarde ait été réalisée le jour même"], correct:0, exp:"Le POINT JURY précise qu'un plan de retour arrière réaliste doit être chronométré et détaillé (volumes, durée, dépendances, ordre de reprise) — une réponse générique sur la restauration ne suffit pas.", srcLabel:"cf. 2.9 — POINT JURY"},
+{comp:"CP6", q:"Un plan de reprise d'activité (PRA) existe et a été rédigé il y a deux ans, mais n'a jamais été testé concrètement depuis. Comment le guide qualifie-t-il ce document ?", opts:["Un document de PRA non testé reste une hypothèse ; le test doit produire des résultats, des écarts et un plan d'amélioration", "Un PRA rédigé et validé par écrit est suffisant en soi, sans nécessiter de test pratique", "Un PRA n'a de valeur qu'après cinq ans d'ancienneté sans modification", "Un PRA non testé équivaut à l'absence totale de plan de reprise, sans nuance possible"], correct:0, exp:"Le guide considère qu'un PRA non testé « reste une hypothèse » : seul un test (même partiel ou sur table selon le risque) produit des résultats concrets, des écarts mesurés et un plan d'amélioration exploitable.", srcLabel:"cf. 2.10 — Tester les PRI et PCI"},
+{comp:"CP6", q:"Quel type d'information doit être communiqué aux parties prenantes PENDANT une fenêtre de changement, selon le guide, en plus de l'avancement général ?", opts:["Les incidents rencontrés, les décisions prises, les retards, tout nouveau risque et l'heure prévisionnelle de fin", "Uniquement le nom des techniciens présents sur site pendant l'intervention", "Le détail exhaustif du code source des scripts exécutés", "Rien : aucune communication n'est nécessaire pendant la fenêtre de changement elle-même"], correct:0, exp:"Le tableau du guide précise que la communication « Pendant » couvre l'avancement, les incidents, les décisions, les retards, les nouveaux risques et l'heure prévisionnelle — pour tenir informées les parties prenantes en temps réel.", srcLabel:"cf. 2.11 — Communication et accompagnement du changement"},
+{comp:"CP6", q:"Le message envoyé aux utilisateurs finaux après une mise en production doit-il être, selon le guide, une copie du journal technique de l'intervention ?", opts:["Non : le message aux utilisateurs précise l'impact, les actions attendues et le point de contact, avec un vocabulaire adapté, contrairement au journal technique", "Oui, transmettre le journal technique intégral garantit la transparence la plus complète possible", "Non, car aucune communication ne doit jamais être envoyée aux utilisateurs finaux", "Oui, mais uniquement si l'intervention a duré plus de 4 heures"], correct:0, exp:"Le MÉMO précise que le message utilisateur ne doit pas être une copie du journal technique : il doit rester compréhensible, centré sur l'impact réel et les actions attendues, avec un vocabulaire adapté au destinataire.", srcLabel:"cf. 2.11 — MÉMO"},
+{comp:"CP6", q:"Selon le POINT JURY du guide, en quoi le transfert de compétences après une mise en production ne se limite-t-il pas à l'envoi d'un document ?", opts:["Il faut identifier le public, les objectifs, le support, une démonstration, des exercices pratiques et la validation de la compréhension", "Il suffit d'archiver la documentation dans un espace partagé accessible à toute l'entreprise", "Le transfert de compétences ne concerne que les prestataires externes, jamais les équipes internes", "Un simple e-mail de notification constitue une preuve suffisante de transfert de compétences"], correct:0, exp:"Le POINT JURY liste explicitement les éléments attendus d'un vrai transfert de compétences : public identifié, objectifs, support pédagogique, démonstration, exercices et vérification de la compréhension — bien au-delà d'un envoi de document.", srcLabel:"cf. 2.12 — Documentation et transfert de compétences"},
+{comp:"CP6", q:"À quel moment une mise en production est-elle réellement considérée comme clôturée, selon le MÉMO du guide ?", opts:["Après validation de la stabilité, mise à jour de la documentation, transfert de compétences effectué et traitement des actions restantes", "Dès que le déploiement technique a été exécuté sans message d'erreur", "Dès que la fenêtre de maintenance planifiée est officiellement terminée", "Dès que le client a signé l'ordre de mise en production, avant même le déploiement"], correct:0, exp:"Le guide précise que la clôture d'une mise en production suppose la validation de la stabilité, la mise à jour documentaire, le transfert de compétences et le traitement des actions restantes — pas seulement la fin technique du déploiement.", srcLabel:"cf. 2.13 — Hypercare, stabilisation et RETEX"},
+
+{comp:"CP7", q:"Une entreprise utilise les mêmes journaux à la fois pour sa solution de supervision et pour son SIEM. Le guide considère-t-il que ces deux outils poursuivent la même finalité ?", opts:["Non : la supervision vise principalement disponibilité, performance et exploitation, tandis que le SIEM vise la détection et l'analyse de sécurité", "Oui, supervision et SIEM ont exactement la même finalité et peuvent être considérés comme interchangeables", "Non, car un SIEM ne peut techniquement jamais exploiter les mêmes journaux qu'une solution de supervision", "Oui, mais uniquement lorsque les deux outils sont fournis par le même éditeur"], correct:0, exp:"Le guide distingue clairement les finalités : supervision = disponibilité/performance/exploitation ; SIEM = détection et analyse de sécurité — même en partageant certaines sources de journaux.", srcLabel:"cf. 3.1 — Supervision, observabilité et journalisation"},
+{comp:"CP7", q:"Un serveur répond correctement au ping (ICMP), mais l'application qu'il héberge est indisponible à cause d'un certificat TLS expiré. Que démontre ce scénario, selon le MÉMO du guide sur le modèle de service ?", opts:["Un équipement disponible ne garantit pas que le service est utilisable : la supervision doit représenter les services rendus et leurs dépendances, pas seulement les équipements", "Le ping est à lui seul un indicateur suffisant pour garantir la disponibilité complète d'un service applicatif", "Ce scénario est impossible techniquement, un certificat expiré bloque toujours également la réponse ICMP", "La supervision d'un certificat TLS ne fait jamais partie du périmètre de la supervision applicative"], correct:0, exp:"Le guide illustre précisément ce cas : « Un serveur peut répondre au ping alors que l'application, le certificat ou la base de données est en échec » — d'où la nécessité de modéliser le service et ses dépendances, pas seulement l'équipement.", srcLabel:"cf. 3.2 — Construire un modèle de service"},
+{comp:"CP7", q:"Quelle différence distingue un KPI d'un KRI dans le vocabulaire de supervision du guide ?", opts:["Le KPI est un indicateur de pilotage de la production ou du service (ex. MTTR), tandis que le KRI est un indicateur de risque (ex. pourcentage de certificats expirant sous 30 jours)", "KPI et KRI désignent exactement la même chose, seul le nom change selon le secteur d'activité", "Le KRI mesure uniquement la satisfaction client, jamais un risque technique", "Le KPI ne peut être défini que pour des services soumis à un SLA contractuel formel"], correct:0, exp:"Le tableau du guide distingue clairement : KPI = indicateur de pilotage (ex. MTTR, taux de sauvegarde réussie), KRI = indicateur de risque (ex. certificats bientôt expirés) — deux angles complémentaires de la supervision.", srcLabel:"cf. 3.3 — SLI, SLO, SLA et KPI"},
+{comp:"CP7", q:"Selon la table de correspondance du guide, à quelle indisponibilité mensuelle maximale approximative correspond un objectif de disponibilité de 99,95 % ?", opts:["Environ 21 minutes et 36 secondes sur 30 jours", "Environ 7 heures et 12 minutes sur 30 jours", "Environ 43 minutes et 12 secondes sur 30 jours", "Environ 4 minutes et 19 secondes sur 30 jours"], correct:0, exp:"Le tableau du guide donne précisément : 99 % ≈ 7h12min, 99,9 % ≈ 43min12s, 99,95 % ≈ 21min36s, 99,99 % ≈ 4min19s d'indisponibilité maximale sur 30 jours.", srcLabel:"cf. 3.3 — SLI, SLO, SLA et KPI"},
+{comp:"CP7", q:"Deux organisations affichent toutes deux « 99,9 % de disponibilité mensuelle » pour un même type de service. Le guide indique-t-il que ces deux chiffres sont nécessairement comparables ?", opts:["Non : le calcul dépend du périmètre et des exclusions (plage de service, maintenances planifiées, dépendances externes, méthode de mesure), qui doivent être explicités", "Oui, un pourcentage de disponibilité est une mesure universelle strictement comparable entre deux organisations quelconques", "Non, car la disponibilité ne peut légalement être exprimée qu'en heures, jamais en pourcentage", "Oui, à condition que les deux organisations utilisent le même fournisseur cloud"], correct:0, exp:"Le guide précise que le calcul de disponibilité dépend du périmètre retenu et des exclusions (maintenances planifiées, dépendances externes, méthode de mesure) — deux chiffres identiques ne sont donc pas automatiquement comparables sans connaître ces paramètres.", srcLabel:"cf. 3.3 — ATTENTION"},
+{comp:"CP7", q:"Une équipe collecte une métrique technique sans lui associer de destinataire, de seuil, de contexte ni d'usage défini. Que dit le MÉMO du guide sur la pertinence de cette pratique ?", opts:["Un indicateur est pertinent s'il permet une décision ou une action ; collecter une métrique sans destinataire, seuil, contexte ni usage augmente le bruit et le coût sans améliorer le service", "Plus le nombre de métriques collectées est élevé, plus la supervision est automatiquement performante", "Une métrique n'a de valeur que si elle est collectée toutes les secondes, quelle que soit son utilité", "Le contexte d'usage d'une métrique n'a aucune influence sur sa pertinence pour la supervision"], correct:0, exp:"Le guide est clair : sans destinataire, seuil, contexte ni usage défini, une métrique collectée n'apporte que du bruit et un coût de stockage supplémentaire, sans réelle valeur de pilotage.", srcLabel:"cf. 3.4 — Choisir des indicateurs pertinents"},
+{comp:"CP7", q:"Deux disques atteignent respectivement 85 % (stable depuis un an) et 60 % (mais augmentant de 10 % par jour) d'occupation. Lequel présente, selon la logique du guide sur les seuils, le risque le plus urgent à traiter malgré un taux d'occupation inférieur ?", opts:["Le disque à 60 % qui augmente de 10 % par jour : sa vitesse de croissance en fait un risque plus urgent que le disque stable à 85 %", "Le disque à 85 % stable depuis un an, car le seuil absolu de 80 % est toujours plus critique que la tendance", "Les deux disques présentent un risque strictement identique puisque 85 % reste supérieur à 60 %", "Aucun des deux disques ne présente de risque tant que le seuil de 90 % n'est pas atteint"], correct:0, exp:"Le guide illustre précisément ce cas : « Un disque à 85 % stable depuis un an n'a pas le même risque qu'un disque à 60 % qui gagne 10 % par jour » — un seuil statique isolé de sa tendance de croissance peut masquer le risque réel.", srcLabel:"cf. 3.5 — Seuils, alertes et réduction du bruit"},
+{comp:"CP7", q:"Dans le cycle de vie d'une alerte décrit par le guide, quelle étape suit immédiatement la « qualification » (composant, service, impact, cause probable, doublons) ?", opts:["La notification au bon destinataire par le canal prévu", "La clôture définitive de l'alerte sans vérification du rétablissement", "L'ouverture automatique d'un problème, sans passer par le diagnostic", "La détection de l'événement ou du franchissement de seuil"], correct:0, exp:"L'ordre donné par le guide est : détection → qualification → notification → acquittement/prise en charge → diagnostic et action → vérification du rétablissement et clôture → analyse de tendance. La notification suit directement la qualification.", srcLabel:"cf. 3.6 — Gravité et cycle de vie d'une alerte"},
+{comp:"CP7", q:"Quelle différence distingue une supervision « black-box » d'une supervision « white-box » selon le guide ?", opts:["Le black-box mesure l'expérience utilisateur externe mais explique peu la cause, tandis que le white-box s'appuie sur des mesures internes qui aident au diagnostic", "Le black-box et le white-box désignent la même méthode, appliquée respectivement au réseau et aux serveurs", "Le white-box ne peut être utilisé que sur des équipements réseau, jamais sur des applications", "Le black-box nécessite systématiquement l'installation d'un agent local sur la cible supervisée"], correct:0, exp:"Black-box teste le résultat visible de l'extérieur (mesure l'expérience mais explique peu la cause) ; white-box exploite des mesures internes des composants (aide au diagnostic mais peut manquer une vision de bout en bout).", srcLabel:"cf. 3.7 — Supervision active, passive, avec agent et sans agent"},
+{comp:"CP7", q:"Un service interne centralise les journaux réseau, Unix/Linux et d'appliances vers un collecteur central. Quelle technologie/protocole correspond typiquement à cet usage selon le guide ?", opts:["Syslog", "SNMP", "NetFlow / IPFIX", "WMI / WBEM / CIM"], correct:0, exp:"Le guide associe explicitement Syslog à « la centralisation des journaux réseau, Unix/Linux et appliances », avec un point de vigilance sur le transport, l'horodatage, l'intégrité, le volume et la rétention.", srcLabel:"cf. 3.8 — Protocoles et sources de données"},
+{comp:"CP7", q:"Pourquoi le guide déconseille-t-il l'usage de SNMPv1 ou SNMPv2c dans un environnement sensible, au profit de SNMPv3 ?", opts:["Parce que SNMPv1/v2c reposent sur une communauté insuffisante pour un environnement sensible, tandis que SNMPv3 permet authentification et chiffrement selon le niveau configuré", "Parce que SNMPv1/v2c ne peuvent techniquement interroger que des équipements réseau, jamais des serveurs", "Parce que SNMPv3 est plus ancien et donc mieux éprouvé que les versions 1 et 2c", "Parce que SNMPv1/v2c ne permettent aucune lecture de valeur via une commande GET"], correct:0, exp:"Le guide précise que SNMPv1/v2c s'appuient sur une simple chaîne de communauté, jugée insuffisante en environnement sensible, alors que SNMPv3 apporte authentification et chiffrement configurables.", srcLabel:"cf. 3.9 — SNMP, MIB, OID et traps"},
+{comp:"CP7", q:"Pour la collecte de supervision via WMI sur des serveurs Windows, quelle pratique le guide déconseille-t-il explicitement ?", opts:["Utiliser un compte administrateur de domaine pour la supervision ; les comptes de collecte doivent disposer uniquement des droits strictement nécessaires", "Utiliser la commande Get-WinEvent pour interroger les journaux avec des filtres et des périodes précises", "Centraliser les événements Windows sans agent tiers via Windows Event Forwarding", "Utiliser Get-Counter pour lire les compteurs de performance Windows"], correct:0, exp:"Le guide met en garde : les comptes de collecte WMI doivent avoir des droits minimaux, et il faut « éviter d'utiliser un compte administrateur de domaine pour la supervision », qui représenterait une élévation de privilèges disproportionnée.", srcLabel:"cf. 3.10 — WMI, journaux Windows et commandes utiles"},
+{comp:"CP7", q:"Pourquoi la centralisation des journaux via Syslog augmente-t-elle, selon le guide, non seulement leur valeur mais aussi leur sensibilité ?", opts:["Parce qu'un dépôt centralisé regroupe potentiellement des informations sensibles de multiples sources, nécessitant de protéger accès, transport, intégrité, sauvegardes et durées de conservation", "Parce que la centralisation rend les journaux automatiquement publics sur Internet par défaut", "Parce qu'un collecteur Syslog chiffre systématiquement tous les journaux qu'il reçoit sans configuration", "Parce que la centralisation réduit toujours le volume de données à protéger"], correct:0, exp:"Le guide alerte : centraliser des journaux issus de nombreuses sources en fait une cible de choix, ce qui impose de protéger les accès, le transport, l'intégrité, les sauvegardes et la durée de conservation du dépôt central.", srcLabel:"cf. 3.11 — Syslog et centralisation des journaux"},
+{comp:"CP7", q:"Une hausse soudaine du volume de trafic est détectée via NetFlow/IPFIX. Le guide considère-t-il que cette seule observation suffit à conclure à un incident de sécurité ?", opts:["Non : une augmentation de trafic ne prouve pas seule un incident ; elle doit être corrélée aux changements, applications et journaux", "Oui, toute augmentation de trafic détectée par NetFlow constitue automatiquement la preuve d'un incident de sécurité", "Non, car NetFlow ne peut techniquement mesurer que le trafic chiffré", "Oui, mais uniquement si l'augmentation dépasse 100 % du trafic moyen habituel"], correct:0, exp:"Le guide précise qu'une hausse de trafic doit être corrélée aux changements planifiés, aux applications concernées et aux journaux disponibles avant de conclure à un incident — l'observation seule ne suffit pas.", srcLabel:"cf. 3.12 — NetFlow, IPFIX et analyse des flux"},
+{comp:"CP7", q:"Dans une architecture de supervision distribuée, quel est le rôle spécifique d'un poller/proxy/collecteur, par opposition au serveur central ?", opts:["Assurer la collecte locale dans un site ou une zone filtrée, avec mise en tampon, tandis que le serveur central gère la configuration, la corrélation et la vision globale", "Stocker exclusivement les journaux structurés au format base de données relationnelle", "Remplacer entièrement le serveur central en cas de panne, sans aucune limitation fonctionnelle", "Générer uniquement les tableaux de bord finaux destinés aux utilisateurs métier"], correct:0, exp:"Le poller/collecteur assure la collecte locale (site ou zone filtrée) avec mise en tampon, tandis que le serveur central concentre configuration, corrélation, gestion des utilisateurs et vision globale — deux rôles complémentaires.", srcLabel:"cf. 3.13 — Architecture d'une supervision distribuée"},
+{comp:"CP7", q:"Le lien WAN reliant un site distant au serveur de supervision central tombe en panne pendant plusieurs heures. Que recommande le MÉMO du guide pour que la supervision locale continue de fonctionner ?", opts:["Prévoir une mise en tampon, une autonomie locale du collecteur, une resynchronisation ultérieure et une supervision de la supervision elle-même", "Considérer que la supervision du site distant est nécessairement perdue et ne peut être reconstituée après coup", "Basculer immédiatement toute la collecte du site distant vers le SIEM central, qui prend automatiquement le relais", "Suspendre toute alerte du site jusqu'au retour du lien WAN, sans mécanisme de compensation"], correct:0, exp:"Le guide recommande explicitement de prévoir le fonctionnement en cas de perte du lien WAN ou du serveur central : mise en tampon locale, autonomie temporaire, resynchronisation au retour du lien, et supervision de l'outil de supervision lui-même.", srcLabel:"cf. 3.13 — MÉMO"},
+{comp:"CP7", q:"Quel type de tableau de bord correspond, selon le guide, au public « Responsable / DSI » ?", opts:["Disponibilité par service, respect des SLA, incidents majeurs, capacité et risques", "Alertes actives, dépendances, capacité et runbooks détaillés pour l'exploitation quotidienne", "Métriques détaillées, logs bruts, tendances et top consommateurs techniques", "État des services perçu uniquement du point de vue du client final"], correct:0, exp:"Le guide associe au public Responsable/DSI un tableau centré sur la disponibilité par service, le respect des SLA, les incidents majeurs, la capacité, les coûts et les risques — un niveau de synthèse différent de celui destiné à l'exploitation ou à l'administrateur technique.", srcLabel:"cf. 3.14 — Tableaux de bord exploitables"},
+{comp:"CP7", q:"Pourquoi le guide met-il en garde contre l'utilisation d'une simple moyenne pour analyser des données de séries temporelles ?", opts:["Parce qu'une moyenne peut masquer un pic critique ; il faut utiliser selon le besoin le maximum, le minimum, un percentile, un taux, une dérivée ou une distribution", "Parce qu'une moyenne ne peut techniquement être calculée que sur des données non horodatées", "Parce que les bases de séries temporelles ne permettent pas de stocker de valeurs numériques", "Parce qu'une moyenne est toujours plus précise qu'un percentile, quel que soit le contexte"], correct:0, exp:"Le guide prévient explicitement qu'une moyenne peut lisser et masquer un pic critique — le choix de l'agrégation (max, min, percentile, taux, dérivée, distribution) doit dépendre du besoin réel d'analyse.", srcLabel:"cf. 3.15 — Bases de données de séries temporelles"},
+{comp:"CP7", q:"Une supervision utilise un très grand nombre d'étiquettes (labels) différentes pour chaque métrique collectée. Quel risque le guide associe-t-il à cette pratique ?", opts:["Une cardinalité excessive des étiquettes peut dégrader fortement les performances et le coût de la base de séries temporelles", "Aucun risque : plus le nombre d'étiquettes est élevé, plus la précision de l'analyse augmente sans contrepartie", "Ce risque ne concerne que les journaux textuels, jamais les métriques numériques horodatées", "Les étiquettes n'ont aucun impact sur le coût de stockage, seule la fréquence de collecte en a un"], correct:0, exp:"Le guide alerte sur la cardinalité excessive des étiquettes, qui peut fortement dégrader les performances et le coût des bases de séries temporelles — un point souvent sous-estimé lors de la conception de la supervision.", srcLabel:"cf. 3.15 — ATTENTION"},
+{comp:"CP7", q:"Dans la démarche de capacity planning décrite par le guide, quelle est la toute première étape avant de calculer une tendance de croissance ?", opts:["Collecter une période représentative incluant les pics, les maintenances et les cycles métier", "Proposer immédiatement une extension de capacité sans analyse préalable des données", "Supprimer toutes les anomalies connues sans en conserver la trace explicative", "Estimer directement la date de saturation sans avoir calculé la vitesse de croissance"], correct:0, exp:"La démarche en 7 étapes du guide commence par la collecte d'une période représentative (pics, maintenances, cycles métier), avant de nettoyer les anomalies, calculer la tendance, identifier la capacité utile puis estimer la date de saturation.", srcLabel:"cf. 3.16 — Capacity planning et prévision"},
+{comp:"CP7", q:"Les journaux et métriques collectés par une solution de supervision peuvent contenir des adresses IP, identifiants ou commandes. Quel cadre le guide demande-t-il d'appliquer à ces données ?", opts:["Le RGPD, la minimisation, les habilitations d'accès et une durée de conservation justifiée", "Aucun cadre spécifique : les données de supervision technique échappent par nature au RGPD", "Uniquement la norme ISO 27001, à l'exclusion de toute autre réglementation", "Un chiffrement systématique suffit, sans nécessité de limiter les habilitations d'accès"], correct:0, exp:"Le guide rappelle que les métriques et journaux peuvent contenir des données sensibles (IP, identifiants, noms, URL, commandes) et qu'il faut leur appliquer le RGPD, la minimisation, des habilitations adaptées et une durée de conservation justifiée.", srcLabel:"cf. 3.17 — Sécuriser la supervision"},
+{comp:"CP7", q:"Un tableau de bord affiche une métrique correctement collectée, mais aucune alerte n'a été envoyée lors d'un dépassement de seuil critique. Que recommande la MÉTHODE du guide pour diagnostiquer ce type de panne de supervision ?", opts:["Tester la chaîne complète : cible → collecte → transport → stockage → règle → notification → acquittement → action, car une mesure présente dans l'outil ne prouve pas que l'alerte et l'escalade fonctionnent", "Considérer que le problème vient nécessairement de la cible elle-même, sans vérifier les autres maillons", "Supprimer et recréer l'intégralité du système de supervision sans investigation préalable", "Augmenter systématiquement la fréquence de collecte, indépendamment de la cause réelle"], correct:0, exp:"La MÉTHODE du guide est explicite : il faut tester toute la chaîne, de la cible à l'action déclenchée par l'alerte, car la simple présence d'une donnée dans l'outil ne garantit pas que la règle, la notification et l'escalade fonctionnent réellement.", srcLabel:"cf. 3.18 — Diagnostiquer une supervision défaillante"}
+];
+
+let current = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+let locked = false;
+
+const screenIntro = document.getElementById("screenIntro");
+const screenQuiz = document.getElementById("screenQuiz");
+const screenResults = document.getElementById("screenResults");
+const topbar = document.getElementById("topbar");
+
+document.getElementById("introCount").textContent = QUESTIONS.length + " questions au total. Comptez environ " + Math.round(QUESTIONS.length * 0.6) + " minutes.";
+document.getElementById("scoreMax").textContent = "/ " + QUESTIONS.length;
+
+document.getElementById("startBtn").addEventListener("click", () => {
+  screenIntro.classList.add("hidden");
+  screenQuiz.classList.remove("hidden");
+  topbar.classList.remove("hidden");
+  renderQuestion();
+});
+
+function renderQuestion() {
+  locked = false;
+  const item = QUESTIONS[current];
+  document.getElementById("compChip").textContent = item.comp;
+  document.getElementById("qNumLabel").textContent = "Q" + (current + 1) + "/" + QUESTIONS.length;
+  document.getElementById("qText").textContent = item.q;
+  document.getElementById("progressFill").style.width = ((current) / QUESTIONS.length * 100) + "%";
+  document.getElementById("progressText").textContent = "Question " + (current + 1) + "/" + QUESTIONS.length;
+  const scoreSoFar = answers.filter((a,i) => a !== null && a === QUESTIONS[i].correct).length;
+  document.getElementById("scoreLiveText").textContent = "Score provisoire : " + scoreSoFar;
+
+  const explainBox = document.getElementById("explainBox");
+  explainBox.classList.remove("show");
+  explainBox.innerHTML = "";
+
+  const wrap = document.getElementById("optsWrap");
+  wrap.innerHTML = "";
+  const letters = ["A","B","C","D"];
+  item.opts.forEach((optText, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "opt";
+    btn.innerHTML = '<span class="letter">' + letters[idx] + '</span><span>' + optText + '</span>';
+    btn.addEventListener("click", () => selectAnswer(idx));
+    wrap.appendChild(btn);
+  });
+
+  document.getElementById("nextBtn").disabled = true;
+  document.getElementById("nextBtn").textContent = (current === QUESTIONS.length - 1) ? "Voir mon bilan →" : "Question suivante →";
+}
+
+function selectAnswer(idx) {
+  if (locked) return;
+  locked = true;
+  answers[current] = idx;
+  const item = QUESTIONS[current];
+  const opts = document.querySelectorAll("#optsWrap .opt");
+  opts.forEach((el, i) => {
+    el.classList.add("disabled");
+    if (i === item.correct) el.classList.add("correct");
+    if (i === idx && idx !== item.correct) el.classList.add("incorrect");
+    if (i === idx) el.classList.add("selected");
+  });
+  const explainBox = document.getElementById("explainBox");
+  explainBox.innerHTML = (idx === item.correct ? "<b>✓ Bonne réponse.</b> " : "<b>✗ Réponse incorrecte.</b> ") + item.exp + '<span class="src">' + item.srcLabel + '</span>';
+  explainBox.classList.add("show");
+  document.getElementById("nextBtn").disabled = false;
+}
+
+document.getElementById("nextBtn").addEventListener("click", () => {
+  current++;
+  if (current >= QUESTIONS.length) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+});
+
+function showResults() {
+  screenQuiz.classList.add("hidden");
+  topbar.classList.add("hidden");
+  screenResults.classList.remove("hidden");
+
+  const total = QUESTIONS.length;
+  const score = answers.filter((a,i) => a === QUESTIONS[i].correct).length;
+  const pct = Math.round(score / total * 100);
+
+  document.getElementById("scoreVal").textContent = score;
+  const circumference = 339;
+  const offset = circumference - (pct/100)*circumference;
+  document.getElementById("gaugeCircle").style.strokeDashoffset = offset;
+
+  let levelLabel, levelDesc, levelColorVar;
+  if (pct >= 90) { levelLabel = "Prêt pour le jury"; levelDesc = "Vous maîtrisez la conception, la mise en production et la supervision au niveau attendu. Relisez uniquement vos erreurs ci-dessous."; levelColorVar = "success"; }
+  else if (pct >= 75) { levelLabel = "Bon niveau, quelques distinctions à affiner"; levelDesc = "Le socle CP5/CP6/CP7 est solide. Reprenez la compétence la moins bien notée et reformulez chaque point manqué."; levelColorVar = "success"; }
+  else if (pct >= 60) { levelLabel = "Niveau correct, révision ciblée nécessaire"; levelDesc = "Plusieurs distinctions clés (Go/No-Go, stratégies de déploiement, SLI/SLO/SLA, seuils...) restent à consolider avant l'entretien."; levelColorVar = "warning"; }
+  else if (pct >= 40) { levelLabel = "Fragile — travail de fond requis"; levelDesc = "Trop d'écarts pour se présenter sereinement. Reprenez méthodiquement chaque compétence en dessous de 60% ci-dessous."; levelColorVar = "danger"; }
+  else { levelLabel = "À reprendre depuis le début"; levelDesc = "Une relecture complète et active du guide Bloc 2 est nécessaire avant tout passage."; levelColorVar = "danger"; }
+
+  const badge = document.getElementById("levelBadge");
+  badge.textContent = levelLabel;
+  badge.style.background = "var(--" + levelColorVar + "-dim, var(--surface-2))";
+  badge.style.color = "var(--" + levelColorVar + ")";
+  badge.style.border = "1px solid var(--" + levelColorVar + ")";
+  document.getElementById("levelDesc").textContent = levelDesc;
+
+  const comps = ["CP5","CP6","CP7"];
+  const compStats = {};
+  comps.forEach(c => {
+    const idxs = QUESTIONS.map((q,i) => q.comp === c ? i : -1).filter(i => i >= 0);
+    const correctCount = idxs.filter(i => answers[i] === QUESTIONS[i].correct).length;
+    compStats[c] = { correct: correctCount, total: idxs.length, pct: Math.round(correctCount / idxs.length * 100) };
+  });
+
+  const barsWrap = document.getElementById("compBars");
+  barsWrap.innerHTML = "";
+  comps.forEach(c => {
+    const s = compStats[c];
+    const color = s.pct >= 75 ? "var(--success)" : s.pct >= 50 ? "var(--warning)" : "var(--danger)";
+    const row = document.createElement("div");
+    row.className = "barrow";
+    row.innerHTML = '<span class="lbl">' + c + " — " + COMP_NAMES[c] + '</span>' +
+      '<span class="track"><span class="fill" style="width:' + s.pct + '%; background:' + color + ';"></span></span>' +
+      '<span class="pct">' + s.correct + "/" + s.total + '</span>';
+    barsWrap.appendChild(row);
+  });
+
+  const sorted = comps.slice().sort((a,b) => compStats[b].pct - compStats[a].pct);
+  const strengths = sorted.filter(c => compStats[c].pct >= 65).slice(0,2);
+  const weaknesses = sorted.filter(c => compStats[c].pct < 65);
+  const strengthsList = document.getElementById("strengthsList");
+  const weaknessesList = document.getElementById("weaknessesList");
+  strengthsList.innerHTML = "";
+  weaknessesList.innerHTML = "";
+  if (strengths.length === 0) {
+    strengthsList.innerHTML = "<li>Aucune compétence au-dessus de 65% pour l'instant — voir le plan de révision à droite.</li>";
+  } else {
+    strengths.forEach(c => { const li = document.createElement("li"); li.textContent = c + " — " + COMP_NAMES[c] + " (" + compStats[c].pct + "%)"; strengthsList.appendChild(li); });
+  }
+  if (weaknesses.length === 0) {
+    weaknessesList.innerHTML = "<li>Aucune faiblesse marquée — toutes les compétences sont à 65% ou plus.</li>";
+  } else {
+    weaknesses.forEach(c => { const li = document.createElement("li"); li.textContent = c + " — " + COMP_NAMES[c] + " (" + compStats[c].pct + "%)"; weaknessesList.appendChild(li); });
+  }
+
+  renderReview("all");
+  document.querySelectorAll(".filterbtn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filterbtn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderReview(btn.dataset.f);
+    });
+  });
+}
+
+function renderReview(filter) {
+  const list = document.getElementById("reviewList");
+  list.innerHTML = "";
+  const letters = ["A","B","C","D"];
+  QUESTIONS.forEach((item, i) => {
+    const isCorrect = answers[i] === item.correct;
+    if (filter === "wrong" && isCorrect) return;
+    if (["CP5","CP6","CP7"].includes(filter) && item.comp !== filter) return;
+    const div = document.createElement("div");
+    div.className = "reviewitem " + (isCorrect ? "right" : "wrong");
+    const yourAnswerText = answers[i] === null ? "(sans réponse)" : letters[answers[i]] + ". " + item.opts[answers[i]];
+    div.innerHTML =
+      '<div class="rtop"><span class="chip">' + item.comp + '</span><span class="chip">' + (isCorrect ? "Correct" : "Erreur") + '</span></div>' +
+      '<div class="rq">' + (i+1) + ". " + item.q + '</div>' +
+      '<div class="ryour" style="color:' + (isCorrect ? "var(--success)" : "var(--danger)") + '">Votre réponse : ' + yourAnswerText + '</div>' +
+      (isCorrect ? "" : '<div class="rcorrect">Bonne réponse : ' + letters[item.correct] + ". " + item.opts[item.correct] + '</div>') +
+      '<div class="rexp">' + item.exp + '</div>' +
+      '<div class="rsrc">' + item.srcLabel + '</div>';
+    list.appendChild(div);
+  });
+}
+
+document.getElementById("restartBtn").addEventListener("click", () => {
+  current = 0;
+  answers = new Array(QUESTIONS.length).fill(null);
+  screenResults.classList.add("hidden");
+  screenIntro.classList.remove("hidden");
+});
+</script>

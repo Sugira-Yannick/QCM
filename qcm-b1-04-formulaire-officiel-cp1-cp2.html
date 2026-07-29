@@ -1,0 +1,536 @@
+<title>QCM Bloc 1 — Formulaire Officiel CP1·CP2 (Formateur)</title>
+<style>
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1413; --surface: #101c1b; --surface-2: #16211f;
+      --ink: #e7eeec; --ink-soft: #9fb0ac; --line: #24332f;
+      --accent: #3fc2b9; --accent-ink: #bff3ee; --accent-dim: #1c3a38;
+      --success: #4fbe7b; --success-dim: #16302170;
+      --danger: #e2685d; --danger-dim: #3a1c1970;
+      --warning: #e0ac55; --warning-dim: #3a2f1670; --shadow: 0 12px 32px -16px rgba(0,0,0,.55);
+    }
+  }
+  :root {
+    --bg: #f3f6f4; --surface: #ffffff; --surface-2: #e9edeb;
+    --ink: #142221; --ink-soft: #526460; --line: #d9e1de;
+    --accent: #0e7c86; --accent-ink: #063c42; --accent-dim: #dcefee;
+    --success: #2e8b57; --success-dim: #e3f3e8;
+    --danger: #c1443b; --danger-dim: #fbe7e5;
+    --warning: #a3701f; --warning-dim: #f7ecda; --shadow: 0 12px 32px -18px rgba(20,40,38,.28);
+    --font-mono: ui-monospace, "Cascadia Code", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    --font-sans: "Segoe UI", "Segoe UI Variable", "Helvetica Neue", Arial, sans-serif;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1413; --surface: #101c1b; --surface-2: #16211f;
+    --ink: #e7eeec; --ink-soft: #9fb0ac; --line: #24332f;
+    --accent: #3fc2b9; --accent-ink: #bff3ee; --accent-dim: #1c3a38;
+    --success: #4fbe7b; --success-dim: #16302170;
+    --danger: #e2685d; --danger-dim: #3a1c1970;
+    --warning: #e0ac55; --warning-dim: #3a2f1670; --shadow: 0 12px 32px -16px rgba(0,0,0,.55);
+  }
+  :root[data-theme="light"] {
+    --bg: #f3f6f4; --surface: #ffffff; --surface-2: #e9edeb;
+    --ink: #142221; --ink-soft: #526460; --line: #d9e1de;
+    --accent: #0e7c86; --accent-ink: #063c42; --accent-dim: #dcefee;
+    --success: #2e8b57; --success-dim: #e3f3e8;
+    --danger: #c1443b; --danger-dim: #fbe7e5;
+    --warning: #a3701f; --warning-dim: #f7ecda; --shadow: 0 12px 32px -18px rgba(20,40,38,.28);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink); font-family: var(--font-sans);
+    line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 80px; }
+
+  .topbar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding-top: 6px; padding-bottom: 10px; }
+  .linkbar { height: 6px; border-radius: 4px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--line); }
+  .linkbar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-ink)); transition: width .35s ease; }
+  .topmeta { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); letter-spacing: .02em; }
+
+  .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  h1 { font-size: clamp(24px, 4vw, 32px); line-height: 1.15; margin: 0 0 12px; text-wrap: balance; letter-spacing: -.01em; }
+  h2 { font-size: 19px; margin: 0 0 10px; text-wrap: balance; }
+  p { color: var(--ink-soft); margin: 0 0 14px; }
+  strong { color: var(--ink); }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; box-shadow: var(--shadow); }
+  .grid4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 18px 0 22px; }
+  @media (max-width: 520px) { .grid4 { grid-template-columns: 1fr; } }
+  .comp-tile { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--surface-2); }
+  .comp-tile .tag { font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: .05em; }
+  .comp-tile .name { font-size: 13.5px; margin-top: 3px; color: var(--ink); }
+
+  button.primary {
+    font-family: var(--font-mono); font-size: 14px; letter-spacing: .02em; cursor: pointer;
+    background: var(--accent); color: var(--surface); border: none; border-radius: 9px;
+    padding: 13px 22px; box-shadow: var(--shadow);
+  }
+  button.primary:hover { filter: brightness(1.06); }
+  button.primary:focus-visible, button.ghost:focus-visible, .opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button.ghost {
+    font-family: var(--font-mono); font-size: 13px; cursor: pointer; background: transparent;
+    color: var(--ink-soft); border: 1px solid var(--line); border-radius: 9px; padding: 11px 18px;
+  }
+  button.ghost:hover { color: var(--ink); border-color: var(--ink-soft); }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  .btnrow { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; padding: 4px 9px; border-radius: 100px; border: 1px solid var(--line); color: var(--ink-soft); background: var(--surface-2); text-transform: uppercase; }
+
+  .qhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .qnum { font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .qtext { font-size: 17px; color: var(--ink); margin: 0 0 8px; text-wrap: balance; }
+  .qhint { font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin: 0 0 14px; text-transform: uppercase; letter-spacing: .05em; min-height: 14px; }
+
+  .opt { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px; margin-bottom: 9px; cursor: pointer; font-family: var(--font-sans); font-size: 14.5px; color: var(--ink); transition: border-color .15s, background .15s; }
+  .opt:hover { border-color: var(--accent); }
+  .opt .letter { font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 5px; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; flex: none; margin-top: 1px; }
+  .opt.selected { border-color: var(--accent); background: var(--accent-dim); }
+  .opt.correct { border-color: var(--success); background: var(--success-dim); }
+  .opt.incorrect { border-color: var(--danger); background: var(--danger-dim); }
+  .opt.missed { border-color: var(--warning); background: var(--warning-dim); }
+  .opt.correct .letter { border-color: var(--success); color: var(--success); }
+  .opt.incorrect .letter { border-color: var(--danger); color: var(--danger); }
+  .opt.missed .letter { border-color: var(--warning); color: var(--warning); }
+  .opt.disabled { cursor: default; }
+
+  .explain { display: none; margin-top: 4px; padding: 13px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); font-size: 13.5px; color: var(--ink-soft); }
+  .explain.show { display: block; }
+  .explain b { color: var(--ink); }
+  .explain .src { display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--accent); }
+
+  .scorewrap { display: flex; align-items: center; gap: 22px; margin-bottom: 20px; flex-wrap: wrap; }
+  .scoregauge { position: relative; width: 128px; height: 128px; flex: none; }
+  .scoregauge svg { transform: rotate(-90deg); }
+  .scoregauge .num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--font-mono); }
+  .scoregauge .num .val { font-size: 26px; font-variant-numeric: tabular-nums; }
+  .scoregauge .num .max { font-size: 11px; color: var(--ink-soft); }
+  .level-badge { font-family: var(--font-mono); font-size: 13px; letter-spacing: .02em; padding: 5px 11px; border-radius: 100px; display: inline-block; margin-bottom: 6px; }
+
+  .barrow { display: grid; grid-template-columns: 150px 1fr 48px; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .barrow .lbl { font-size: 13px; color: var(--ink); }
+  .barrow .track { height: 9px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .barrow .fill { height: 100%; border-radius: 6px; }
+  .barrow .pct { font-family: var(--font-mono); font-size: 12px; text-align: right; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+  .col2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0; }
+  @media (max-width: 560px) { .col2 { grid-template-columns: 1fr; } }
+  .verdict-box { border-radius: 12px; padding: 16px 17px; border: 1px solid var(--line); }
+  .verdict-box.good { background: var(--success-dim); border-color: var(--success); }
+  .verdict-box.bad { background: var(--danger-dim); border-color: var(--danger); }
+  .verdict-box .vt { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+  .verdict-box.good .vt { color: var(--success); }
+  .verdict-box.bad .vt { color: var(--danger); }
+  .verdict-box ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink); }
+  .verdict-box li { margin-bottom: 4px; }
+
+  .reviewfilters { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 16px; }
+  .filterbtn { font-family: var(--font-mono); font-size: 12px; padding: 7px 12px; border-radius: 100px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-soft); cursor: pointer; }
+  .filterbtn.active { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+
+  .reviewitem { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; background: var(--surface-2); }
+  .reviewitem.wrong { border-left: 3px solid var(--danger); }
+  .reviewitem.right { border-left: 3px solid var(--success); }
+  .reviewitem .rtop { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .reviewitem .rq { font-size: 14px; color: var(--ink); margin-bottom: 6px; }
+  .reviewitem .ryour { font-size: 13px; margin-bottom: 3px; }
+  .reviewitem .rcorrect { font-size: 13px; color: var(--success); margin-bottom: 6px; }
+  .reviewitem .rexp { font-size: 13px; color: var(--ink-soft); }
+  .reviewitem .rsrc { font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin-top: 4px; }
+
+  footer.note { margin-top: 26px; font-size: 12px; color: var(--ink-soft); font-family: var(--font-mono); }
+  .hidden { display: none !important; }
+</style>
+
+<div class="wrap">
+  <div class="topbar hidden" id="topbar">
+    <div class="linkbar"><span id="progressFill" style="width:0%"></span></div>
+    <div class="topmeta">
+      <span id="progressText">Question 0/50</span>
+      <span id="scoreLiveText">Score provisoire : 0</span>
+    </div>
+  </div>
+
+  <section id="screenIntro">
+    <p class="eyebrow">D'après le formulaire Microsoft Forms officiel du formateur</p>
+    <h1>QCM Bloc 1 — Formulaire Officiel<br>CP1 · CP2 (questions 1 à 50)</h1>
+    <p>Fichier compagnon de <a href="qcm-b1-03-formulaire-officiel-cp3-cp4.html">qcm-b1-03</a> : ce QCM reprend fidèlement la première moitié du vrai formulaire Microsoft Forms de votre formateur (« AIS - Bloc 1 - Administrer et sécuriser les infrastructures », 97 questions au total) — CP1 « Bonnes pratiques » et CP2 « Réseaux », questions 1 à 50.</p>
+
+    <div class="card">
+      <h2>Contenu de cette page</h2>
+      <div class="grid4">
+        <div class="comp-tile"><div class="tag">50 questions notées</div><div class="name">Choix unique ou choix multiples selon la question</div></div>
+        <div class="comp-tile"><div class="tag">10 d'entre elles</div><div class="name">Reformulées en QCM à partir des questions ouvertes du vrai formulaire (2 points chacune)</div></div>
+      </div>
+      <p>Les intitulés sont ceux du formulaire réel de votre formateur — y compris les 2 questions à traiter en anglais. Les 10 questions initialement à réponse libre ont été transformées en choix unique ou choix multiples ; les corrigés et explications sont de ma composition.</p>
+      <p style="margin-bottom:0">Pour les questions à choix multiples, sélectionnez toutes les bonnes réponses puis cliquez sur « Valider ». Pas de retour en arrière.</p>
+      <div class="btnrow">
+        <button class="primary" id="startBtn">Commencer le QCM →</button>
+      </div>
+    </div>
+
+    <footer class="note">Source : capture (impression PDF de la page live) du formulaire Microsoft Forms officiel « AIS - Bloc 1 - Administrer et sécuriser les infrastructures », questions 1 à 50.</footer>
+  </section>
+
+  <section id="screenQuiz" class="hidden">
+    <div class="card">
+      <div class="qhead">
+        <span class="chip" id="compChip">CP1</span>
+        <span class="qnum" id="qNumLabel">Q1/50</span>
+      </div>
+      <p class="qtext" id="qText"></p>
+      <p class="qhint" id="qHint"></p>
+      <div id="optsWrap"></div>
+      <div class="explain" id="explainBox"></div>
+      <div class="btnrow">
+        <button class="primary hidden" id="validateBtn" disabled>Valider ma réponse</button>
+        <button class="primary" id="nextBtn" disabled>Question suivante →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenResults" class="hidden">
+    <p class="eyebrow">Résultat</p>
+    <h1 id="resultsTitle">Bilan de votre passage blanc</h1>
+
+    <div class="card">
+      <div class="scorewrap">
+        <div class="scoregauge">
+          <svg width="128" height="128" viewBox="0 0 128 128">
+            <circle cx="64" cy="64" r="54" fill="none" stroke="var(--surface-2)" stroke-width="12"/>
+            <circle id="gaugeCircle" cx="64" cy="64" r="54" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="339" stroke-dashoffset="339"/>
+          </svg>
+          <div class="num"><span class="val" id="scoreVal">0</span><span class="max">/ 50</span></div>
+        </div>
+        <div>
+          <span class="level-badge" id="levelBadge">—</span>
+          <p id="levelDesc" style="margin:0; max-width:420px;"></p>
+        </div>
+      </div>
+
+      <h2>Score par compétence</h2>
+      <div id="compBars"></div>
+
+      <div class="col2">
+        <div class="verdict-box good">
+          <div class="vt">Points forts</div>
+          <ul id="strengthsList"></ul>
+        </div>
+        <div class="verdict-box bad">
+          <div class="vt">Points à consolider</div>
+          <ul id="weaknessesList"></ul>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:30px;">Corrigé détaillé</h2>
+    <div class="reviewfilters" id="reviewFilters">
+      <button class="filterbtn active" data-f="all">Toutes (50)</button>
+      <button class="filterbtn" data-f="wrong">Erreurs</button>
+      <button class="filterbtn" data-f="CP1">CP1</button>
+      <button class="filterbtn" data-f="CP2">CP2</button>
+    </div>
+    <div id="reviewList"></div>
+
+    <div class="btnrow">
+      <button class="ghost" id="restartBtn">Recommencer un passage</button>
+    </div>
+    <footer class="note">Auto-évaluation générée localement dans votre navigateur — aucune donnée n'est envoyée.</footer>
+  </section>
+</div>
+
+<script>
+const COMP_NAMES = {
+  CP1: "Bonnes pratiques d'administration",
+  CP2: "Infrastructures réseaux"
+};
+
+const QUESTIONS = [
+{comp:"CP1", q:"Dans une démarche ITSM, qu'est-ce qu'un incident ?", opts:["La cause racine d'une interruption récurrente","Une interruption non planifiée ou une dégradation d'un service","Une évolution validée de l'infrastructure","Un inventaire des équipements"], correct:1, exp:"Un incident est une interruption non planifiée ou une dégradation d'un service constatée — la cause racine récurrente correspond, elle, à un problème.", srcLabel:"Formulaire officiel — Q1"},
+{comp:"CP1", q:"Quelle distinction décrit correctement un problème par rapport à un incident ?", opts:["Le problème recherche la cause racine d'un ou plusieurs incidents","Le problème doit toujours être résolu avant l'incident","Le problème concerne uniquement la cybersécurité","Le problème est une demande utilisateur sans impact"], correct:0, exp:"La gestion des problèmes vise à identifier la cause racine réelle ou potentielle d'un ou plusieurs incidents, afin d'éviter leur répétition — l'incident, lui, doit d'abord être rétabli rapidement.", srcLabel:"Formulaire officiel — Q2"},
+{comp:"CP1", q:"Dans un outil de ticketing, la priorité d'un incident est généralement déterminée à partir de :", opts:["La marque du matériel et sa date d'achat","L'impact et l'urgence","Le nombre de techniciens disponibles uniquement","La longueur de la description du ticket"], correct:1, exp:"La priorité résulte du croisement entre l'impact (combien d'utilisateurs/services affectés) et l'urgence (délai de tolérance de l'organisation).", srcLabel:"Formulaire officiel — Q3"},
+{comp:"CP1", q:"Quel élément est typiquement défini dans un SLA ?", opts:["Le mot de passe du compte administrateur","Les objectifs de disponibilité et les délais de prise en charge ou de résolution","Le schéma de câblage détaillé de chaque baie","Le contenu du registre du personnel"], correct:1, exp:"Un SLA formalise des engagements mesurables (disponibilité, délais de prise en charge et de résolution) — pas des éléments techniques de câblage ni des données RH.", srcLabel:"Formulaire officiel — Q4"},
+{comp:"CP1", q:"Quel exemple relève principalement du maintien en condition opérationnelle (MCO) ?", opts:["Vérifier périodiquement que les sauvegardes et les services fonctionnent","Rédiger uniquement la politique de sécurité","Réaliser un test d'intrusion sans autorisation","Créer un compte partagé pour tous les administrateurs"], correct:0, exp:"Le MCO couvre la disponibilité, les sauvegardes et la maintenance préventive — vérifier que sauvegardes et services fonctionnent en est un exemple direct.", srcLabel:"Formulaire officiel — Q5"},
+{comp:"CP1", q:"Quelle action relève principalement du maintien en condition de sécurité (MCS) ?", opts:["Installer les correctifs de sécurité après qualification","Augmenter la taille d'un écran utilisateur","Renommer un dossier sans justification","Désactiver la journalisation pour gagner de l'espace"], correct:0, exp:"Le MCS couvre la gestion des vulnérabilités et des correctifs de sécurité — leur installation, après qualification, en est l'illustration directe (désactiver la journalisation va d'ailleurs à l'encontre du MCS).", srcLabel:"Formulaire officiel — Q6"},
+{comp:"CP1", q:"Pourquoi un test de restauration est-il indispensable dans une stratégie de sauvegarde ?", opts:["Parce qu'un statut de sauvegarde réussi ne garantit pas que les données sont restaurables","Parce qu'il remplace toutes les sauvegardes futures","Parce qu'il évite de documenter la procédure","Parce qu'il supprime le besoin de stockage secondaire"], correct:0, exp:"Le statut « réussi » d'un job de sauvegarde ne prouve pas que les données peuvent réellement être restaurées dans le délai attendu ; seul un test de restauration le démontre.", srcLabel:"Formulaire officiel — Q7"},
+{comp:"CP1", q:"Quel est l'objectif principal d'un plan de retour arrière (Rollback) lors d'un changement ?", opts:["Revenir à un état stable si la mise en production échoue","Éviter toute validation avant intervention","Supprimer les journaux de l'intervention","Garantir que le changement sera toujours réalisé en journée"], correct:0, exp:"Le plan de retour arrière définit comment revenir à un état stable et fonctionnel si le changement échoue ou produit un résultat inacceptable.", srcLabel:"Formulaire officiel — Q8"},
+{comp:"CP1", q:"Après une modification de configuration en production, quelle action est prioritaire ?", opts:["Mettre à jour le ticket, la documentation et les informations de configuration","Attendre le prochain incident pour documenter","Partager le mot de passe administrateur avec l'équipe","Supprimer l'ancienne configuration sans sauvegarde"], correct:0, exp:"La documentation et la traçabilité (ticket, configuration à jour) doivent suivre immédiatement toute modification en production — sans quoi l'intervention devient difficilement reproductible et contrôlable.", srcLabel:"Formulaire officiel — Q9"},
+{comp:"CP1", q:"Un service web est indisponible. Quelle est la meilleure première démarche ?", opts:["Modifier plusieurs paramètres simultanément","Collecter les symptômes, vérifier le périmètre et reproduire ou confirmer l'incident","Redémarrer tous les serveurs sans analyse","Clôturer le ticket faute d'information"], correct:1, exp:"La démarche structurée de diagnostic commence par qualifier le symptôme et collecter les faits, avant toute action corrective — modifier plusieurs paramètres à la fois ou redémarrer sans analyse rend le diagnostic impossible et peut effacer des preuves utiles.", srcLabel:"Formulaire officiel — Q10"},
+{comp:"CP1", q:"Quand une escalade fonctionnelle est-elle appropriée ?", opts:["Lorsque la résolution exige une expertise ou des droits hors du périmètre du technicien","Dès qu'un utilisateur téléphone","Uniquement après la clôture du ticket","Pour éviter de collecter les informations de diagnostic"], correct:0, exp:"L'escalade fonctionnelle mobilise une compétence ou des droits plus spécialisés lorsque le technicien de premier niveau ne peut pas résoudre seul l'incident dans son périmètre.", srcLabel:"Formulaire officiel — Q11"},
+{comp:"CP1", q:"Quel est le rôle principal d'une CMDB (Configuration Management DataBase) ou d'un inventaire de configuration dans un outil tel que GLPI ?", opts:["Cartographier les actifs, leurs caractéristiques et leurs relations","Stocker les mots de passe en clair","Remplacer la supervision","Créer automatiquement une politique de sécurité"], correct:0, exp:"Une CMDB centralise l'inventaire des actifs (matériel, logiciel, versions, dépendances) et leurs relations — un socle indispensable pour le diagnostic, le changement et la conformité.", srcLabel:"Formulaire officiel — Q12"},
+{comp:"CP1", q:"Quelle affirmation décrit correctement un événement de supervision ?", opts:["Tout événement est automatiquement un incident majeur","Un événement est une information observée : il devient un incident lorsqu'il nécessite une action pour rétablir ou protéger le service","Un événement ne doit jamais être journalisé","Un événement correspond toujours à une demande de changement"], correct:1, exp:"Un événement est une observation qui peut ou non déclencher une action ; il devient un incident seulement s'il implique une interruption ou dégradation nécessitant une intervention.", srcLabel:"Formulaire officiel — Q13"},
+{comp:"CP1", q:"Pourquoi définit-on une fenêtre de maintenance ?", opts:["Pour planifier l'intervention à un moment maîtrisé et limiter l'impact sur les utilisateurs","Pour éviter les sauvegardes","Pour supprimer le plan de retour arrière","Pour garantir qu'aucune communication ne sera nécessaire"], correct:0, exp:"La fenêtre de maintenance permet de réaliser un changement à un moment choisi, avec ressources disponibles et impact utilisateur minimisé — elle ne dispense ni de sauvegarde, ni de plan de retour arrière, ni de communication.", srcLabel:"Formulaire officiel — Q14"},
+{comp:"CP1", q:"Quel changement est le meilleur exemple d'un changement standard ?", opts:["Une opération répétitive, documentée, préautorisée et à faible risque","Une migration complète du système d'information","Une intervention non documentée en urgence","Une modification expérimentale directement en production"], correct:0, exp:"Le changement standard se caractérise par un risque faible, un caractère répétitif, une documentation existante et une préautorisation selon une procédure connue.", srcLabel:"Formulaire officiel — Q15"},
+{comp:"CP1", type:"multi", q:"Parmi les actions suivantes, lesquelles font partie des étapes d'une procédure structurée de traitement d'incident, du signalement à la clôture ?", opts:["Qualifier le symptôme et collecter les faits (journaux, métriques, changements récents)","Émettre et tester une hypothèse à la fois","Appliquer une correction ou un contournement puis vérifier le rétablissement du service","Documenter le ticket et clôturer une fois la stabilité confirmée","Modifier plusieurs paramètres simultanément pour gagner du temps","Supprimer les journaux dès la résolution pour libérer de l'espace"], correct:[0,1,2,3], exp:"Une procédure structurée suit : qualification → collecte des faits → hypothèses testées une à une → correction/contournement → vérification du rétablissement → documentation → clôture. Modifier plusieurs paramètres à la fois ou supprimer les journaux va à l'encontre d'un diagnostic maîtrisé et prive d'éléments de preuve utiles.", srcLabel:"Formulaire officiel — Q16 (transformée en QCM)"},
+{comp:"CP1", type:"multi", q:"Un serveur de fichiers est inaccessible pour tous les utilisateurs. Parmi les vérifications suivantes, lesquelles doivent être réalisées avant d'envisager un redémarrage ?", opts:["État du service/processus concerné","Espace disque disponible","Connectivité réseau vers le serveur (ping, port SMB 445)","Journaux d'événements récents (erreurs, changements)","Charge CPU/RAM du serveur","Redémarrer immédiatement sans analyse pour gagner du temps","Modifier la politique de mots de passe du domaine"], correct:[0,1,2,3,4], exp:"Cinq vérifications structurent le diagnostic avant toute action irréversible : état du service, espace disque, connectivité réseau, journaux récents et charge système. Redémarrer sans analyse peut effacer des preuves utiles, et la politique de mots de passe du domaine n'a aucun rapport avec cette panne.", srcLabel:"Formulaire officiel — Q17 (transformée en QCM)"},
+{comp:"CP1", type:"multi", q:"Une tâche de sauvegarde affiche « Successful », mais le dernier test de restauration a échoué. Quelles affirmations et actions sont correctes ?", opts:["Le statut « réussi » ne garantit pas que les données sont réellement restaurables","Il faut investiguer la cause de l'échec (corruption, permissions, version) puis corriger","Un nouveau test de restauration complet et documenté doit être réalisé après correction","La sauvegarde peut être considérée comme fiable tant qu'aucun incident réel ne survient","Il faut augmenter uniquement la fréquence de sauvegarde, sans chercher la cause de l'échec"], correct:[0,1,2], exp:"Le statut « réussi » d'un job ne prouve rien sur la restaurabilité réelle : il faut investiguer la cause de l'échec, corriger, puis revalider par un nouveau test documenté — augmenter la fréquence sans traiter la cause, ou faire confiance par défaut, ne résout rien.", srcLabel:"Formulaire officiel — Q18 (transformée en QCM)"},
+{comp:"CP1", q:"Documentation technique : « The monitoring system reports that the database service is unavailable on two nodes, while network connectivity remains operational. » Quelle est la meilleure qualification initiale ?", opts:["Incident de service base de données avec connectivité réseau disponible","Panne générale du réseau","Demande de changement standard","Problème d'impression utilisateur"], correct:0, exp:"L'énoncé précise explicitement que la connectivité réseau reste opérationnelle : la qualification doit donc cibler le service de base de données affecté, pas une panne réseau généralisée.", srcLabel:"Formulaire officiel — Q19 (documentation en anglais)"},
+{comp:"CP1", q:"Answer in English: A change failed after deployment. Which message correctly informs the operations team that the rollback has been completed and the service is available again?", opts:["\"The change failed. We are still investigating and the service remains unavailable.\"","\"The recent change has failed and a rollback has been completed successfully. The service is now available again and operating normally.\"","\"Please ignore any alerts related to this service for the next few hours.\"","\"The rollback is scheduled for tomorrow morning.\""], correct:1, exp:"Un message professionnel doit indiquer clairement le fait (échec), l'action menée (rollback effectué) et l'état actuel (service disponible) — les autres options sont soit incomplètes, soit factuellement fausses par rapport à l'énoncé.", srcLabel:"Formulaire officiel — Q20 (transformée en QCM, documentation en anglais)"},
+
+{comp:"CP2", q:"À quelle couche du modèle OSI un commutateur Ethernet classique prend-il principalement ses décisions de transfert ?", opts:["Couche 1","Couche 2","Couche 4","Couche 7"], correct:1, exp:"Un commutateur Ethernet classique décide du transfert des trames sur la base des adresses MAC, à la couche 2 (liaison de données) du modèle OSI.", srcLabel:"Formulaire officiel — Q21"},
+{comp:"CP2", q:"Quel protocole permet à un hôte IPv4 de résoudre une adresse IP locale en adresse MAC ?", opts:["ARP","DNS","NTP","SNMP"], correct:0, exp:"ARP (Address Resolution Protocol) associe une adresse IPv4 locale à l'adresse MAC correspondante sur le réseau local.", srcLabel:"Formulaire officiel — Q22"},
+{comp:"CP2", q:"Combien d'adresses IPv4 utilisables contient normalement un sous-réseau /27 ?", opts:["14","30","62","126"], correct:1, exp:"Un /27 offre 32 adresses au total ; en retirant l'adresse réseau et l'adresse de broadcast, il reste 30 adresses utilisables.", srcLabel:"Formulaire officiel — Q23"},
+{comp:"CP2", q:"Quel est le rôle de la passerelle par défaut d'un poste ?", opts:["Acheminer les paquets destinés à des réseaux non locaux","Attribuer automatiquement une adresse MAC","Chiffrer tous les fichiers du poste","Résoudre les noms de domaine"], correct:0, exp:"La passerelle par défaut est le point de sortie utilisé par un hôte pour atteindre des réseaux qui ne sont pas directement connectés à son sous-réseau.", srcLabel:"Formulaire officiel — Q24"},
+{comp:"CP2", q:"Un port de commutateur doit connecter un poste utilisateur appartenant uniquement au VLAN 20. Quel mode est le plus adapté ?", opts:["Access dans le VLAN 20","Trunk avec tous les VLAN autorisés","Routé avec OSPF","SPAN source"], correct:0, exp:"Un poste terminal appartenant à un seul VLAN doit être connecté sur un port en mode access configuré sur ce VLAN — un trunk n'a de sens que pour transporter plusieurs VLAN entre équipements.", srcLabel:"Formulaire officiel — Q25"},
+{comp:"CP2", q:"Quel est l'objectif d'un lien trunk 802.1Q ?", opts:["Transporter plusieurs VLAN sur un même lien","Fournir une adresse IP par DHCP","Remplacer le routage dynamique","Désactiver le Spanning Tree"], correct:0, exp:"Le trunk 802.1Q marque chaque trame de l'identifiant de son VLAN, permettant de transporter plusieurs VLAN sur un seul lien physique entre équipements.", srcLabel:"Formulaire officiel — Q26"},
+{comp:"CP2", q:"Sur un trunk 802.1Q, comment sont généralement transmises les trames du VLAN natif ?", opts:["Avec deux étiquettes obligatoires","Sans étiquette 802.1Q","Uniquement en multicast","Elles sont systématiquement bloquées"], correct:1, exp:"Le VLAN natif est celui dont les trames circulent sans marquage (tag) 802.1Q sur un lien trunk ; il doit être identique aux deux extrémités du lien.", srcLabel:"Formulaire officiel — Q27"},
+{comp:"CP2", q:"Quel équipement ou fonction est nécessaire pour permettre la communication entre deux VLAN distincts ?", opts:["Un répéteur Ethernet","Un hub non administrable","Un équipement de couche 3 ou un pare-feu assurant le routage inter-VLAN","Un simple câble croisé entre deux postes"], correct:2, exp:"La communication entre VLAN nécessite un routage inter-VLAN, assuré par un équipement de couche 3 (routeur, switch L3 avec SVI) ou un pare-feu — un commutateur L2 seul ne peut pas le faire.", srcLabel:"Formulaire officiel — Q28"},
+{comp:"CP2", q:"Quel problème principal le protocole Spanning Tree évite-t-il ?", opts:["L'expiration des certificats","La saturation du processeur d'une machine virtuelle","Les erreurs de mot de passe Active Directory","Les boucles de niveau 2 et les tempêtes de broadcast"], correct:3, exp:"STP construit une topologie logique sans boucle en bloquant certains ports redondants, évitant ainsi la circulation indéfinie des trames (boucles) et les tempêtes de broadcast qui en résultent.", srcLabel:"Formulaire officiel — Q29"},
+{comp:"CP2", q:"Comment le root bridge STP est-il élu ?", opts:["Le commutateur ayant le plus grand nombre de ports","Le commutateur ayant le Bridge ID le plus faible","Le dernier commutateur démarré","Le commutateur avec l'adresse IP la plus élevée"], correct:1, exp:"Le root bridge est élu sur la base du Bridge ID le plus faible (priorité, puis adresse MAC en cas d'égalité) — un commutateur n'a d'ailleurs pas besoin d'adresse IP pour participer à STP.", srcLabel:"Formulaire officiel — Q30"},
+{comp:"CP2", q:"Sur quel type de port active-t-on généralement PortFast ?", opts:["Tous les trunks entre commutateurs","Une interface WAN opérateur","Un port access connecté à un terminal, lorsqu'aucun commutateur ne doit y être raccordé","Une interface de routage OSPF"], correct:2, exp:"PortFast n'est destiné qu'aux ports terminaux (postes, imprimantes) : il accélère leur passage en forwarding, mais ne doit jamais être activé entre commutateurs sous peine de créer des boucles non détectées.", srcLabel:"Formulaire officiel — Q31"},
+{comp:"CP2", q:"Quel protocole standard négocie une agrégation de liens EtherChannel ?", opts:["HSRP","VRRP","LACP","RADIUS"], correct:2, exp:"LACP (IEEE 802.1AX/802.3ad) est le protocole standard de négociation d'une agrégation de liens — HSRP et VRRP concernent la redondance de passerelle, RADIUS l'authentification.", srcLabel:"Formulaire officiel — Q32"},
+{comp:"CP2", q:"Quel est le rôle de HSRP ou VRRP ?", opts:["Chiffrer un tunnel site-à-site","Distribuer des adresses DHCP","Fournir une passerelle virtuelle redondante","Centraliser les journaux"], correct:2, exp:"HSRP et VRRP fournissent une adresse IP de passerelle virtuelle partagée par plusieurs routeurs, éliminant la passerelle comme point unique de défaillance.", srcLabel:"Formulaire officiel — Q33"},
+{comp:"CP2", q:"Quelle route correspond à une route par défaut IPv4 ?", opts:["127.0.0.0/8","169.254.0.0/16","224.0.0.0/4","0.0.0.0/0"], correct:3, exp:"0.0.0.0/0 désigne la route par défaut, utilisée lorsqu'aucune route plus spécifique ne correspond à la destination.", srcLabel:"Formulaire officiel — Q34"},
+{comp:"CP2", q:"Quel avantage principal apporte un protocole de routage dynamique comme OSPF ?", opts:["Il remplace le besoin d'adressage IP","Il échange des informations de routage et s'adapte aux changements de topologie","Il chiffre automatiquement toutes les communications","Il désactive les ACL"], correct:1, exp:"Un protocole de routage dynamique comme OSPF échange les informations de topologie entre routeurs et adapte automatiquement les routes en cas de changement, contrairement au routage statique qui nécessite une maintenance manuelle.", srcLabel:"Formulaire officiel — Q35"},
+{comp:"CP2", q:"Pourquoi utilise-t-on une ACL étendue plutôt qu'une ACL standard ?", opts:["Pour augmenter la capacité du disque","Pour filtrer selon la source, la destination, le protocole et éventuellement les ports","Pour créer des utilisateurs Active Directory","Pour synchroniser l'heure"], correct:1, exp:"Une ACL étendue permet de filtrer sur des critères précis (source, destination, protocole, ports), contrairement à une ACL standard qui ne filtre que sur l'adresse source.", srcLabel:"Formulaire officiel — Q36"},
+{comp:"CP2", q:"Quelle caractéristique distingue un pare-feu stateful ?", opts:["Il ne filtre que les adresses MAC","Il suit l'état des connexions et autorise les flux de retour associés","Il fonctionne sans aucune règle","Il remplace toutes les protections des postes"], correct:1, exp:"Un pare-feu stateful mémorise l'état des connexions établies et autorise automatiquement le trafic de retour associé, sans règle explicite supplémentaire.", srcLabel:"Formulaire officiel — Q37"},
+{comp:"CP2", q:"Quel mécanisme permet à plusieurs postes privés de partager une même adresse IPv4 publique en différenciant les sessions par les ports ?", opts:["STP","PAT","SNMP","NTP"], correct:1, exp:"PAT (Port Address Translation) traduit plusieurs flux internes vers une seule adresse IP publique en utilisant des ports source différents pour distinguer chaque session.", srcLabel:"Formulaire officiel — Q38"},
+{comp:"CP2", q:"Quel est l'objectif principal d'une DMZ ?", opts:["Isoler les services exposés entre Internet et le réseau interne","Mettre tous les postes dans le même VLAN","Supprimer le besoin de pare-feu","Donner des droits administrateur aux utilisateurs externes"], correct:0, exp:"La DMZ est une zone intermédiaire qui héberge les services devant être exposés (web, mail...) tout en isolant le réseau interne, avec des flux strictement contrôlés entre les trois zones (Internet, DMZ, interne).", srcLabel:"Formulaire officiel — Q39"},
+{comp:"CP2", q:"Quel usage correspond à un VPN site-à-site ?", opts:["Relier de manière chiffrée les réseaux de deux sites","Connecter un clavier Bluetooth","Publier un site sans authentification","Attribuer une adresse IP locale par ARP"], correct:0, exp:"Un VPN site-à-site interconnecte de façon sécurisée (chiffrement, authentification des pairs) les réseaux de deux sites distants, contrairement à un VPN d'accès distant destiné à un utilisateur nomade.", srcLabel:"Formulaire officiel — Q40"},
+{comp:"CP2", q:"Dans une architecture 802.1X, quel service est couramment utilisé pour centraliser l'authentification réseau ?", opts:["TFTP","NFS","SMTP","RADIUS"], correct:3, exp:"RADIUS est le serveur AAA typiquement associé à 802.1X pour centraliser l'authentification des postes et utilisateurs se connectant au réseau filaire ou Wi-Fi.", srcLabel:"Formulaire officiel — Q41"},
+{comp:"CP2", q:"Quel est l'un des objectifs de DHCP Snooping sur un commutateur ?", opts:["Accélérer le DNS public","Chiffrer les communications DHCP","Bloquer les serveurs DHCP non autorisés et créer une table de correspondance IP-MAC-port","Remplacer le routage inter-VLAN"], correct:2, exp:"DHCP Snooping distingue les ports de confiance (serveur légitime) des ports non fiables (clients), bloque les réponses DHCP illégitimes, et alimente une table de correspondance exploitée ensuite par DAI et IP Source Guard.", srcLabel:"Formulaire officiel — Q42"},
+{comp:"CP2", q:"Pour un Wi-Fi d'entreprise avec authentification individuelle, quelle solution est la plus adaptée ?", opts:["WPA3-Enterprise avec 802.1X et RADIUS","Un SSID ouvert","WEP avec une clé partagée","Un mot de passe identique affiché dans les locaux"], correct:0, exp:"WPA3-Enterprise (ou WPA2-Enterprise) combiné à 802.1X et RADIUS permet une authentification individuelle et centralisée, contrairement à une clé partagée unique (WEP ou mot de passe affiché) qui ne distingue pas les utilisateurs.", srcLabel:"Formulaire officiel — Q43"},
+{comp:"CP2", q:"Documentation technique : « SNMPv3 is enabled with authentication and privacy. Legacy community strings have been removed. » Quel gain de sécurité est recherché ?", opts:["Authentifier les échanges de supervision et chiffrer leur contenu","Désactiver toute supervision","Transformer le commutateur en routeur","Remplacer les sauvegardes de configuration"], correct:0, exp:"SNMPv3 avec authentification et « privacy » (chiffrement) remplace les communautés SNMPv1/v2c en clair, apportant l'authentification des échanges de supervision et la confidentialité de leur contenu.", srcLabel:"Formulaire officiel — Q44 (documentation en anglais)"},
+{comp:"CP2", type:"multi", q:"Un poste du VLAN 20 communique avec les autres postes du même VLAN mais ne peut pas joindre sa passerelle. Quelles vérifications relèvent d'une démarche de diagnostic structurée ?", opts:["Vérifier la configuration IP du poste (adresse, masque, passerelle déclarée)","Confirmer que la passerelle (SVI/routeur) est active et dans le bon VLAN","Tester le ping vers la passerelle depuis un autre poste du même VLAN","Vérifier la table ARP et l'absence d'ACL bloquant le trafic","Changer immédiatement l'adresse MAC du poste","Supprimer le VLAN 20 et recréer un nouveau VLAN"], correct:[0,1,2,3], exp:"Le diagnostic remonte du plus proche au plus éloigné : configuration IP locale, état de la passerelle, test de connectivité depuis un pair, puis ARP/ACL — changer une adresse MAC ou recréer le VLAN ne traite aucune cause identifiée.", srcLabel:"Formulaire officiel — Q45 (transformée en QCM)"},
+{comp:"CP2", type:"multi", q:"Le réseau devient très lent et les voyants de plusieurs commutateurs clignotent en continu. Quelles actions sont pertinentes face à cette hypothèse de boucle de niveau 2 ?", opts:["Vérifier les compteurs d'interface pour identifier un trafic anormalement élevé","Vérifier l'état STP (ports en blocking/forwarding inattendus)","Déconnecter temporairement le lien suspect pour confirmer l'hypothèse","Activer/vérifier BPDU Guard et Storm Control pour prévenir la récidive","Augmenter la bande passante de tous les liens sans investiguer","Désactiver complètement le Spanning Tree sur tous les commutateurs"], correct:[0,1,2,3], exp:"Une tempête de broadcast se diagnostique par les compteurs d'interface et l'état STP, se confirme en isolant le lien suspect, et se prévient avec BPDU Guard/Storm Control — désactiver STP aggraverait au contraire le risque de boucle.", srcLabel:"Formulaire officiel — Q46 (transformée en QCM)"},
+{comp:"CP2", type:"multi", q:"Quels éléments doivent être préparés et vérifiés pour mettre en service un VPN IPsec site-à-site ?", opts:["Adresses IP publiques des deux extrémités (peers)","Politique IKE (chiffrement, authentification, PSK ou certificats)","Réseaux autorisés à travers le tunnel (proxy-ids / ACL de chiffrement)","Compatibilité des règles de pare-feu (UDP 500/4500, ESP)","Désactivation complète du pare-feu des deux côtés","Utilisation exclusive d'adresses IP privées non routables pour les peers"], correct:[0,1,2,3], exp:"Un VPN IPsec site-à-site nécessite des adresses de peers routables sur Internet, une politique IKE cohérente, la définition précise des réseaux chiffrés, et l'ouverture des bons flux de pare-feu — jamais sa désactivation complète.", srcLabel:"Formulaire officiel — Q47 (transformée en QCM)"},
+{comp:"CP2", q:"Answer in English: The log says, \"Interface Gi1/0/24 changed state down, then up, twelve times in five minutes.\" What does this indicate and what should be checked first?", opts:["\"This indicates port flapping, most likely caused by a faulty cable, a duplex/speed mismatch, or a failing SFP/NIC — the cable and duplex settings should be checked first.\"","\"This indicates a successful failover and no action is required.\"","\"This indicates the interface has been permanently disabled by the administrator.\"","\"This indicates a DNS resolution failure on the connected host.\""], correct:0, exp:"Des changements d'état répétés en peu de temps (port flapping) évoquent en priorité un problème physique (câble, duplex/vitesse, SFP/NIC défaillant) — ni un failover réussi, ni une désactivation volontaire, ni une panne DNS ne produisent ce symptôme.", srcLabel:"Formulaire officiel — Q48 (transformée en QCM, documentation en anglais)"},
+{comp:"CP2", type:"multi", q:"Une entreprise veut autoriser uniquement HTTPS du VLAN Utilisateurs vers un serveur web en DMZ. Quels éléments doivent figurer dans les règles de pare-feu appliquées ?", opts:["Source = VLAN Utilisateurs, destination = IP du serveur web en DMZ","Protocole TCP, port 443 uniquement","Une règle de refus explicite (ou implicite) pour tout autre trafic entre ces zones","Une règle unique autorisant tout le trafic entre le VLAN Utilisateurs et la DMZ","Aucune règle de retour n'est nécessaire grâce au pare-feu stateful"], correct:[0,1,2,4], exp:"La règle doit cibler précisément source, destination et port 443/TCP, être complétée par un refus du reste du trafic, et le pare-feu stateful autorise automatiquement le trafic de retour associé — autoriser tout le trafic entre les deux zones contredirait le principe de moindre privilège demandé.", srcLabel:"Formulaire officiel — Q49 (transformée en QCM)"},
+{comp:"CP2", type:"multi", q:"Des utilisateurs signalent une forte latence vers une application distante. Quelles mesures et quels outils permettent d'isoler l'origine du problème ?", opts:["traceroute/tracert ou mtr pour mesurer la latence à chaque saut","Vérifier les compteurs d'erreurs/drops sur les interfaces traversées","Capturer le trafic (Wireshark/tcpdump) pour distinguer latence réseau et latence applicative","Comparer avec un test depuis un autre site/segment","Augmenter immédiatement la bande passante de l'accès Internet sans autre vérification"], correct:[0,1,2,3], exp:"L'isolement de la cause combine mesure de latence par saut, vérification des erreurs d'interface, capture de trafic pour distinguer réseau/applicatif, et comparaison depuis un autre point du réseau — augmenter la bande passante sans diagnostic ne traite pas nécessairement la cause réelle.", srcLabel:"Formulaire officiel — Q50 (transformée en QCM)"}
+];
+
+function isCorrectAnswer(item, ans) {
+  if (item.type === "multi") {
+    if (!Array.isArray(ans) || ans.length === 0) return false;
+    return ans.slice().sort().join(",") === item.correct.slice().sort().join(",");
+  }
+  return ans === item.correct;
+}
+
+let current = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+let locked = false;
+let multiSelected = new Set();
+
+const screenIntro = document.getElementById("screenIntro");
+const screenQuiz = document.getElementById("screenQuiz");
+const screenResults = document.getElementById("screenResults");
+const topbar = document.getElementById("topbar");
+
+document.getElementById("startBtn").addEventListener("click", () => {
+  screenIntro.classList.add("hidden");
+  screenQuiz.classList.remove("hidden");
+  topbar.classList.remove("hidden");
+  renderQuestion();
+});
+
+function renderQuestion() {
+  locked = false;
+  multiSelected = new Set();
+  const item = QUESTIONS[current];
+  const isMulti = item.type === "multi";
+  document.getElementById("compChip").textContent = item.comp;
+  document.getElementById("qNumLabel").textContent = "Q" + (current + 1) + "/" + QUESTIONS.length;
+  document.getElementById("qText").textContent = item.q;
+  document.getElementById("qHint").textContent = isMulti ? "Plusieurs réponses possibles — sélectionnez-les puis cliquez sur Valider." : "";
+  document.getElementById("progressFill").style.width = ((current) / QUESTIONS.length * 100) + "%";
+  document.getElementById("progressText").textContent = "Question " + (current + 1) + "/" + QUESTIONS.length;
+  const scoreSoFar = answers.filter((a,i) => a !== null && isCorrectAnswer(QUESTIONS[i], a)).length;
+  document.getElementById("scoreLiveText").textContent = "Score provisoire : " + scoreSoFar;
+
+  const explainBox = document.getElementById("explainBox");
+  explainBox.classList.remove("show");
+  explainBox.innerHTML = "";
+
+  const wrap = document.getElementById("optsWrap");
+  wrap.innerHTML = "";
+  const letters = ["A","B","C","D","E","F","G"];
+  item.opts.forEach((optText, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "opt";
+    btn.innerHTML = '<span class="letter">' + letters[idx] + '</span><span>' + optText + '</span>';
+    btn.addEventListener("click", () => isMulti ? toggleMulti(idx, btn) : selectAnswer(idx));
+    wrap.appendChild(btn);
+  });
+
+  const validateBtn = document.getElementById("validateBtn");
+  if (isMulti) { validateBtn.classList.remove("hidden"); validateBtn.disabled = true; }
+  else { validateBtn.classList.add("hidden"); }
+
+  document.getElementById("nextBtn").disabled = true;
+  document.getElementById("nextBtn").textContent = (current === QUESTIONS.length - 1) ? "Voir mon bilan →" : "Question suivante →";
+}
+
+function toggleMulti(idx, btn) {
+  if (locked) return;
+  if (multiSelected.has(idx)) { multiSelected.delete(idx); btn.classList.remove("selected"); }
+  else { multiSelected.add(idx); btn.classList.add("selected"); }
+  document.getElementById("validateBtn").disabled = multiSelected.size === 0;
+}
+
+document.getElementById("validateBtn").addEventListener("click", () => {
+  if (locked || multiSelected.size === 0) return;
+  locked = true;
+  const item = QUESTIONS[current];
+  answers[current] = Array.from(multiSelected);
+  const correctSet = new Set(item.correct);
+  const opts = document.querySelectorAll("#optsWrap .opt");
+  opts.forEach((el, i) => {
+    el.classList.add("disabled");
+    const wasSelected = multiSelected.has(i);
+    const isCorrectOpt = correctSet.has(i);
+    if (isCorrectOpt && wasSelected) el.classList.add("correct");
+    else if (isCorrectOpt && !wasSelected) el.classList.add("missed");
+    else if (!isCorrectOpt && wasSelected) el.classList.add("incorrect");
+  });
+  const ok = isCorrectAnswer(item, answers[current]);
+  const explainBox = document.getElementById("explainBox");
+  explainBox.innerHTML = (ok ? "<b>✓ Bonne réponse.</b> " : "<b>✗ Réponse incomplète ou incorrecte.</b> ") + item.exp + '<span class="src">' + item.srcLabel + '</span>';
+  explainBox.classList.add("show");
+  document.getElementById("validateBtn").classList.add("hidden");
+  document.getElementById("nextBtn").disabled = false;
+});
+
+function selectAnswer(idx) {
+  if (locked) return;
+  locked = true;
+  answers[current] = idx;
+  const item = QUESTIONS[current];
+  const opts = document.querySelectorAll("#optsWrap .opt");
+  opts.forEach((el, i) => {
+    el.classList.add("disabled");
+    if (i === item.correct) el.classList.add("correct");
+    if (i === idx && idx !== item.correct) el.classList.add("incorrect");
+    if (i === idx) el.classList.add("selected");
+  });
+  const explainBox = document.getElementById("explainBox");
+  explainBox.innerHTML = (idx === item.correct ? "<b>✓ Bonne réponse.</b> " : "<b>✗ Réponse incorrecte.</b> ") + item.exp + '<span class="src">' + item.srcLabel + '</span>';
+  explainBox.classList.add("show");
+  document.getElementById("nextBtn").disabled = false;
+}
+
+document.getElementById("nextBtn").addEventListener("click", () => {
+  current++;
+  if (current >= QUESTIONS.length) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+});
+
+function showResults() {
+  screenQuiz.classList.add("hidden");
+  topbar.classList.add("hidden");
+  screenResults.classList.remove("hidden");
+
+  const total = QUESTIONS.length;
+  const score = answers.filter((a,i) => isCorrectAnswer(QUESTIONS[i], a)).length;
+  const pct = Math.round(score / total * 100);
+
+  document.getElementById("scoreVal").textContent = score;
+  const circumference = 339;
+  const offset = circumference - (pct/100)*circumference;
+  document.getElementById("gaugeCircle").style.strokeDashoffset = offset;
+
+  let levelLabel, levelDesc, levelColorVar;
+  if (pct >= 90) { levelLabel = "Prêt pour le formulaire réel"; levelDesc = "Ce niveau de maîtrise correspond au format exact utilisé par votre formateur, y compris les questions à choix multiples. Relisez uniquement vos erreurs ci-dessous."; levelColorVar = "success"; }
+  else if (pct >= 75) { levelLabel = "Bon niveau, quelques révisions ciblées"; levelDesc = "Reprenez la compétence la moins bien notée ci-dessous, en particulier les questions à choix multiples."; levelColorVar = "success"; }
+  else if (pct >= 60) { levelLabel = "Niveau correct, à consolider"; levelDesc = "Plusieurs notions ITSM ou réseau restent fragiles. Revoyez le corrigé détaillé avant le passage réel."; levelColorVar = "warning"; }
+  else if (pct >= 40) { levelLabel = "Fragile — travail de fond requis"; levelDesc = "Trop d'écarts pour aborder sereinement le vrai formulaire. Reprenez CP1 et CP2 méthodiquement."; levelColorVar = "danger"; }
+  else { levelLabel = "À reprendre depuis le début"; levelDesc = "Revoyez le guide Bloc 1 (ITSM et réseaux) avant de retenter ce QCM."; levelColorVar = "danger"; }
+
+  const badge = document.getElementById("levelBadge");
+  badge.textContent = levelLabel;
+  badge.style.background = "var(--" + levelColorVar + "-dim, var(--surface-2))";
+  badge.style.color = "var(--" + levelColorVar + ")";
+  badge.style.border = "1px solid var(--" + levelColorVar + ")";
+  document.getElementById("levelDesc").textContent = levelDesc;
+
+  const comps = ["CP1","CP2"];
+  const compStats = {};
+  comps.forEach(c => {
+    const idxs = QUESTIONS.map((q,i) => q.comp === c ? i : -1).filter(i => i >= 0);
+    const correctCount = idxs.filter(i => isCorrectAnswer(QUESTIONS[i], answers[i])).length;
+    compStats[c] = { correct: correctCount, total: idxs.length, pct: Math.round(correctCount / idxs.length * 100) };
+  });
+
+  const barsWrap = document.getElementById("compBars");
+  barsWrap.innerHTML = "";
+  comps.forEach(c => {
+    const s = compStats[c];
+    const color = s.pct >= 75 ? "var(--success)" : s.pct >= 50 ? "var(--warning)" : "var(--danger)";
+    const row = document.createElement("div");
+    row.className = "barrow";
+    row.innerHTML = '<span class="lbl">' + c + " — " + COMP_NAMES[c] + '</span>' +
+      '<span class="track"><span class="fill" style="width:' + s.pct + '%; background:' + color + ';"></span></span>' +
+      '<span class="pct">' + s.correct + "/" + s.total + '</span>';
+    barsWrap.appendChild(row);
+  });
+
+  const sorted = comps.slice().sort((a,b) => compStats[b].pct - compStats[a].pct);
+  const strengths = sorted.filter(c => compStats[c].pct >= 65);
+  const weaknesses = sorted.filter(c => compStats[c].pct < 65);
+  const strengthsList = document.getElementById("strengthsList");
+  const weaknessesList = document.getElementById("weaknessesList");
+  strengthsList.innerHTML = "";
+  weaknessesList.innerHTML = "";
+  if (strengths.length === 0) {
+    strengthsList.innerHTML = "<li>Aucune compétence au-dessus de 65% pour l'instant.</li>";
+  } else {
+    strengths.forEach(c => { const li = document.createElement("li"); li.textContent = c + " — " + COMP_NAMES[c] + " (" + compStats[c].pct + "%)"; strengthsList.appendChild(li); });
+  }
+  if (weaknesses.length === 0) {
+    weaknessesList.innerHTML = "<li>Aucune faiblesse marquée — les deux compétences sont à 65% ou plus.</li>";
+  } else {
+    weaknesses.forEach(c => { const li = document.createElement("li"); li.textContent = c + " — " + COMP_NAMES[c] + " (" + compStats[c].pct + "%)"; weaknessesList.appendChild(li); });
+  }
+
+  renderReview("all");
+  document.querySelectorAll(".filterbtn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filterbtn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderReview(btn.dataset.f);
+    });
+  });
+}
+
+function renderReview(filter) {
+  const list = document.getElementById("reviewList");
+  list.innerHTML = "";
+  const letters = ["A","B","C","D","E","F","G"];
+  QUESTIONS.forEach((item, i) => {
+    const ans = answers[i];
+    const isCorrect = isCorrectAnswer(item, ans);
+    if (filter === "wrong" && isCorrect) return;
+    if (["CP1","CP2"].includes(filter) && item.comp !== filter) return;
+    const div = document.createElement("div");
+    div.className = "reviewitem " + (isCorrect ? "right" : "wrong");
+    let yourAnswerText;
+    if (ans === null || (Array.isArray(ans) && ans.length === 0)) yourAnswerText = "(sans réponse)";
+    else if (Array.isArray(ans)) yourAnswerText = ans.slice().sort().map(x => letters[x] + ". " + item.opts[x]).join(" ; ");
+    else yourAnswerText = letters[ans] + ". " + item.opts[ans];
+    let correctText;
+    if (Array.isArray(item.correct)) correctText = item.correct.slice().sort().map(x => letters[x] + ". " + item.opts[x]).join(" ; ");
+    else correctText = letters[item.correct] + ". " + item.opts[item.correct];
+    div.innerHTML =
+      '<div class="rtop"><span class="chip">' + item.comp + (item.type === "multi" ? " · choix multiples" : "") + '</span><span class="chip">' + (isCorrect ? "Correct" : "Erreur") + '</span></div>' +
+      '<div class="rq">' + (i+1) + ". " + item.q + '</div>' +
+      '<div class="ryour" style="color:' + (isCorrect ? "var(--success)" : "var(--danger)") + '">Votre réponse : ' + yourAnswerText + '</div>' +
+      (isCorrect ? "" : '<div class="rcorrect">Bonne réponse : ' + correctText + '</div>') +
+      '<div class="rexp">' + item.exp + '</div>' +
+      '<div class="rsrc">' + item.srcLabel + '</div>';
+    list.appendChild(div);
+  });
+}
+
+document.getElementById("restartBtn").addEventListener("click", () => {
+  current = 0;
+  answers = new Array(QUESTIONS.length).fill(null);
+  screenResults.classList.add("hidden");
+  screenIntro.classList.remove("hidden");
+});
+</script>
