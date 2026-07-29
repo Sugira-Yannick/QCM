@@ -1,0 +1,546 @@
+<title>QCM Bloc 3 — Attaques, vulnérabilités et outils</title>
+<style>
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1413; --surface: #101c1b; --surface-2: #16211f;
+      --ink: #e7eeec; --ink-soft: #9fb0ac; --line: #24332f;
+      --accent: #3fc2b9; --accent-ink: #bff3ee; --accent-dim: #1c3a38;
+      --success: #4fbe7b; --success-dim: #16302170;
+      --danger: #e2685d; --danger-dim: #3a1c1970;
+      --warning: #e0ac55; --warning-dim: #3a2f1670; --shadow: 0 12px 32px -16px rgba(0,0,0,.55);
+    }
+  }
+  :root {
+    --bg: #f3f6f4; --surface: #ffffff; --surface-2: #e9edeb;
+    --ink: #142221; --ink-soft: #526460; --line: #d9e1de;
+    --accent: #0e7c86; --accent-ink: #063c42; --accent-dim: #dcefee;
+    --success: #2e8b57; --success-dim: #e3f3e8;
+    --danger: #c1443b; --danger-dim: #fbe7e5;
+    --warning: #a3701f; --warning-dim: #f7ecda; --shadow: 0 12px 32px -18px rgba(20,40,38,.28);
+    --font-mono: ui-monospace, "Cascadia Code", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    --font-sans: "Segoe UI", "Segoe UI Variable", "Helvetica Neue", Arial, sans-serif;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1413; --surface: #101c1b; --surface-2: #16211f;
+    --ink: #e7eeec; --ink-soft: #9fb0ac; --line: #24332f;
+    --accent: #3fc2b9; --accent-ink: #bff3ee; --accent-dim: #1c3a38;
+    --success: #4fbe7b; --success-dim: #16302170;
+    --danger: #e2685d; --danger-dim: #3a1c1970;
+    --warning: #e0ac55; --warning-dim: #3a2f1670; --shadow: 0 12px 32px -16px rgba(0,0,0,.55);
+  }
+  :root[data-theme="light"] {
+    --bg: #f3f6f4; --surface: #ffffff; --surface-2: #e9edeb;
+    --ink: #142221; --ink-soft: #526460; --line: #d9e1de;
+    --accent: #0e7c86; --accent-ink: #063c42; --accent-dim: #dcefee;
+    --success: #2e8b57; --success-dim: #e3f3e8;
+    --danger: #c1443b; --danger-dim: #fbe7e5;
+    --warning: #a3701f; --warning-dim: #f7ecda; --shadow: 0 12px 32px -18px rgba(20,40,38,.28);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink); font-family: var(--font-sans);
+    line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 80px; }
+
+  .topbar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding-top: 6px; padding-bottom: 10px; }
+  .linkbar { height: 6px; border-radius: 4px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--line); }
+  .linkbar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-ink)); transition: width .35s ease; }
+  .topmeta { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); letter-spacing: .02em; }
+
+  .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  h1 { font-size: clamp(24px, 4vw, 32px); line-height: 1.15; margin: 0 0 12px; text-wrap: balance; letter-spacing: -.01em; }
+  h2 { font-size: 19px; margin: 0 0 10px; text-wrap: balance; }
+  p { color: var(--ink-soft); margin: 0 0 14px; }
+  strong { color: var(--ink); }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; box-shadow: var(--shadow); }
+  .grid4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 18px 0 22px; }
+  @media (max-width: 520px) { .grid4 { grid-template-columns: 1fr; } }
+  .comp-tile { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--surface-2); }
+  .comp-tile .tag { font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: .05em; }
+  .comp-tile .name { font-size: 13.5px; margin-top: 3px; color: var(--ink); }
+
+  button.primary {
+    font-family: var(--font-mono); font-size: 14px; letter-spacing: .02em; cursor: pointer;
+    background: var(--accent); color: var(--surface); border: none; border-radius: 9px;
+    padding: 13px 22px; box-shadow: var(--shadow);
+  }
+  button.primary:hover { filter: brightness(1.06); }
+  button.primary:focus-visible, button.ghost:focus-visible, .opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button.ghost {
+    font-family: var(--font-mono); font-size: 13px; cursor: pointer; background: transparent;
+    color: var(--ink-soft); border: 1px solid var(--line); border-radius: 9px; padding: 11px 18px;
+  }
+  button.ghost:hover { color: var(--ink); border-color: var(--ink-soft); }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  .btnrow { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; padding: 4px 9px; border-radius: 100px; border: 1px solid var(--line); color: var(--ink-soft); background: var(--surface-2); text-transform: uppercase; }
+
+  .qhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .qnum { font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .qtext { font-size: 17px; color: var(--ink); margin: 0 0 8px; text-wrap: balance; }
+  .qhint { font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin: 0 0 14px; text-transform: uppercase; letter-spacing: .05em; min-height: 14px; }
+
+  .opt { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px; margin-bottom: 9px; cursor: pointer; font-family: var(--font-sans); font-size: 14.5px; color: var(--ink); transition: border-color .15s, background .15s; }
+  .opt:hover { border-color: var(--accent); }
+  .opt .letter { font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 5px; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; flex: none; margin-top: 1px; }
+  .opt.selected { border-color: var(--accent); background: var(--accent-dim); }
+  .opt.correct { border-color: var(--success); background: var(--success-dim); }
+  .opt.incorrect { border-color: var(--danger); background: var(--danger-dim); }
+  .opt.missed { border-color: var(--warning); background: var(--warning-dim); }
+  .opt.correct .letter { border-color: var(--success); color: var(--success); }
+  .opt.incorrect .letter { border-color: var(--danger); color: var(--danger); }
+  .opt.missed .letter { border-color: var(--warning); color: var(--warning); }
+  .opt.disabled { cursor: default; }
+
+  .explain { display: none; margin-top: 4px; padding: 13px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); font-size: 13.5px; color: var(--ink-soft); }
+  .explain.show { display: block; }
+  .explain b { color: var(--ink); }
+  .explain .src { display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--accent); }
+
+  .scorewrap { display: flex; align-items: center; gap: 22px; margin-bottom: 20px; flex-wrap: wrap; }
+  .scoregauge { position: relative; width: 128px; height: 128px; flex: none; }
+  .scoregauge svg { transform: rotate(-90deg); }
+  .scoregauge .num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--font-mono); }
+  .scoregauge .num .val { font-size: 26px; font-variant-numeric: tabular-nums; }
+  .scoregauge .num .max { font-size: 11px; color: var(--ink-soft); }
+  .level-badge { font-family: var(--font-mono); font-size: 13px; letter-spacing: .02em; padding: 5px 11px; border-radius: 100px; display: inline-block; margin-bottom: 6px; }
+
+  .barrow { display: grid; grid-template-columns: 150px 1fr 48px; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .barrow .lbl { font-size: 13px; color: var(--ink); }
+  .barrow .track { height: 9px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .barrow .fill { height: 100%; border-radius: 6px; }
+  .barrow .pct { font-family: var(--font-mono); font-size: 12px; text-align: right; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+  .col2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0; }
+  @media (max-width: 560px) { .col2 { grid-template-columns: 1fr; } }
+  .verdict-box { border-radius: 12px; padding: 16px 17px; border: 1px solid var(--line); }
+  .verdict-box.good { background: var(--success-dim); border-color: var(--success); }
+  .verdict-box.bad { background: var(--danger-dim); border-color: var(--danger); }
+  .verdict-box .vt { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+  .verdict-box.good .vt { color: var(--success); }
+  .verdict-box.bad .vt { color: var(--danger); }
+  .verdict-box ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink); }
+  .verdict-box li { margin-bottom: 4px; }
+
+  .reviewfilters { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 16px; }
+  .filterbtn { font-family: var(--font-mono); font-size: 12px; padding: 7px 12px; border-radius: 100px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-soft); cursor: pointer; }
+  .filterbtn.active { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+
+  .reviewitem { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; background: var(--surface-2); }
+  .reviewitem.wrong { border-left: 3px solid var(--danger); }
+  .reviewitem.right { border-left: 3px solid var(--success); }
+  .reviewitem .rtop { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .reviewitem .rq { font-size: 14px; color: var(--ink); margin-bottom: 6px; }
+  .reviewitem .ryour { font-size: 13px; margin-bottom: 3px; }
+  .reviewitem .rcorrect { font-size: 13px; color: var(--success); margin-bottom: 6px; }
+  .reviewitem .rexp { font-size: 13px; color: var(--ink-soft); }
+  .reviewitem .rsrc { font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin-top: 4px; }
+
+  footer.note { margin-top: 26px; font-size: 12px; color: var(--ink-soft); font-family: var(--font-mono); }
+  .hidden { display: none !important; }
+</style>
+
+<div class="wrap">
+  <div class="topbar hidden" id="topbar">
+    <div class="linkbar"><span id="progressFill" style="width:0%"></span></div>
+    <div class="topmeta">
+      <span id="progressText">Question 0/51</span>
+      <span id="scoreLiveText">Score provisoire : 0</span>
+    </div>
+  </div>
+
+  <section id="screenIntro">
+    <p class="eyebrow">Révision transversale · Bloc 3 · CP8/CP10</p>
+    <h1>QCM Cybersécurité<br>Attaques, vulnérabilités et outils</h1>
+    <p>Construit à partir du support « Révision cybersécurité — attaques courantes, vulnérabilités, outils et questions du jury » (651 paragraphes, lu intégralement). Le guide précise sa limite : « le stagiaire doit savoir sécuriser, superviser, qualifier une alerte, contenir un incident et travailler avec les spécialistes — il n'est pas attendu qu'il réalise seul une investigation forensique avancée ou une exploitation offensive complexe. »</p>
+
+    <div class="card">
+      <h2>Répartition par thème</h2>
+      <div class="grid4">
+        <div class="comp-tile"><div class="tag">CYB1 · 10 questions</div><div class="name">Fondamentaux et panorama des attaques</div></div>
+        <div class="comp-tile"><div class="tag">CYB2 · 15 questions</div><div class="name">Phishing, malware, réseau, Web, mouvement latéral</div></div>
+        <div class="comp-tile"><div class="tag">CYB3 · 13 questions</div><div class="name">CVE/CVSS, priorisation et outils (Nmap, Wireshark, SIEM...)</div></div>
+        <div class="comp-tile"><div class="tag">CYB4 · 13 questions</div><div class="name">Solutions de sécurité et mises en situation</div></div>
+      </div>
+      <p>Chaque explication renvoie à la section exacte du support.</p>
+      <p style="margin-bottom:0">Une seule bonne réponse par question, sauf mention « plusieurs réponses possibles » — pas de retour en arrière.</p>
+      <div class="btnrow">
+        <button class="primary" id="startBtn">Commencer le QCM →</button>
+      </div>
+    </div>
+    <footer class="note">Source unique : Revision_Cybersecurite_AIS_Attacks_Vulnerabilites_Outils_Jury.docx.</footer>
+  </section>
+
+  <section id="screenQuiz" class="hidden">
+    <div class="card">
+      <div class="qhead">
+        <span class="chip" id="compChip">CYB1</span>
+        <span class="qnum" id="qNumLabel">Q1/51</span>
+      </div>
+      <p class="qtext" id="qText"></p>
+      <p class="qhint" id="qHint"></p>
+      <div id="optsWrap"></div>
+      <div class="explain" id="explainBox"></div>
+      <div class="btnrow">
+        <button class="primary hidden" id="validateBtn" disabled>Valider ma réponse</button>
+        <button class="primary" id="nextBtn" disabled>Question suivante →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenResults" class="hidden">
+    <p class="eyebrow">Résultat</p>
+    <h1 id="resultsTitle">Bilan de votre passage blanc</h1>
+
+    <div class="card">
+      <div class="scorewrap">
+        <div class="scoregauge">
+          <svg width="128" height="128" viewBox="0 0 128 128">
+            <circle cx="64" cy="64" r="54" fill="none" stroke="var(--surface-2)" stroke-width="12"/>
+            <circle id="gaugeCircle" cx="64" cy="64" r="54" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="339" stroke-dashoffset="339"/>
+          </svg>
+          <div class="num"><span class="val" id="scoreVal">0</span><span class="max" id="scoreMax">/ 0</span></div>
+        </div>
+        <div>
+          <span class="level-badge" id="levelBadge">—</span>
+          <p id="levelDesc" style="margin:0; max-width:420px;"></p>
+        </div>
+      </div>
+
+      <h2>Score par thème</h2>
+      <div id="compBars"></div>
+
+      <div class="col2">
+        <div class="verdict-box good">
+          <div class="vt">Points forts</div>
+          <ul id="strengthsList"></ul>
+        </div>
+        <div class="verdict-box bad">
+          <div class="vt">Points à consolider</div>
+          <ul id="weaknessesList"></ul>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:30px;">Corrigé détaillé</h2>
+    <div class="reviewfilters" id="reviewFilters">
+      <button class="filterbtn active" data-f="all">Toutes</button>
+      <button class="filterbtn" data-f="wrong">Erreurs</button>
+      <button class="filterbtn" data-f="CYB1">CYB1</button>
+      <button class="filterbtn" data-f="CYB2">CYB2</button>
+      <button class="filterbtn" data-f="CYB3">CYB3</button>
+      <button class="filterbtn" data-f="CYB4">CYB4</button>
+    </div>
+    <div id="reviewList"></div>
+
+    <div class="btnrow">
+      <button class="ghost" id="restartBtn">Recommencer un passage</button>
+    </div>
+    <footer class="note">Auto-évaluation générée localement dans votre navigateur — aucune donnée n'est envoyée.</footer>
+  </section>
+</div>
+
+<script>
+const COMP_NAMES = {
+  CYB1: "Fondamentaux et panorama des attaques",
+  CYB2: "Attaques détaillées",
+  CYB3: "CVE/CVSS, priorisation et outils",
+  CYB4: "Solutions de sécurité et mises en situation"
+};
+
+const QUESTIONS = [
+{comp:"CYB1", q:"Quelle différence le support établit-il entre menace, vulnérabilité et risque ?", opts:["La menace peut exploiter une vulnérabilité et provoquer un impact ; le risque combine la vraisemblance et cet impact", "Menace, vulnérabilité et risque désignent exactement le même concept sous trois noms différents", "Une vulnérabilité est toujours plus grave qu'une menace, quel que soit le contexte", "Le risque ne dépend jamais de la vraisemblance, uniquement de l'impact"], correct:0, exp:"Le support relie les trois notions de façon chaînée : une menace exploite une vulnérabilité, ce qui peut provoquer un impact ; le risque, lui, combine la vraisemblance de ce scénario et son impact.", srcLabel:"cf. 14 — Questions rapides du jury"},
+{comp:"CYB1", q:"Comment le support définit-il la défense en profondeur ?", opts:["L'utilisation de plusieurs protections complémentaires afin qu'une seule défaillance ne compromette pas tout le système d'information", "L'installation d'un unique pare-feu très performant à la frontière du réseau", "Une stratégie consistant à ne jamais corriger les vulnérabilités avant six mois", "Le recours exclusif à un antivirus sur chaque poste de travail"], correct:0, exp:"La défense en profondeur repose sur la multiplication de barrières complémentaires (identités, réseau, systèmes, applications, supervision...) pour qu'une seule faille ne suffise pas à compromettre l'ensemble du SI.", srcLabel:"cf. 1 — Les fondamentaux utiles à l'AIS"},
+{comp:"CYB1", q:"Qu'appelle-t-on la « surface d'attaque » d'une organisation, selon le support ?", opts:["L'ensemble des points pouvant être ciblés : ports exposés, comptes, applications, accès distants", "Uniquement la taille physique du datacenter de l'organisation", "Le nombre total d'employés travaillant dans l'entreprise", "Le budget annuel consacré à la cybersécurité"], correct:0, exp:"La surface d'attaque regroupe tous les points d'entrée potentiels pour un attaquant (ports exposés, comptes, applications, accès distants) — réduire cette surface est un principe de sécurité central du support.", srcLabel:"cf. 1 — Les fondamentaux utiles à l'AIS"},
+{comp:"CYB1", q:"Selon le « À retenir » du support, une attaque réussie est-elle généralement liée à une seule erreur isolée ?", opts:["Non : elle combine souvent une identité compromise, une mauvaise configuration, un système non corrigé et un manque de segmentation ou de surveillance", "Oui, une attaque réussie résulte quasiment toujours d'une seule et unique faille technique isolée", "Non, car les attaques réussies ne dépendent jamais de la configuration du système d'information", "Oui, mais uniquement dans le cas des attaques par rançongiciel"], correct:0, exp:"Le support insiste : une attaque réussie combine généralement plusieurs facteurs (identité compromise, mauvaise configuration, système non corrigé, absence de segmentation ou de surveillance) plutôt qu'une seule erreur isolée.", srcLabel:"cf. 2 — Panorama des attaques courantes"},
+{comp:"CYB1", q:"Dans le panorama des attaques courantes du support, quelle famille d'attaque correspond à l'objectif « obtenir un accès légitime » (brute force, password spraying, vol de session) ?", opts:["Attaques sur les comptes", "Ingénierie sociale", "Exploitation de faille", "Mouvement interne"], correct:0, exp:"La famille « Attaques sur les comptes » vise précisément l'obtention d'un accès légitime via brute force, password spraying ou vol de session — à distinguer de l'ingénierie sociale, qui manipule une personne plutôt qu'un mécanisme technique.", srcLabel:"cf. 2 — Panorama des attaques courantes"},
+{comp:"CYB1", q:"Quelle famille d'attaque du panorama correspond à l'objectif « étendre l'accès après compromission » (déplacement latéral, persistance, vol d'identifiants) ?", opts:["Mouvement interne", "Attaques Web", "Attaques réseau", "Atteinte aux données"], correct:0, exp:"La famille « Mouvement interne » regroupe le déplacement latéral, la persistance et le vol d'identifiants supplémentaires — l'étape qui suit généralement un premier point d'entrée réussi.", srcLabel:"cf. 2 — Panorama des attaques courantes"},
+{comp:"CYB1", q:"Comment le support définit-il le principe du moindre privilège ?", opts:["Attribuer uniquement les droits nécessaires, pour la tâche et la durée nécessaires", "Donner systématiquement les droits administrateur à tous les utilisateurs pour simplifier la gestion", "Limiter les droits uniquement pour les comptes de service, jamais pour les comptes humains", "Attribuer les droits une seule fois à la création du compte, sans jamais les revoir ensuite"], correct:0, exp:"Le moindre privilège consiste à n'accorder que les droits réellement nécessaires, limités dans leur périmètre et dans le temps — un principe cité explicitement parmi les fondamentaux à maîtriser devant le jury.", srcLabel:"cf. 14 — Questions rapides du jury"},
+{comp:"CYB1", q:"Pourquoi la segmentation est-elle présentée comme un principe de sécurité fondamental par le support ?", opts:["Parce qu'elle limite les communications et la propagation d'une attaque au sein du système d'information", "Parce qu'elle supprime totalement le besoin de mettre à jour les systèmes", "Parce qu'elle remplace entièrement la nécessité d'une authentification forte", "Parce qu'elle concerne exclusivement les réseaux Wi-Fi, jamais les réseaux filaires"], correct:0, exp:"La segmentation limite les communications entre zones et donc la propagation d'une attaque en cas de compromission d'un point du réseau — un principe complémentaire au durcissement et à la journalisation, pas un substitut.", srcLabel:"cf. 1 — Les fondamentaux utiles à l'AIS"},
+{comp:"CYB1", q:"Selon les principes à citer devant le jury, à quoi sert la journalisation et la supervision ?", opts:["Détecter, comprendre et tracer les événements survenus sur le système d'information", "Remplacer entièrement le besoin de sauvegardes testées", "Empêcher physiquement toute tentative d'intrusion sur le réseau", "Corriger automatiquement les vulnérabilités détectées sans intervention humaine"], correct:0, exp:"La journalisation et la supervision permettent de détecter, comprendre et tracer les événements — un pilier de défense en profondeur distinct des sauvegardes (continuité) ou des correctifs (réduction des vulnérabilités).", srcLabel:"cf. 1 — Les fondamentaux utiles à l'AIS"},
+{comp:"CYB1", q:"Pourquoi les sauvegardes testées figurent-elles parmi les principes fondamentaux du support, plutôt que la simple existence de sauvegardes ?", opts:["Parce qu'elles doivent permettre une restauration réelle après panne, erreur ou attaque, ce qu'une sauvegarde non testée ne garantit pas", "Parce que le test des sauvegardes n'a aucune utilité tant qu'aucun incident n'est survenu", "Parce qu'une sauvegarde non testée est automatiquement considérée comme corrompue", "Parce que les sauvegardes testées ne concernent que les données personnelles au sens du RGPD"], correct:0, exp:"Le support insiste sur les « sauvegardes testées » précisément parce que seule une restauration effectivement vérifiée garantit la capacité réelle de récupération après panne, erreur humaine ou attaque — thème repris dans les questions rapides du jury.", srcLabel:"cf. 1 — Les fondamentaux utiles à l'AIS"},
+
+{comp:"CYB2", q:"Quelle différence distingue le phishing du spear phishing selon le support ?", opts:["Le spear phishing est ciblé et personnalisé sur une personne ou une fonction précise, contrairement au phishing classique qui vise un large nombre de personnes de façon générique", "Le phishing et le spear phishing désignent exactement la même technique d'attaque", "Le spear phishing ne peut jamais viser un cadre dirigeant, uniquement des employés ordinaires", "Le phishing est toujours plus dangereux que le spear phishing pour l'organisation"], correct:0, exp:"Le phishing cible un grand nombre de personnes avec une personnalisation faible ou générique ; le spear phishing cible précisément une personne ou un service, avec une forte personnalisation (fonction, projet, collègues, habitudes).", srcLabel:"cf. 3 — Phishing et attaques sur les comptes"},
+{comp:"CYB2", q:"Quelle différence distingue le brute force du password spraying, selon le support ?", opts:["Le brute force teste beaucoup de mots de passe sur un compte, tandis que le password spraying teste quelques mots de passe courants sur beaucoup de comptes", "Le brute force et le password spraying désignent exactement la même technique d'attaque", "Le password spraying ne peut techniquement cibler qu'un seul compte à la fois", "Le brute force est toujours indétectable, contrairement au password spraying"], correct:0, exp:"L'indice distinctif donné par le support : le brute force génère de nombreux échecs sur le même compte, tandis que le password spraying produit des échecs répartis sur de nombreux comptes différents — une distinction utile pour l'analyse de logs.", srcLabel:"cf. 3 — Brute force, password spraying et credential stuffing"},
+{comp:"CYB2", q:"Comment le support définit-il le credential stuffing ?", opts:["Réutiliser des identifiants volés sur un autre service, détectable par des connexions inhabituelles avec des mots de passe valides", "Tester au hasard des mots de passe génériques sur un unique compte administrateur", "Intercepter un mot de passe en clair directement sur le réseau local", "Modifier le mot de passe d'un compte sans en informer son propriétaire légitime"], correct:0, exp:"Le credential stuffing réutilise des identifiants déjà volés (souvent via une fuite sur un autre service) — l'indice caractéristique est une connexion inhabituelle réalisée avec un mot de passe pourtant valide.", srcLabel:"cf. 3 — Brute force, password spraying et credential stuffing"},
+{comp:"CYB2", q:"Un compte utilisateur est confirmé compromis. Le support considère-t-il que changer uniquement le mot de passe constitue une réponse suffisante ?", opts:["Non : il faut désactiver ou sécuriser le compte, révoquer les sessions et jetons, vérifier les actions réalisées, rechercher la cause de la compromission, puis renforcer l'authentification — changer uniquement le mot de passe peut être insuffisant", "Oui, changer le mot de passe du compte suffit intégralement à traiter une compromission de compte confirmée", "Non, car il faut uniquement supprimer définitivement le compte concerné, sans autre vérification", "Oui, à condition que le nouveau mot de passe comporte au moins seize caractères"], correct:0, exp:"Le support est explicite : un mot de passe changé sans révocation des sessions/jetons actifs, sans recherche de la cause ni vérification des actions réalisées, laisse potentiellement l'attaquant actif via une session déjà ouverte.", srcLabel:"cf. 3 — Réaction attendue"},
+{comp:"CYB2", q:"Le MFA est activé sur un compte sensible. Le support considère-t-il que cela supprime tout risque de compromission ?", opts:["Non : le MFA réduit fortement le risque lié au vol d'identifiants, mais peut être contourné par le phishing avancé, le vol de session ou une mauvaise configuration", "Oui, le MFA supprime intégralement et définitivement tout risque de compromission de compte", "Non, car le MFA n'apporte strictement aucune réduction de risque mesurable", "Oui, mais uniquement pour les comptes utilisateurs, jamais pour les comptes administrateurs"], correct:0, exp:"Le support met en garde contre une confiance excessive dans le MFA : il réduit fortement le risque sans le supprimer totalement, restant vulnérable au phishing avancé, au vol de session ou à une mauvaise configuration.", srcLabel:"cf. 3 — Relance possible : Le MFA supprime-t-il tout risque ?"},
+{comp:"CYB2", q:"Quelle différence distingue un cheval de Troie d'un rançongiciel, selon le support ?", opts:["Le cheval de Troie se présente comme un programme légitime tout en exécutant une action cachée, tandis que le rançongiciel chiffre les données (et peut les exfiltrer avant la demande de rançon)", "Cheval de Troie et rançongiciel désignent exactement le même type de malware", "Un rançongiciel ne peut jamais se présenter sous l'apparence d'un logiciel légitime", "Le cheval de Troie chiffre systématiquement les données, contrairement au rançongiciel"], correct:0, exp:"Le cheval de Troie se caractérise par sa dissimulation (apparence légitime, action cachée), tandis que le rançongiciel se distingue par son action de chiffrement des données, souvent précédée d'une exfiltration.", srcLabel:"cf. 4 — Malware, cheval de Troie et rançongiciel"},
+{comp:"CYB2", q:"Face à une suspicion de rançongiciel en cours de propagation, quelle est la toute première action recommandée par le support ?", opts:["Isoler les postes et serveurs touchés pour stopper la propagation", "Redémarrer immédiatement l'ensemble des serveurs du système d'information", "Payer la rançon demandée pour limiter l'impact financier", "Attendre la fin de l'investigation complète avant toute action"], correct:0, exp:"La première action listée dans les réflexes du support est l'isolation immédiate des systèmes touchés pour stopper la propagation, avant même de protéger les sauvegardes ou d'identifier précisément le périmètre.", srcLabel:"cf. 4 — Réflexes face à un rançongiciel"},
+{comp:"CYB2", q:"Comment le support définit-il une attaque de type MITM (Man-in-the-Middle) ?", opts:["L'attaquant s'interpose entre deux communications", "L'attaquant sature une ressource ou un lien réseau pour le rendre indisponible", "L'attaquant recherche les hôtes, ports et services exposés sur un réseau", "L'attaquant modifie directement le contenu d'une base de données via une injection"], correct:0, exp:"Le MITM consiste à s'interposer entre deux parties en communication, ce qui permet potentiellement d'intercepter ou de modifier les échanges — les protections principales citées sont TLS/VPN, certificats vérifiés et Wi-Fi sécurisé.", srcLabel:"cf. 5 — Attaques réseau et Web à connaître"},
+{comp:"CYB2", q:"Quelles protections le support associe-t-il spécifiquement à l'ARP spoofing sur un réseau local ?", opts:["DHCP Snooping, DAI, segmentation et surveillance ARP", "Uniquement le chiffrement TLS des communications applicatives", "Un antivirus installé sur chaque poste de travail du réseau", "Le renouvellement mensuel des mots de passe utilisateurs"], correct:0, exp:"L'ARP spoofing falsifie les associations IP/MAC sur un réseau local : les protections de couche 2 citées (DHCP Snooping, DAI, segmentation, surveillance ARP) ciblent précisément ce niveau, contrairement au chiffrement applicatif ou aux mots de passe.", srcLabel:"cf. 5 — Attaques réseau et Web à connaître"},
+{comp:"CYB2", q:"Parmi les risques Web du support, lequel correspond à une entrée non contrôlée qui modifie une requête ou exécute une commande côté serveur ?", opts:["Injection SQL / commandes", "Contrôle d'accès défaillant", "Composant vulnérable", "Mauvaise configuration"], correct:0, exp:"L'injection SQL/commandes se caractérise précisément par une entrée utilisateur non contrôlée qui altère une requête ou exécute une commande — à distinguer du contrôle d'accès défaillant (accès à des fonctions non autorisées) ou de la mauvaise configuration (service de debug, compte par défaut).", srcLabel:"cf. 5 — Risques Web — niveau attendu AIS"},
+{comp:"CYB2", q:"Selon le support, à qui revient généralement la correction du code applicatif à l'origine d'une vulnérabilité Web (injection, XSS), par rapport au rôle de l'AIS ?", opts:["À l'équipe de développement ; l'AIS doit comprendre le risque et sécuriser l'hébergement, les flux, les identités, les secrets et la supervision", "À l'administrateur AIS uniquement, qui doit corriger lui-même l'intégralité du code applicatif concerné", "À aucun acteur en particulier, ces vulnérabilités ne pouvant techniquement jamais être corrigées", "Au prestataire d'hébergement cloud, systématiquement et dans tous les cas de figure"], correct:0, exp:"Le support délimite clairement le périmètre : la correction du code applicatif relève généralement de l'équipe de développement, tandis que l'AIS sécurise l'environnement (hébergement, flux, identités, secrets, supervision) autour de l'application.", srcLabel:"cf. 5 — Positionnement"},
+{comp:"CYB2", q:"Quelle différence distingue la persistance de l'élévation de privilèges, dans la phase « après le point d'entrée » décrite par le support ?", opts:["La persistance vise à conserver un accès après redémarrage ou changement de mot de passe, tandis que l'élévation de privilèges vise à obtenir des droits administrateur", "Persistance et élévation de privilèges désignent exactement la même technique d'attaque", "L'élévation de privilèges ne peut jamais survenir après une phase de persistance déjà établie", "La persistance concerne uniquement les équipements réseau, jamais les serveurs ou postes de travail"], correct:0, exp:"La persistance (nouveau service, tâche planifiée, compte ajouté) vise à survivre à un redémarrage ou changement de mot de passe ; l'élévation de privilèges (ajout à un groupe privilégié, exploitation locale) vise spécifiquement l'obtention de droits administrateur.", srcLabel:"cf. 6 — Après le point d'entrée : persistance et déplacement latéral"},
+{comp:"CYB2", q:"Un poste compromis parvient à joindre librement plusieurs serveurs internes protégés uniquement par des VLAN distincts, sans filtrage entre eux. Le support considère-t-il que cette configuration suffit à limiter le déplacement latéral ?", opts:["Non : un VLAN seul ne suffit pas, il faut du filtrage entre les zones pour réellement limiter le déplacement latéral", "Oui, la seule séparation en VLAN distincts suffit intégralement à empêcher tout déplacement latéral", "Non, car les VLAN n'ont techniquement aucun rapport avec la sécurité réseau", "Oui, à condition que chaque VLAN comporte moins de dix machines connectées"], correct:0, exp:"Cette question reprend un piège classique déjà rencontré ailleurs dans le corpus : la segmentation par VLAN seule ne suffit pas, un filtrage effectif entre les zones (ACL, pare-feu) est nécessaire pour réellement limiter le déplacement latéral.", srcLabel:"cf. 6 — Relance possible : Un VLAN suffit-il ?"},
+{comp:"CYB2", type:"multi", q:"Parmi les techniques suivantes, lesquelles appartiennent à la phase « après le point d'entrée » décrite par le support (persistance, élévation, déplacement, exfiltration, effacement, chaîne d'approvisionnement) ?", opts:["Déplacement latéral vers d'autres systèmes internes via RDP/SMB/WinRM/SSH inhabituels", "Exfiltration de données via des flux sortants anormaux ou un cloud non autorisé", "Effacement de traces par suppression de journaux ou désactivation de l'audit", "L'envoi initial d'un e-mail de phishing générique à l'ensemble du personnel", "Compromission d'un logiciel, fournisseur ou mise à jour (chaîne d'approvisionnement)"], correct:[0,1,2,4], exp:"Les techniques « après le point d'entrée » du support couvrent persistance, élévation de privilèges, déplacement latéral, exfiltration, effacement de traces et chaîne d'approvisionnement — l'envoi initial du phishing est, lui, le point d'entrée lui-même, pas une technique post-compromission.", srcLabel:"cf. 6 — Après le point d'entrée : persistance et déplacement latéral"},
+{comp:"CYB2", q:"Qu'est-ce qu'une attaque de la chaîne d'approvisionnement (supply chain), selon le support ?", opts:["Compromettre un logiciel, un fournisseur ou une mise à jour, par exemple via un composant signé mais malveillant ou une dépendance compromise", "Une attaque qui ne peut viser que les entrepôts physiques de marchandises d'une entreprise", "Le vol direct d'identifiants sur le poste d'un livreur externe à l'entreprise", "Une technique consistant uniquement à intercepter des communications réseau en transit"], correct:0, exp:"L'attaque de chaîne d'approvisionnement compromet un maillon amont (logiciel, fournisseur, mise à jour) pour atteindre indirectement la cible finale — un composant signé mais malveillant ou une dépendance compromise en est l'illustration typique.", srcLabel:"cf. 6 — Après le point d'entrée : persistance et déplacement latéral"},
+
+{comp:"CYB3", q:"Comment le support définit-il une CVE ?", opts:["Un identifiant unique pour une vulnérabilité publiquement connue", "Un score technique décrivant la sévérité d'une vulnérabilité de 0 à 10", "Un outil logiciel permettant de scanner automatiquement un réseau", "Une base de données appartenant exclusivement à l'ANSSI"], correct:0, exp:"La CVE (Common Vulnerabilities and Exposures) est un identifiant public unique attribué à une vulnérabilité connue — le support précise qu'un identifiant seul n'indique ni sa sévérité ni son risque réel pour l'entreprise.", srcLabel:"cf. 7 — CVE, CVSS, NVD et sources de veille"},
+{comp:"CYB3", q:"Le CVSS constitue-t-il, selon le support, un score de risque complet pour une organisation donnée ?", opts:["Non : le CVSS mesure la sévérité technique, pas le risque métier complet, qui dépend aussi de l'exposition, des données et des protections existantes", "Oui, le CVSS constitue à lui seul un score de risque complet et suffisant pour toute organisation", "Non, car le CVSS ne peut techniquement s'appliquer qu'aux vulnérabilités réseau", "Oui, mais uniquement pour les vulnérabilités classées comme critiques (9,0 à 10,0)"], correct:0, exp:"Le support est catégorique sur ce point, répété à plusieurs reprises : le CVSS décrit une sévérité technique standardisée, mais le risque réel pour une organisation dépend en plus du contexte métier, de l'exposition et des mesures déjà en place.", srcLabel:"cf. 7 — CVE, CVSS, NVD et sources de veille"},
+{comp:"CYB3", q:"Quelle différence distingue une CVE d'une fiche NVD (National Vulnerability Database), selon le support ?", opts:["La CVE identifie la vulnérabilité ; la NVD enrichit l'enregistrement avec des métriques, références et produits concernés", "CVE et NVD désignent exactement la même base de données, gérée par le même organisme", "La NVD attribue les identifiants CVE avant que ceux-ci n'existent officiellement", "La CVE ne peut être consultée que via la plateforme NVD, sans autre accès possible"], correct:0, exp:"La CVE fournit l'identifiant unique de la vulnérabilité ; la NVD (maintenue par le NIST) enrichit cet enregistrement avec des métriques de sévérité, des références et les produits concernés — deux ressources complémentaires, pas redondantes.", srcLabel:"cf. 7 — CVE, CVSS, NVD et sources de veille"},
+{comp:"CYB3", q:"Sur l'échelle qualitative CVSS présentée par le support, à quel niveau correspond un score de 7,5 ?", opts:["Élevé", "Moyen", "Critique", "Faible"], correct:0, exp:"L'échelle du support associe : 0,1-3,9 = Faible, 4,0-6,9 = Moyen, 7,0-8,9 = Élevé, 9,0-10,0 = Critique. Un score de 7,5 se situe donc dans la tranche « Élevé ».", srcLabel:"cf. 7 — Échelle qualitative CVSS"},
+{comp:"CYB3", q:"Un score CVSS de 9,8 est annoncé pour une vulnérabilité. Le support considère-t-il que cela impose automatiquement un correctif immédiat sans aucun test préalable ?", opts:["Non : il faut regarder l'exposition, l'exploitation active, la criticité de l'actif, les mesures déjà en place, le correctif disponible et le risque d'interruption avant de décider", "Oui, un score CVSS de 9,8 impose toujours un correctif immédiat sans aucune vérification préalable", "Non, car un score supérieur à 9,0 ne doit jamais déclencher d'action corrective urgente", "Oui, mais uniquement si la vulnérabilité concerne un serveur Linux plutôt que Windows"], correct:0, exp:"Le « message essentiel » du support est explicite : un CVSS de 9,8 ne signifie pas automatiquement « patch immédiat sans test » — l'exposition réelle, l'exploitation active, la criticité de l'actif et le risque d'interruption doivent aussi être évalués.", srcLabel:"cf. 7 — Message essentiel"},
+{comp:"CYB3", q:"Dans l'exemple de priorisation du support, un CVSS de 9,8 sur un VPN exposé à Internet avec exploitation active, comparé au même score 9,8 sur une application arrêtée et isolée, aboutissent-ils à la même décision ?", opts:["Non : le premier cas justifie un traitement urgent (accès externe, impact fort, menace réelle), tandis que le second peut être planifié après validation (exposition immédiate faible malgré la sévérité élevée)", "Oui, un score CVSS identique de 9,8 impose systématiquement et dans tous les cas un traitement d'urgence immédiate", "Non, car le second cas (application isolée) doit au contraire être traité en priorité absolue avant le premier", "Oui, car le score CVSS est le seul critère pertinent pour décider du délai de traitement"], correct:0, exp:"L'exemple du support illustre précisément que le même score CVSS peut mener à des décisions opposées selon le contexte réel : exposition Internet + exploitation active justifie l'urgence, tandis qu'une exposition immédiate faible (application arrêtée et isolée) permet une planification après validation.", srcLabel:"cf. 8 — Exemple de priorisation"},
+{comp:"CYB3", q:"Aucun correctif officiel n'est disponible pour une vulnérabilité activement exploitée. Que recommande le support ?", opts:["Réduire l'exposition avec une mesure compensatoire, surveiller les indicateurs, documenter le risque et suivre les publications de l'éditeur", "Ne rien faire tant qu'aucun correctif officiel n'a été publié par l'éditeur concerné", "Débrancher définitivement et immédiatement le système concerné du réseau, sans autre analyse", "Attendre systématiquement au moins six mois avant d'envisager une quelconque action"], correct:0, exp:"Le support est clair sur l'erreur à éviter (« dire qu'il n'y a rien à faire ») : en l'absence de correctif, des mesures compensatoires (filtrage, désactivation, isolation, WAF), une surveillance renforcée et une documentation du risque restent possibles et attendues.", srcLabel:"cf. 8 — Question : Que faites-vous si aucun correctif n'est disponible ?"},
+{comp:"CYB3", q:"À quoi sert principalement Nmap, selon le support ?", opts:["À découvrir les hôtes actifs, ports ouverts et services accessibles dans un périmètre autorisé", "À capturer et analyser en détail le contenu chiffré des communications TLS", "À centraliser et corréler des journaux provenant de plusieurs équipements", "À corriger automatiquement les vulnérabilités détectées sur un serveur"], correct:0, exp:"Nmap est présenté comme un outil de découverte : hôtes actifs, ports ouverts, services accessibles — à utiliser uniquement sur un périmètre autorisé, et à ne jamais interpréter comme une preuve de vulnérabilité à lui seul.", srcLabel:"cf. 9 — Les outils classiques à connaître"},
+{comp:"CYB3", q:"Quelle différence distingue Nmap d'un scanner de vulnérabilités (type OpenVAS/Nessus), selon le support ?", opts:["Nmap découvre principalement les hôtes, ports et services, tandis que le scanner de vulnérabilités rapproche ces résultats de tests et de bases de vulnérabilités pour signaler des failles probables", "Nmap et un scanner de vulnérabilités effectuent exactement la même analyse, avec une interface différente", "Un scanner de vulnérabilités ne peut jamais découvrir de ports ouverts, contrairement à Nmap", "Nmap confirme toujours avec certitude l'existence d'une faille exploitable, contrairement à un scanner"], correct:0, exp:"Nmap se concentre sur la découverte (hôtes, ports, services) ; un scanner de vulnérabilités va plus loin en comparant ces éléments à des bases de vulnérabilités connues pour signaler des failles probables — mais dans les deux cas, une validation humaine reste nécessaire.", srcLabel:"cf. 9 — Question : Quelle différence entre Nmap et un scanner de vulnérabilités ?"},
+{comp:"CYB3", q:"Que peut réellement observer Wireshark lorsque le trafic capturé est chiffré (TLS), selon le support ?", opts:["Surtout les métadonnées et échanges, le chiffrement protégeant le contenu lui-même", "L'intégralité du contenu en clair, quel que soit le niveau de chiffrement appliqué", "Rien du tout : Wireshark ne peut absolument rien capturer sur un trafic chiffré", "Uniquement les mots de passe transmis, indépendamment du chiffrement utilisé"], correct:0, exp:"Le support précise cette limite importante : face à du trafic chiffré, Wireshark reste utile pour observer les métadonnées et la structure des échanges, mais ne peut pas accéder au contenu protégé par le chiffrement.", srcLabel:"cf. 9 — Wireshark"},
+{comp:"CYB3", q:"Qu'est-ce qu'un « faux positif » de scanner de vulnérabilités, selon le support ?", opts:["Un résultat signalé comme vulnérable alors que la faille n'est pas réellement applicable ou exploitable dans le contexte réel", "Un résultat qui confirme à coup sûr une vulnérabilité réellement exploitable sur le système analysé", "Une erreur de configuration du scanner qui l'empêche totalement de fonctionner", "Un résultat qui n'apparaît que lorsque le scan est réalisé sans authentification"], correct:0, exp:"Un faux positif désigne un résultat signalé par le scanner comme une vulnérabilité, alors qu'après vérification elle ne s'applique pas réellement ou n'est pas exploitable dans le contexte spécifique — d'où la nécessité de valider chaque résultat avant action.", srcLabel:"cf. 14 — Questions rapides du jury"},
+{comp:"CYB3", q:"Pourquoi le support recommande-t-il de relancer un scan de vulnérabilités après avoir appliqué une correction ?", opts:["Pour vérifier que la vulnérabilité ou l'exposition a réellement disparu", "Parce qu'un scan initial ne peut techniquement jamais détecter de vraie vulnérabilité", "Pour remplacer entièrement le besoin de documenter la correction effectuée", "Parce que les scanners de vulnérabilités doivent obligatoirement être relancés chaque semaine, sans lien avec les correctifs"], correct:0, exp:"Le rescan post-correction permet de confirmer concrètement que la mesure appliquée a réellement supprimé la vulnérabilité ou réduit l'exposition — une preuve d'efficacité, pas une simple formalité.", srcLabel:"cf. 14 — Questions rapides du jury"},
+{comp:"CYB3", q:"Une alerte est générée par un SIEM comme Wazuh. Le support considère-t-il qu'elle constitue automatiquement un incident réel ?", opts:["Non : une alerte SIEM doit être qualifiée et corrélée avec d'autres éléments avant d'être considérée comme un incident", "Oui, toute alerte générée par un SIEM constitue automatiquement et systématiquement un incident réel confirmé", "Non, car un SIEM ne peut techniquement jamais générer d'alerte fiable ou exploitable", "Oui, mais uniquement lorsque l'alerte concerne un fichier de configuration critique"], correct:0, exp:"Le support répète ce principe à plusieurs reprises dans le corpus : une alerte SIEM doit être qualifiée (contexte, corrélation avec d'autres événements) avant d'être traitée comme un incident réel — la qualification distingue le bruit du signal réel.", srcLabel:"cf. 9 — Wazuh, SIEM et journaux"},
+
+{comp:"CYB4", q:"Quelle différence distingue un IDS d'un IPS, selon le support ?", opts:["L'IDS détecte le trafic suspect et alerte, tandis que l'IPS peut également bloquer ce trafic en ligne", "IDS et IPS désignent exactement le même outil, sous deux appellations commerciales différentes", "L'IPS ne peut fonctionner qu'en dehors du chemin réel du trafic réseau, contrairement à l'IDS", "L'IDS bloque systématiquement tout le trafic suspect, contrairement à l'IPS qui se contente d'alerter"], correct:0, exp:"L'IDS (Intrusion Detection System) détecte et alerte sans intervenir directement sur le trafic ; l'IPS (Intrusion Prevention System), placé en ligne, peut en plus bloquer activement certains trafics identifiés comme malveillants.", srcLabel:"cf. 10 — Ne pas confondre les solutions de sécurité"},
+{comp:"CYB4", q:"Quelle différence distingue un antivirus classique d'un EDR, selon le support ?", opts:["L'antivirus se concentre surtout sur la détection de malware connu, tandis que l'EDR surveille les comportements sur les postes et serveurs et permet une réponse (isolation, arrêt de processus, collecte d'événements)", "Antivirus et EDR désignent exactement le même type de protection, avec un nom différent selon l'éditeur", "L'EDR ne peut fonctionner que sur des serveurs, jamais sur des postes de travail utilisateurs", "L'antivirus permet d'isoler un poste à distance, contrairement à l'EDR qui ne fait que scanner des fichiers"], correct:0, exp:"L'antivirus détecte principalement des fichiers malveillants connus ou suspects ; l'EDR va plus loin en surveillant les comportements sur les postes/serveurs et en permettant des actions de réponse (isolation, arrêt de processus, collecte d'événements).", srcLabel:"cf. 10 — Ne pas confondre les solutions de sécurité"},
+{comp:"CYB4", q:"Un EDR performant est déployé sur l'ensemble du parc informatique. Le support considère-t-il que cela rend un pare-feu inutile ?", opts:["Non : présenter un outil comme une solution de sécurité unique est justement l'erreur à éviter identifiée par le support", "Oui, un EDR performant remplace intégralement et rend inutile la présence d'un pare-feu", "Non, car un EDR et un pare-feu remplissent en réalité exactement la même fonction", "Oui, mais uniquement pour les réseaux ne comportant aucun serveur exposé"], correct:0, exp:"L'erreur à éviter, explicitement nommée par le support, est de présenter un outil comme une solution unique — EDR (comportements des postes/serveurs) et pare-feu (contrôle des flux réseau) répondent à des besoins complémentaires, pas interchangeables.", srcLabel:"cf. 10 — Relance possible : Un EDR remplace-t-il le pare-feu ?"},
+{comp:"CYB4", q:"Quel est le rôle principal d'un WAF (Web Application Firewall), selon le support ?", opts:["Protéger les applications Web HTTP/HTTPS, par exemple en bloquant certaines injections ou requêtes anormales", "Centraliser et corréler l'ensemble des journaux de sécurité de l'organisation", "Contrôler l'accès des équipements physiques au réseau local de l'entreprise", "Automatiser des actions et orchestrer plusieurs outils de sécurité entre eux"], correct:0, exp:"Le WAF se positionne spécifiquement devant les applications Web pour filtrer le trafic HTTP/HTTPS et bloquer certaines requêtes malveillantes (injections, anomalies) — à distinguer du SIEM (journaux) ou du NAC (accès réseau).", srcLabel:"cf. 10 — Ne pas confondre les solutions de sécurité"},
+{comp:"CYB4", q:"Quel est le rôle principal d'un SOAR, selon le support ?", opts:["Automatiser des actions et orchestrer des outils, par exemple en enrichissant une alerte et en lançant un workflow de confinement", "Détecter et bloquer en ligne certains trafics réseau malveillants connus", "Contrôler l'accès des équipements au réseau via une authentification 802.1X", "Scanner un système pour identifier des failles probables selon des bases de vulnérabilités"], correct:0, exp:"Le SOAR (Security Orchestration, Automation and Response) automatise des actions et orchestre plusieurs outils de sécurité entre eux, par exemple en enrichissant automatiquement une alerte puis en déclenchant un workflow de confinement.", srcLabel:"cf. 10 — Ne pas confondre les solutions de sécurité"},
+{comp:"CYB4", q:"Quel est le rôle principal du NAC / 802.1X, selon le support ?", opts:["Contrôler l'accès des équipements au réseau, par exemple en plaçant un équipement non conforme en quarantaine", "Détecter des fichiers malveillants connus sur les postes de travail", "Centraliser les journaux de plusieurs équipements réseau et systèmes", "Protéger spécifiquement les applications Web contre les injections et le XSS"], correct:0, exp:"Le NAC (Network Access Control) associé à 802.1X contrôle l'accès des équipements au réseau lui-même, avec la capacité de placer un équipement non conforme en quarantaine — un contrôle d'admission au réseau, pas de contenu applicatif.", srcLabel:"cf. 10 — Ne pas confondre les solutions de sécurité"},
+{comp:"CYB4", type:"multi", q:"Parmi les domaines suivants, lesquels figurent explicitement dans le tableau « Mesures de protection attendues d'un AIS » du support ?", opts:["Identités (MFA, comptes séparés, moindre privilège, LAPS)", "Windows / AD (GPO de durcissement, restrictions RDP, protection des contrôleurs de domaine)", "Sauvegardes (règle 3-2-1-1-0, copie immuable, tests de restauration)", "La négociation commerciale des contrats avec les fournisseurs de matériel", "Supervision (logs centralisés, NTP, alertes utiles, revue régulière)"], correct:[0,1,2,4], exp:"Le tableau du support couvre identités, Windows/AD, Linux, réseau, virtualisation, applications, sauvegardes et supervision — des domaines techniques opérationnels ; la négociation commerciale des contrats fournisseurs n'en fait pas partie, ce n'est pas un rôle technique de l'AIS.", srcLabel:"cf. 11 — Mesures de protection attendues d'un AIS"},
+{comp:"CYB4", q:"Dans le réflexe court face à une alerte de sécurité proposé par le support, quelle étape suit directement la « Qualification » ?", opts:["Contenir", "Confirmer", "Préserver", "Éradiquer"], correct:0, exp:"L'ordre du réflexe court est : Confirmer → Qualifier → Contenir → Préserver → Éradiquer → Restaurer → Surveiller → Documenter. L'étape « Contenir » suit directement la qualification de l'impact, du périmètre et de l'actif concerné.", srcLabel:"cf. 12 — Réflexe court face à une alerte de sécurité"},
+{comp:"CYB4", q:"Une alerte CERT-FR signale une vulnérabilité critique activement exploitée sur la version du VPN de l'entreprise (Contexte 1 du support). Quelle est la démarche attendue ?", opts:["Confirmer la version et l'exposition, évaluer les indicateurs de compromission, réduire immédiatement l'exposition si nécessaire, puis préparer un changement urgent avec sauvegarde, test et retour arrière", "Attendre la prochaine fenêtre de maintenance planifiée sans aucune vérification immédiate", "Débrancher immédiatement et définitivement l'équipement VPN sans aucune analyse préalable", "Ignorer l'alerte tant que le fournisseur du VPN n'a pas officiellement confirmé l'incident"], correct:0, exp:"La réponse attendue combine vérification factuelle (version, exposition, indicateurs de compromission), réduction immédiate du risque si nécessaire, puis un changement urgent maîtrisé (sauvegarde, test, retour arrière) plutôt qu'une réaction excessive ou une inaction.", srcLabel:"cf. 13 — Contexte 1 : CVE critique sur un VPN"},
+{comp:"CYB4", q:"La supervision détecte un grand nombre de connexions vers plusieurs ports internes depuis un poste d'administration, sans que ce scan n'ait été annoncé (Contexte 3 du support). Quelle est la première chose à vérifier ?", opts:["S'il s'agit d'un scan autorisé, en contrôlant le ticket de changement ou l'autorisation existante, avant de conclure à une attaque", "Conclure immédiatement qu'il s'agit d'une attaque et couper tous les accès réseau de l'entreprise", "Ignorer l'alerte, un scan interne ne pouvant techniquement jamais représenter un risque", "Contacter directement la presse pour communiquer sur un possible incident de sécurité"], correct:0, exp:"Le support insiste : « ne pas conclure immédiatement à une attaque » — il faut d'abord vérifier l'existence d'une autorisation ou d'un ticket de changement avant d'engager une réponse d'incident, un scan Nmap n'étant pas nécessairement malveillant.", srcLabel:"cf. 13 — Contexte 3 : Scan Nmap non prévu sur le réseau"},
+{comp:"CYB4", q:"Le SIEM détecte l'ajout d'un compte utilisateur au groupe Domain Admins en dehors d'une fenêtre de changement prévue (Contexte 8 du support). Quelle est la réponse attendue ?", opts:["Confirmer l'autorisation, retirer immédiatement le droit si elle est absente, sécuriser les comptes impliqués et rechercher les actions déjà réalisées", "Ne rien faire tant que le prochain rapport d'audit mensuel n'a pas confirmé l'anomalie", "Supprimer immédiatement et définitivement le compte concerné sans vérifier l'origine de l'ajout", "Considérer que l'ajout à un groupe privilégié est toujours sans risque en dehors des heures de bureau"], correct:0, exp:"Un ajout non planifié à un groupe hautement privilégié (Domain Admins) doit être vérifié immédiatement : confirmation de l'autorisation, retrait du droit si injustifié, sécurisation des comptes impliqués, et recherche des actions déjà menées avec ce privilège.", srcLabel:"cf. 13 — Contexte 8 : Compte ajouté aux administrateurs"},
+{comp:"CYB4", q:"Une capture Wireshark montre de nombreuses requêtes DNS vers des domaines inconnus depuis un serveur (Contexte 6 du support). Le support recommande-t-il de se baser uniquement sur le nom du domaine pour juger de la dangerosité ?", opts:["Non : il faut corréler la capture avec les logs du serveur et du DNS, identifier le processus et l'utilisateur à l'origine, et rechercher d'autres machines communiquant avec les mêmes domaines", "Oui, le nom du domaine interrogé suffit à lui seul à déterminer si la situation est dangereuse ou non", "Non, car les requêtes DNS ne peuvent techniquement jamais indiquer une activité malveillante", "Oui, mais uniquement si le domaine se termine par une extension jugée suspecte"], correct:0, exp:"Le support met en garde explicitement : « ne pas se baser uniquement sur le nom du domaine » — une analyse complète corrèle la capture réseau avec les journaux serveur/DNS, identifie le processus/utilisateur en cause, et recherche une propagation vers d'autres machines.", srcLabel:"cf. 13 — Contexte 6 : Trafic anormal dans Wireshark"},
+{comp:"CYB4", type:"multi", q:"Parmi les « 8 réflexes de l'AIS » de la fiche finale du support, lesquels en font partie ?", opts:["Inventorier", "Réduire la surface", "Segmenter", "Ignorer les alertes de faible sévérité sans les documenter", "Superviser"], correct:[0,1,2,4], exp:"Les 8 réflexes du support sont : Inventorier — Réduire la surface — Segmenter — Corriger — Protéger les identités — Superviser — Sauvegarder — Documenter. Ignorer des alertes sans les documenter contredit directement l'esprit de cette liste, en particulier le réflexe « Documenter ».", srcLabel:"cf. 15 — Fiche finale de mémorisation"}
+];
+
+function isCorrectAnswer(item, ans) {
+  if (item.type === "multi") {
+    if (!Array.isArray(ans) || ans.length === 0) return false;
+    return ans.slice().sort().join(",") === item.correct.slice().sort().join(",");
+  }
+  return ans === item.correct;
+}
+
+let current = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+let locked = false;
+let multiSelected = new Set();
+
+const screenIntro = document.getElementById("screenIntro");
+const screenQuiz = document.getElementById("screenQuiz");
+const screenResults = document.getElementById("screenResults");
+const topbar = document.getElementById("topbar");
+
+document.getElementById("scoreMax").textContent = "/ " + QUESTIONS.length;
+
+document.getElementById("startBtn").addEventListener("click", () => {
+  screenIntro.classList.add("hidden");
+  screenQuiz.classList.remove("hidden");
+  topbar.classList.remove("hidden");
+  renderQuestion();
+});
+
+function renderQuestion() {
+  locked = false;
+  multiSelected = new Set();
+  const item = QUESTIONS[current];
+  const isMulti = item.type === "multi";
+  document.getElementById("compChip").textContent = item.comp;
+  document.getElementById("qNumLabel").textContent = "Q" + (current + 1) + "/" + QUESTIONS.length;
+  document.getElementById("qText").textContent = item.q;
+  document.getElementById("qHint").textContent = isMulti ? "Plusieurs réponses possibles — sélectionnez-les puis cliquez sur Valider." : "";
+  document.getElementById("progressFill").style.width = ((current) / QUESTIONS.length * 100) + "%";
+  document.getElementById("progressText").textContent = "Question " + (current + 1) + "/" + QUESTIONS.length;
+  const scoreSoFar = answers.filter((a,i) => a !== null && isCorrectAnswer(QUESTIONS[i], a)).length;
+  document.getElementById("scoreLiveText").textContent = "Score provisoire : " + scoreSoFar;
+
+  const explainBox = document.getElementById("explainBox");
+  explainBox.classList.remove("show");
+  explainBox.innerHTML = "";
+
+  const wrap = document.getElementById("optsWrap");
+  wrap.innerHTML = "";
+  const letters = ["A","B","C","D","E"];
+  item.opts.forEach((optText, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "opt";
+    btn.innerHTML = '<span class="letter">' + letters[idx] + '</span><span>' + optText + '</span>';
+    btn.addEventListener("click", () => isMulti ? toggleMulti(idx, btn) : selectAnswer(idx));
+    wrap.appendChild(btn);
+  });
+
+  const validateBtn = document.getElementById("validateBtn");
+  if (isMulti) { validateBtn.classList.remove("hidden"); validateBtn.disabled = true; }
+  else { validateBtn.classList.add("hidden"); }
+
+  document.getElementById("nextBtn").disabled = true;
+  document.getElementById("nextBtn").textContent = (current === QUESTIONS.length - 1) ? "Voir mon bilan →" : "Question suivante →";
+}
+
+function toggleMulti(idx, btn) {
+  if (locked) return;
+  if (multiSelected.has(idx)) { multiSelected.delete(idx); btn.classList.remove("selected"); }
+  else { multiSelected.add(idx); btn.classList.add("selected"); }
+  document.getElementById("validateBtn").disabled = multiSelected.size === 0;
+}
+
+document.getElementById("validateBtn").addEventListener("click", () => {
+  if (locked || multiSelected.size === 0) return;
+  locked = true;
+  const item = QUESTIONS[current];
+  answers[current] = Array.from(multiSelected);
+  const correctSet = new Set(item.correct);
+  const opts = document.querySelectorAll("#optsWrap .opt");
+  opts.forEach((el, i) => {
+    el.classList.add("disabled");
+    const wasSelected = multiSelected.has(i);
+    const isCorrectOpt = correctSet.has(i);
+    if (isCorrectOpt && wasSelected) el.classList.add("correct");
+    else if (isCorrectOpt && !wasSelected) el.classList.add("missed");
+    else if (!isCorrectOpt && wasSelected) el.classList.add("incorrect");
+  });
+  const ok = isCorrectAnswer(item, answers[current]);
+  const explainBox = document.getElementById("explainBox");
+  explainBox.innerHTML = (ok ? "<b>✓ Bonne réponse.</b> " : "<b>✗ Réponse incomplète ou incorrecte.</b> ") + item.exp + '<span class="src">' + item.srcLabel + '</span>';
+  explainBox.classList.add("show");
+  document.getElementById("validateBtn").classList.add("hidden");
+  document.getElementById("nextBtn").disabled = false;
+});
+
+function selectAnswer(idx) {
+  if (locked) return;
+  locked = true;
+  answers[current] = idx;
+  const item = QUESTIONS[current];
+  const opts = document.querySelectorAll("#optsWrap .opt");
+  opts.forEach((el, i) => {
+    el.classList.add("disabled");
+    if (i === item.correct) el.classList.add("correct");
+    if (i === idx && idx !== item.correct) el.classList.add("incorrect");
+    if (i === idx) el.classList.add("selected");
+  });
+  const explainBox = document.getElementById("explainBox");
+  explainBox.innerHTML = (idx === item.correct ? "<b>✓ Bonne réponse.</b> " : "<b>✗ Réponse incorrecte.</b> ") + item.exp + '<span class="src">' + item.srcLabel + '</span>';
+  explainBox.classList.add("show");
+  document.getElementById("nextBtn").disabled = false;
+}
+
+document.getElementById("nextBtn").addEventListener("click", () => {
+  current++;
+  if (current >= QUESTIONS.length) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+});
+
+function showResults() {
+  screenQuiz.classList.add("hidden");
+  topbar.classList.add("hidden");
+  screenResults.classList.remove("hidden");
+
+  const total = QUESTIONS.length;
+  const score = answers.filter((a,i) => isCorrectAnswer(QUESTIONS[i], a)).length;
+  const pct = Math.round(score / total * 100);
+
+  document.getElementById("scoreVal").textContent = score;
+  const circumference = 339;
+  const offset = circumference - (pct/100)*circumference;
+  document.getElementById("gaugeCircle").style.strokeDashoffset = offset;
+
+  let levelLabel, levelDesc, levelColorVar;
+  if (pct >= 90) { levelLabel = "Prêt pour le jury"; levelDesc = "Vous maîtrisez les attaques, la priorisation des vulnérabilités et les outils classiques. Relisez uniquement vos erreurs ci-dessous."; levelColorVar = "success"; }
+  else if (pct >= 75) { levelLabel = "Bon niveau, quelques révisions ciblées"; levelDesc = "Reprenez le thème le moins bien noté, en particulier les mises en situation professionnelles."; levelColorVar = "success"; }
+  else if (pct >= 60) { levelLabel = "Niveau correct, à consolider"; levelDesc = "Plusieurs distinctions clés (CVE/CVSS, IDS/IPS/EDR, priorisation des vulnérabilités...) restent à consolider avant l'entretien."; levelColorVar = "warning"; }
+  else if (pct >= 40) { levelLabel = "Fragile — travail de fond requis"; levelDesc = "Trop d'écarts pour se présenter sereinement. Reprenez méthodiquement chaque thème en dessous de 60% ci-dessous."; levelColorVar = "danger"; }
+  else { levelLabel = "À reprendre depuis le début"; levelDesc = "Une relecture complète et active du support est nécessaire avant tout passage."; levelColorVar = "danger"; }
+
+  const badge = document.getElementById("levelBadge");
+  badge.textContent = levelLabel;
+  badge.style.background = "var(--" + levelColorVar + "-dim, var(--surface-2))";
+  badge.style.color = "var(--" + levelColorVar + ")";
+  badge.style.border = "1px solid var(--" + levelColorVar + ")";
+  document.getElementById("levelDesc").textContent = levelDesc;
+
+  const comps = ["CYB1","CYB2","CYB3","CYB4"];
+  const compStats = {};
+  comps.forEach(c => {
+    const idxs = QUESTIONS.map((q,i) => q.comp === c ? i : -1).filter(i => i >= 0);
+    const correctCount = idxs.filter(i => isCorrectAnswer(QUESTIONS[i], answers[i])).length;
+    compStats[c] = { correct: correctCount, total: idxs.length, pct: Math.round(correctCount / idxs.length * 100) };
+  });
+
+  const barsWrap = document.getElementById("compBars");
+  barsWrap.innerHTML = "";
+  comps.forEach(c => {
+    const s = compStats[c];
+    const color = s.pct >= 75 ? "var(--success)" : s.pct >= 50 ? "var(--warning)" : "var(--danger)";
+    const row = document.createElement("div");
+    row.className = "barrow";
+    row.innerHTML = '<span class="lbl">' + c + " — " + COMP_NAMES[c] + '</span>' +
+      '<span class="track"><span class="fill" style="width:' + s.pct + '%; background:' + color + ';"></span></span>' +
+      '<span class="pct">' + s.correct + "/" + s.total + '</span>';
+    barsWrap.appendChild(row);
+  });
+
+  const sorted = comps.slice().sort((a,b) => compStats[b].pct - compStats[a].pct);
+  const strengths = sorted.filter(c => compStats[c].pct >= 65).slice(0,2);
+  const weaknesses = sorted.filter(c => compStats[c].pct < 65);
+  const strengthsList = document.getElementById("strengthsList");
+  const weaknessesList = document.getElementById("weaknessesList");
+  strengthsList.innerHTML = "";
+  weaknessesList.innerHTML = "";
+  if (strengths.length === 0) {
+    strengthsList.innerHTML = "<li>Aucun thème au-dessus de 65% pour l'instant — voir le plan de révision à droite.</li>";
+  } else {
+    strengths.forEach(c => { const li = document.createElement("li"); li.textContent = c + " — " + COMP_NAMES[c] + " (" + compStats[c].pct + "%)"; strengthsList.appendChild(li); });
+  }
+  if (weaknesses.length === 0) {
+    weaknessesList.innerHTML = "<li>Aucune faiblesse marquée — tous les thèmes sont à 65% ou plus.</li>";
+  } else {
+    weaknesses.forEach(c => { const li = document.createElement("li"); li.textContent = c + " — " + COMP_NAMES[c] + " (" + compStats[c].pct + "%)"; weaknessesList.appendChild(li); });
+  }
+
+  renderReview("all");
+  document.querySelectorAll(".filterbtn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filterbtn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderReview(btn.dataset.f);
+    });
+  });
+}
+
+function renderReview(filter) {
+  const list = document.getElementById("reviewList");
+  list.innerHTML = "";
+  const letters = ["A","B","C","D","E"];
+  QUESTIONS.forEach((item, i) => {
+    const ans = answers[i];
+    const isCorrect = isCorrectAnswer(item, ans);
+    if (filter === "wrong" && isCorrect) return;
+    if (["CYB1","CYB2","CYB3","CYB4"].includes(filter) && item.comp !== filter) return;
+    const div = document.createElement("div");
+    div.className = "reviewitem " + (isCorrect ? "right" : "wrong");
+    let yourAnswerText;
+    if (ans === null || (Array.isArray(ans) && ans.length === 0)) yourAnswerText = "(sans réponse)";
+    else if (Array.isArray(ans)) yourAnswerText = ans.slice().sort().map(x => letters[x] + ". " + item.opts[x]).join(" ; ");
+    else yourAnswerText = letters[ans] + ". " + item.opts[ans];
+    let correctText;
+    if (Array.isArray(item.correct)) correctText = item.correct.slice().sort().map(x => letters[x] + ". " + item.opts[x]).join(" ; ");
+    else correctText = letters[item.correct] + ". " + item.opts[item.correct];
+    div.innerHTML =
+      '<div class="rtop"><span class="chip">' + item.comp + (item.type === "multi" ? " · choix multiples" : "") + '</span><span class="chip">' + (isCorrect ? "Correct" : "Erreur") + '</span></div>' +
+      '<div class="rq">' + (i+1) + ". " + item.q + '</div>' +
+      '<div class="ryour" style="color:' + (isCorrect ? "var(--success)" : "var(--danger)") + '">Votre réponse : ' + yourAnswerText + '</div>' +
+      (isCorrect ? "" : '<div class="rcorrect">Bonne réponse : ' + correctText + '</div>') +
+      '<div class="rexp">' + item.exp + '</div>' +
+      '<div class="rsrc">' + item.srcLabel + '</div>';
+    list.appendChild(div);
+  });
+}
+
+document.getElementById("restartBtn").addEventListener("click", () => {
+  current = 0;
+  answers = new Array(QUESTIONS.length).fill(null);
+  screenResults.classList.add("hidden");
+  screenIntro.classList.remove("hidden");
+});
+</script>
