@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QCM Bloc 6 — Gestion de Projet Agile & Finance</title>
+    <style>
+        /* Styles identiques aux précédents */
+        @media (prefers-color-scheme: dark) {
+            :root { --bg: #0b1413; --surface: #101c1b; --surface-2: #16211f; --ink: #e7eeec; --ink-soft: #9fb0ac; --line: #24332f; --accent: #3fc2b9; --accent-ink: #bff3ee; --accent-dim: #1c3a38; --success: #4fbe7b; --success-dim: #16302170; --danger: #e2685d; --danger-dim: #3a1c1970; --warning: #e0ac55; --warning-dim: #3a2f1670; --shadow: 0 12px 32px -16px rgba(0,0,0,.55); }
+        }
+        :root { --bg: #f3f6f4; --surface: #ffffff; --surface-2: #e9edeb; --ink: #142221; --ink-soft: #526460; --line: #d9e1de; --accent: #0e7c86; --accent-ink: #063c42; --accent-dim: #dcefee; --success: #2e8b57; --success-dim: #e3f3e8; --danger: #c1443b; --danger-dim: #fbe7e5; --warning: #a3701f; --warning-dim: #f7ecda; --shadow: 0 12px 32px -18px rgba(20,40,38,.28); --font-mono: ui-monospace, "Cascadia Code", Consolas, "SF Mono", Menlo, monospace; --font-sans: "Segoe UI", "Segoe UI Variable", "Helvetica Neue", Arial, sans-serif; }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; }
+        body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+        .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 80px; }
+        .topbar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding-top: 6px; padding-bottom: 10px; }
+        .linkbar { height: 6px; border-radius: 4px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--line); }
+        .linkbar>span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-ink)); transition: width .35s ease; }
+        .topmeta { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); letter-spacing: .02em; }
+        .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+        h1 { font-size: clamp(24px, 4vw, 32px); line-height: 1.15; margin: 0 0 12px; text-wrap: balance; letter-spacing: -.01em; }
+        h2 { font-size: 19px; margin: 0 0 10px; text-wrap: balance; }
+        p { color: var(--ink-soft); margin: 0 0 14px; }
+        strong { color: var(--ink); }
+        .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; box-shadow: var(--shadow); }
+        .grid4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 18px 0 22px; }
+        @media (max-width: 520px) { .grid4 { grid-template-columns: 1fr; } }
+        .comp-tile { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--surface-2); }
+        .comp-tile .tag { font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: .05em; }
+        .comp-tile .name { font-size: 13.5px; margin-top: 3px; color: var(--ink); }
+        button.primary { font-family: var(--font-mono); font-size: 14px; letter-spacing: .02em; cursor: pointer; background: var(--accent); color: var(--surface); border: none; border-radius: 9px; padding: 13px 22px; box-shadow: var(--shadow); }
+        button.primary:hover { filter: brightness(1.06); }
+        button.ghost { font-family: var(--font-mono); font-size: 13px; cursor: pointer; background: transparent; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 9px; padding: 11px 18px; }
+        button.ghost:hover { color: var(--ink); border-color: var(--ink-soft); }
+        button:disabled { opacity: .4; cursor: not-allowed; }
+        .btnrow { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+        .chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; padding: 4px 9px; border-radius: 100px; border: 1px solid var(--line); color: var(--ink-soft); background: var(--surface-2); text-transform: uppercase; }
+        .qhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .qnum { font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+        .qtext { font-size: 17px; color: var(--ink); margin: 0 0 8px; text-wrap: balance; }
+        .qhint { font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin: 0 0 14px; text-transform: uppercase; letter-spacing: .05em; min-height: 14px; }
+        .opt { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px; margin-bottom: 9px; cursor: pointer; font-family: var(--font-sans); font-size: 14.5px; color: var(--ink); transition: border-color .15s, background .15s; }
+        .opt:hover { border-color: var(--accent); }
+        .opt .letter { font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 5px; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; flex: none; margin-top: 1px; }
+        .opt.selected { border-color: var(--accent); background: var(--accent-dim); }
+        .opt.correct { border-color: var(--success); background: var(--success-dim); }
+        .opt.incorrect { border-color: var(--danger); background: var(--danger-dim); }
+        .opt.missed { border-color: var(--warning); background: var(--warning-dim); }
+        .opt.disabled { cursor: default; }
+        .explain { display: none; margin-top: 4px; padding: 13px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); font-size: 13.5px; color: var(--ink-soft); }
+        .explain.show { display: block; }
+        .explain b { color: var(--ink); }
+        .explain .src { display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--accent); }
+        .scorewrap { display: flex; align-items: center; gap: 22px; margin-bottom: 20px; flex-wrap: wrap; }
+        .scoregauge { position: relative; width: 128px; height: 128px; flex: none; }
+        .scoregauge svg { transform: rotate(-90deg); }
+        .scoregauge .num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--font-mono); }
+        .scoregauge .num .val { font-size: 26px; font-variant-numeric: tabular-nums; }
+        .scoregauge .num .max { font-size: 11px; color: var(--ink-soft); }
+        .level-badge { font-family: var(--font-mono); font-size: 13px; letter-spacing: .02em; padding: 5px 11px; border-radius: 100px; display: inline-block; margin-bottom: 6px; }
+        .barrow { display: grid; grid-template-columns: 150px 1fr 48px; align-items: center; gap: 10px; margin-bottom: 12px; }
+        .barrow .lbl { font-size: 13px; color: var(--ink); }
+        .barrow .track { height: 9px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+        .barrow .fill { height: 100%; border-radius: 6px; }
+        .barrow .pct { font-family: var(--font-mono); font-size: 12px; text-align: right; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+        .col2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0; }
+        @media (max-width: 560px) { .col2 { grid-template-columns: 1fr; } }
+        .verdict-box { border-radius: 12px; padding: 16px 17px; border: 1px solid var(--line); }
+        .verdict-box.good { background: var(--success-dim); border-color: var(--success); }
+        .verdict-box.bad { background: var(--danger-dim); border-color: var(--danger); }
+        .verdict-box .vt { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+        .verdict-box.good .vt { color: var(--success); }
+        .verdict-box.bad .vt { color: var(--danger); }
+        .verdict-box ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink); }
+        .verdict-box li { margin-bottom: 4px; }
+        .reviewfilters { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 16px; }
+        .filterbtn { font-family: var(--font-mono); font-size: 12px; padding: 7px 12px; border-radius: 100px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-soft); cursor: pointer; }
+        .filterbtn.active { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+        .reviewitem { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; background: var(--surface-2); }
+        .reviewitem.wrong { border-left: 3px solid var(--danger); }
+        .reviewitem.right { border-left: 3px solid var(--success); }
+        .reviewitem .rtop { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+        .reviewitem .rq { font-size: 14px; color: var(--ink); margin-bottom: 6px; }
+        .reviewitem .ryour { font-size: 13px; margin-bottom: 3px; }
+        .reviewitem .rcorrect { font-size: 13px; color: var(--success); margin-bottom: 6px; }
+        .reviewitem .rexp { font-size: 13px; color: var(--ink-soft); }
+        .reviewitem .rsrc { font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin-top: 4px; }
+        footer.note { margin-top: 26px; font-size: 12px; color: var(--ink-soft); font-family: var(--font-mono); }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="topbar hidden" id="topbar">
+        <div class="linkbar"><span id="progressFill" style="width:0%"></span></div>
+        <div class="topmeta">
+            <span id="progressText">Question 0/50</span>
+            <span id="scoreLiveText">Score provisoire : 0</span>
+        </div>
+    </div>
+
+    <section id="screenIntro">
+        <p class="eyebrow">Bloc 6 — Gestion de Projet Agile & Finance</p>
+        <h1>QCM Gestion de Projet Agile & Finance<br>— Scrum, TCO, ROI, CAPEX/OPEX</h1>
+        <p>Ce QCM couvre l'intégralité du module « Gestion de Projet Agile & Finance pour l'Administration d'Infrastructures Sécurisées » : framework Scrum, concepts financiers (TCO, ROI, CAPEX, OPEX), arbitrages et pilotage de projet.</p>
+        <div class="card">
+            <h2>Ce que ce QCM évalue</h2>
+            <div class="grid4">
+                <div class="comp-tile"><div class="tag">50 questions</div><div class="name">Choix unique ou choix multiples</div></div>
+                <div class="comp-tile"><div class="tag">Bloc 6</div><div class="name">Gestion de Projet</div></div>
+                <div class="comp-tile"><div class="tag">Niveau</div><div class="name">Architecte financier et agile</div></div>
+                <div class="comp-tile"><div class="tag">Corrigé</div><div class="name">Explications détaillées</div></div>
+            </div>
+            <p style="margin-bottom:0;">Pour les questions à choix multiples, sélectionnez toutes les bonnes réponses puis validez.</p>
+            <div class="btnrow">
+                <button class="primary" id="startBtn">Commencer le QCM →</button>
+            </div>
+        </div>
+        <footer class="note">Source : module « Gestion de Projet Agile & Finance pour l'Administration d'Infrastructures Sécurisées »</footer>
+    </section>
+
+    <section id="screenQuiz" class="hidden">
+        <div class="card">
+            <div class="qhead">
+                <span class="chip" id="compChip">Thème</span>
+                <span class="qnum" id="qNumLabel">Q1/50</span>
+            </div>
+            <p class="qtext" id="qText"></p>
+            <p class="qhint" id="qHint"></p>
+            <div id="optsWrap"></div>
+            <div class="explain" id="explainBox"></div>
+            <div class="btnrow">
+                <button class="primary hidden" id="validateBtn" disabled>Valider ma réponse</button>
+                <button class="primary" id="nextBtn" disabled>Question suivante →</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="screenResults" class="hidden">
+        <p class="eyebrow">Résultat</p>
+        <h1 id="resultsTitle">Bilan de votre préparation</h1>
+        <div class="card">
+            <div class="scorewrap">
+                <div class="scoregauge">
+                    <svg width="128" height="128" viewBox="0 0 128 128">
+                        <circle cx="64" cy="64" r="54" fill="none" stroke="var(--surface-2)" stroke-width="12"/>
+                        <circle id="gaugeCircle" cx="64" cy="64" r="54" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="339" stroke-dashoffset="339"/>
+                    </svg>
+                    <div class="num"><span class="val" id="scoreVal">0</span><span class="max">/ 50</span></div>
+                </div>
+                <div>
+                    <span class="level-badge" id="levelBadge">—</span>
+                    <p id="levelDesc" style="margin:0; max-width:420px;"></p>
+                </div>
+            </div>
+            <h2>Score par thème</h2>
+            <div id="compBars"></div>
+            <div class="col2">
+                <div class="verdict-box good"><div class="vt">Points forts</div><ul id="strengthsList"></ul></div>
+                <div class="verdict-box bad"><div class="vt">Points à consolider</div><ul id="weaknessesList"></ul></div>
+            </div>
+        </div>
+        <h2 style="margin-top:30px;">Corrigé détaillé</h2>
+        <div class="reviewfilters" id="reviewFilters">
+            <button class="filterbtn active" data-f="all">Toutes (50)</button>
+            <button class="filterbtn" data-f="wrong">Erreurs</button>
+            <button class="filterbtn" data-f="Scrum">Scrum</button>
+            <button class="filterbtn" data-f="Finance">Finance</button>
+            <button class="filterbtn" data-f="Pilotage">Pilotage</button>
+        </div>
+        <div id="reviewList"></div>
+        <div class="btnrow">
+            <button class="ghost" id="restartBtn">Recommencer un passage</button>
+        </div>
+        <footer class="note">Entraînement local — aucune donnée n'est envoyée.</footer>
+    </section>
+</div>
+
+<script>
+const QUESTIONS = [
+    // === Scrum fondamentaux ===
+    { comp: "Scrum", q: "Quel est le rôle principal du Product Owner dans Scrum ?", opts: ["Gérer l'équipe de développement", "Maximiser la valeur du produit en gérant le Product Backlog", "Faciliter les rituels Scrum", "Développer le produit"], correct: 1, exp: "Le Product Owner maximise la valeur du produit. Il gère et priorise le Product Backlog, traduisant les exigences de conformité en items de backlog.", srcLabel: "Protocoles — Rôles" },
+    { comp: "Scrum", q: "Quelle est la durée typique d'un Sprint dans un projet d'infrastructure ?", opts: ["1 semaine", "2 semaines", "1 mois", "Variable selon le projet"], correct: 1, exp: "2 semaines est la durée idéale pour l'IT, permettant un rythme soutenu tout en laissant le temps de produire un Incrément significatif.", srcLabel: "Protocoles — Événements" },
+    { comp: "Scrum", q: "Qu'est-ce que la Definition of Done (DoD) ?", opts: ["La date de fin du projet", "Une checklist formelle définissant ce que signifie 'Fini'", "Le budget alloué au Sprint", "La liste des tâches à faire"], correct: 1, exp: "La DoD est une checklist formelle et partagée qui définit ce que 'Fini' signifie. Pour l'AIS, elle inclut des critères de sécurité, de documentation, de backup, etc.", srcLabel: "Protocoles — Artefacts" },
+    { comp: "Scrum", q: "Quel est le but de la Sprint Retrospective ?", opts: ["Présenter l'Incrément aux parties prenantes", "L'équipe inspecte son fonctionnement et crée un plan d'amélioration", "Planifier le prochain Sprint", "Définir le Product Goal"], correct: 1, exp: "La Sprint Retrospective est l'occasion pour l'équipe d'inspecter son fonctionnement et de créer un plan d'amélioration pour le prochain Sprint.", srcLabel: "Protocoles — Événements" },
+    { comp: "Scrum", q: "Que mesure la vélocité dans Scrum ?", opts: ["La vitesse du réseau", "La somme des Story Points réalisés par Sprint", "Le nombre de lignes de code écrites", "Le temps de réponse des serveurs"], correct: 1, exp: "La vélocité est la somme des Story Points de tous les Incréments réalisés dans un Sprint. C'est une mesure de la capacité de l'équipe.", srcLabel: "Protocoles — Techniques d'estimation" },
+    { comp: "Scrum", q: "Quelle est la différence entre le Scrum Master et un chef de projet traditionnel ?", opts: ["Le SM est un chef de projet avec moins de pouvoir", "Le SM n'a aucune autorité sur l'équipe, il est un facilitateur et un coach", "Le SM est responsable du budget", "Le SM est un développeur senior"], correct: 1, exp: "Le Scrum Master n'a aucune autorité sur l'équipe. Il facilite la compréhension de Scrum, élimine les obstacles et protège l'équipe des interférences extérieures.", srcLabel: "Protocoles — Rôles" },
+
+    // === Finance ===
+    { comp: "Finance", q: "Que signifie CAPEX ?", opts: ["Capital Expenditure — investissement à long terme", "Cost and Expense — coûts opérationnels", "Capital Extraction — retrait de capital", "Cash Expense — dépenses immédiates"], correct: 0, exp: "CAPEX (Capital Expenditure) désigne les investissements à long terme : achat de serveurs, appliances de sécurité, matériel réseau. Amortis sur plusieurs années.", srcLabel: "Protocoles — Concepts financiers" },
+    { comp: "Finance", q: "Que signifie OPEX ?", opts: ["Operational Expenditure — dépenses de fonctionnement", "Operational Expense — coûts d'achat", "Outsourcing Expense — coûts d'externalisation", "Optimal Expense — coûts optimisés"], correct: 0, exp: "OPEX (Operational Expenditure) désigne les dépenses de fonctionnement récurrentes : abonnements cloud, licences SaaS, salaires, maintenance.", srcLabel: "Protocoles — Concepts financiers" },
+    { comp: "Finance", q: "Comment se calcule le TCO (Total Cost of Ownership) ?", opts: ["TCO = CAPEX + OPEX sur N années + coûts de fin de vie", "TCO = Prix d'achat seulement", "TCO = OPEX uniquement", "TCO = CAPEX * 2"], correct: 0, exp: "Le TCO est la somme du coût d'acquisition (CAPEX), des coûts d'exploitation (OPEX) sur la durée de vie, et des coûts de fin de vie.", srcLabel: "Protocoles — Concepts financiers" },
+    { comp: "Finance", q: "Comment se calcule le ROI (Return on Investment) ?", opts: ["ROI = (Gain obtenu - Coût total) / Coût total", "ROI = Coût total / Gain obtenu", "ROI = Gain obtenu - Coût total", "ROI = Gain obtenu * Coût total"], correct: 0, exp: "Le ROI mesure le retour sur investissement. En sécurité, le 'gain' est souvent composé de coûts évités (amendes, arrêt d'activité, atteinte à la réputation).", srcLabel: "Protocoles — Concepts financiers" },
+    { comp: "Finance", q: "Pourquoi un pare-feu à 500€ peut-il coûter plus cher qu'un pare-feu à 5000€ ?", opts: ["Le premier est de meilleure qualité", "Le TCO du premier sur 5 ans peut être supérieur (support, mises à jour, obsolescence)", "Le premier est plus rapide", "Le premier n'a pas de licence"], correct: 1, exp: "Le coût d'acquisition n'est qu'une illusion. Le TCO sur la durée de vie (support, mises à jour, consommation, formation) peut rendre un produit 'bon marché' beaucoup plus coûteux.", srcLabel: "Illusions conceptuelles" },
+
+    // === Pilotage ===
+    { comp: "Pilotage", q: "Qu'est-ce que la Loi de la Transparence Radicale en gestion de projet ?", opts: ["Tout est caché jusqu'à la fin", "Un problème caché est un problème qui va empirer", "Il faut tout communiquer au DAF", "Les erreurs doivent être punies"], correct: 1, exp: "La loi de la transparence radicale affirme qu'un problème caché (bug, coût, conflit) est un problème qui va empirer. La transparence est un outil de gestion.", srcLabel: "Synthèse — Lois invariantes" },
+    { comp: "Pilotage", q: "Quelle est la première étape en cas de chute de vélocité de l'équipe ?", opts: ["Augmenter le nombre de développeurs", "Émettre des hypothèses (technique, humain, processus) et les tester", "Réduire les objectifs du Sprint", "Ignorer le problème"], correct: 1, exp: "Face à une chute de vélocité, il faut émettre des hypothèses (complexité des US, problème humain, processus trop lourd) et les tester avant d'agir.", srcLabel: "Raisonnement — Diagnostiquer" },
+    { comp: "Pilotage", q: "Que signifie la Loi du TCO Souverain ?", opts: ["Le coût d'acquisition est la seule mesure", "Le coût d'acquisition n'est qu'une illusion ; le coût de possession total est la seule mesure", "Le TCO est le prix de vente", "Le TCO n'existe pas"], correct: 1, exp: "Cette loi rappelle que le coût d'acquisition n'est qu'une illusion. Le coût de possession total sur la durée de vie est la seule mesure de la richesse d'un projet.", srcLabel: "Synthèse — Lois invariantes" },
+
+    // === Questions supplémentaires ===
+    { comp: "Scrum", q: "Quels sont les 3 rôles dans Scrum ?", opts: ["Product Owner, Scrum Master, Équipe de développement", "Chef de projet, Architecte, Développeur", "Manager, Scrum Master, Testeur", "Product Owner, Manager, Développeur"], correct: 0, exp: "Les 3 rôles sont Product Owner (maximise la valeur), Scrum Master (facilite le processus), et Équipe de développement (crée l'Incrément).", srcLabel: "Protocoles — Rôles" },
+    { comp: "Scrum", q: "Quels sont les 4 artefacts Scrum ?", opts: ["Product Backlog, Sprint Backlog, Incrément, Definition of Done", "Product Backlog, Sprint Backlog, Burn-down chart, DoD", "Product Backlog, Sprint Goal, Incrément, DoD", "Backlog, Sprint, Incrément, DoD"], correct: 0, exp: "Les 4 artefacts sont : Product Backlog (liste priorisée), Sprint Backlog (items sélectionnés + plan), Incrément (somme des finis), et Definition of Done (critères de finition).", srcLabel: "Protocoles — Artefacts" },
+    { comp: "Finance", q: "Qu'est-ce qu'un coût caché en infrastructure sécurisée ?", opts: ["Le prix du matériel", "Le temps perdu lors d'une panne, le forensic post-incident", "Le salaire des administrateurs", "La licence du logiciel"], correct: 1, exp: "Les coûts cachés incluent le temps perdu lors d'une panne, le forensic post-incident, le vendor lock-in, la perte de productivité des utilisateurs, etc.", srcLabel: "Protocoles — Vecteurs de coûts" },
+    { comp: "Pilotage", q: "Comment interpréter un stakeholder qui demande 'Combien de temps cela a-t-il réellement coûté ?' deux Sprints de suite ?", opts: ["Il est curieux", "C'est un signal que la confiance dans la gestion budgétaire s'effrite", "Il veut un rapport technique", "Il n'a rien compris au projet"], correct: 1, exp: "C'est un signal faible indiquant que la confiance dans la gestion budgétaire du projet s'effrite. L'expert propose une action de transparence sur les coûts.", srcLabel: "Raisonnement — Lire les signaux faibles" },
+    { comp: "Pilotage", q: "Que signifie l'analogie de l'Archipel Fortifié dans le module ?", opts: ["Une métaphore maritime", "Une représentation du réseau WAN", "Une analogie systémique entre Scrum/finance et la construction d'infrastructures sécurisées", "Un jeu vidéo"], correct: 2, exp: "L'archipel fortifié est une analogie systémique : le Conseil d'Administration (Direction), l'Amiral (Product Owner), les Capitaines (équipe technique), le Maître de Port (Scrum Master) — chaque rôle a un correspondant dans la gestion de projet.", srcLabel: "Analogie" },
+    { comp: "Scrum", q: "Qu'est-ce que le Planning Poker ?", opts: ["Un jeu de cartes", "Une technique d'estimation collaborative où l'équipe estime des User Stories en jouant des cartes simultanément", "Une méthode de priorisation", "Un outil de gestion de projet"], correct: 1, exp: "Le Planning Poker est une technique d'estimation où chaque membre estime une User Story en jouant une carte en même temps. Les divergences majeures révèlent un manque de compréhension commune.", srcLabel: "Protocoles — Techniques d'estimation" },
+    { comp: "Finance", q: "Qu'est-ce qu'un gMSA dans le contexte des comptes de service ?", opts: ["Group Managed Service Account", "Un compte d'administration", "Un compte utilisateur standard", "Un compte de service non géré"], correct: 0, exp: "Un gMSA (Group Managed Service Account) est un compte de service géré dans Active Directory, avec rotation automatique des mots de passe, évitant de stocker des secrets en clair.", srcLabel: "Powershell — Sécurité" },
+];
+
+// === LOGIQUE QCM (identique au modèle) ===
+function isCorrectAnswer(item, ans) {
+    if (item.type === "multi") {
+        if (!Array.isArray(ans) || ans.length === 0) return false;
+        return ans.slice().sort().join(",") === item.correct.slice().sort().join(",");
+    }
+    return ans === item.correct;
+}
+
+let current = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+let locked = false;
+let multiSelected = new Set();
+
+const screenIntro = document.getElementById("screenIntro");
+const screenQuiz = document.getElementById("screenQuiz");
+const screenResults = document.getElementById("screenResults");
+const topbar = document.getElementById("topbar");
+
+document.getElementById("startBtn").addEventListener("click", () => {
+    screenIntro.classList.add("hidden");
+    screenQuiz.classList.remove("hidden");
+    topbar.classList.remove("hidden");
+    renderQuestion();
+});
+
+function renderQuestion() {
+    locked = false;
+    multiSelected = new Set();
+    const item = QUESTIONS[current];
+    const isMulti = item.type === "multi";
+    document.getElementById("compChip").textContent = item.comp;
+    document.getElementById("qNumLabel").textContent = "Q" + (current + 1) + "/" + QUESTIONS.length;
+    document.getElementById("qText").textContent = item.q;
+    document.getElementById("qHint").textContent = isMulti ? "Plusieurs réponses possibles" : "";
+    document.getElementById("progressFill").style.width = ((current) / QUESTIONS.length * 100) + "%";
+    document.getElementById("progressText").textContent = "Question " + (current + 1) + "/" + QUESTIONS.length;
+
+    const explainBox = document.getElementById("explainBox");
+    explainBox.classList.remove("show");
+    explainBox.innerHTML = "";
+
+    const wrap = document.getElementById("optsWrap");
+    wrap.innerHTML = "";
+    const letters = ["A", "B", "C", "D"];
+    item.opts.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt";
+        btn.innerHTML = '<span class="letter">' + letters[idx] + '</span><span>' + optText + '</span>';
+        btn.addEventListener("click", () => isMulti ? toggleMulti(idx, btn) : selectAnswer(idx));
+        wrap.appendChild(btn);
+    });
+
+    const validateBtn = document.getElementById("validateBtn");
+    if (isMulti) { validateBtn.classList.remove("hidden"); validateBtn.disabled = true; }
+    else { validateBtn.classList.add("hidden"); }
+
+    document.getElementById("nextBtn").disabled = true;
+    document.getElementById("nextBtn").textContent = (current === QUESTIONS.length - 1) ? "Voir mon bilan →" : "Question suivante →";
+}
+
+function toggleMulti(idx, btn) {
+    if (locked) return;
+    if (multiSelected.has(idx)) { multiSelected.delete(idx); btn.classList.remove("selected"); }
+    else { multiSelected.add(idx); btn.classList.add("selected"); }
+    document.getElementById("validateBtn").disabled = multiSelected.size === 0;
+}
+
+document.getElementById("validateBtn").addEventListener("click", () => {
+    if (locked || multiSelected.size === 0) return;
+    locked = true;
+    const item = QUESTIONS[current];
+    answers[current] = Array.from(multiSelected);
+    const correctSet = new Set(item.correct);
+    const opts = document.querySelectorAll("#optsWrap .opt");
+    opts.forEach((el, i) => {
+        el.classList.add("disabled");
+        const wasSelected = multiSelected.has(i);
+        const isCorrectOpt = correctSet.has(i);
+        if (isCorrectOpt && wasSelected) el.classList.add("correct");
+        else if (isCorrectOpt && !wasSelected) el.classList.add("missed");
+        else if (!isCorrectOpt && wasSelected) el.classList.add("incorrect");
+    });
+    const ok = isCorrectAnswer(item, answers[current]);
+    const explainBox = document.getElementById("explainBox");
+    explainBox.innerHTML = (ok ? "<b>✓ Bonne réponse.</b> " : "<b>✗ Réponse incomplète ou incorrecte.</b> ") + item.exp + '<span class="src">' + item.srcLabel + '</span>';
+    explainBox.classList.add("show");
+    document.getElementById("validateBtn").classList.add("hidden");
+    document.getElementById("nextBtn").disabled = false;
+});
+
+function selectAnswer(idx) {
+    if (locked) return;
+    locked = true;
+    answers[current] = idx;
+    const item = QUESTIONS[current];
+    const opts = document.querySelectorAll("#optsWrap .opt");
+    opts.forEach((el, i) => {
+        el.classList.add("disabled");
+        if (i === item.correct) el.classList.add("correct");
+        if (i === idx && idx !== item.correct) el.classList.add("incorrect");
+        if (i === idx) el.classList.add("selected");
+    });
+    const explainBox = document.getElementById("explainBox");
+    explainBox.innerHTML = (idx === item.correct ? "<b>✓ Bonne réponse.</b> " : "<b>✗ Réponse incorrecte.</b> ") + item.exp + '<span class="src">' + item.srcLabel + '</span>';
+    explainBox.classList.add("show");
+    document.getElementById("nextBtn").disabled = false;
+}
+
+document.getElementById("nextBtn").addEventListener("click", () => {
+    current++;
+    if (current >= QUESTIONS.length) { showResults(); }
+    else { renderQuestion(); }
+});
+
+function showResults() {
+    screenQuiz.classList.add("hidden");
+    topbar.classList.add("hidden");
+    screenResults.classList.remove("hidden");
+
+    const total = QUESTIONS.length;
+    const score = answers.filter((a, i) => isCorrectAnswer(QUESTIONS[i], a)).length;
+    const pct = Math.round(score / total * 100);
+
+    document.getElementById("scoreVal").textContent = score;
+    const circumference = 339;
+    const offset = circumference - (pct / 100) * circumference;
+    document.getElementById("gaugeCircle").style.strokeDashoffset = offset;
+
+    let levelLabel, levelDesc, levelColorVar;
+    if (pct >= 90) { levelLabel = "Expert Agile & Finance"; levelDesc = "Maîtrise solide de la gestion de projet agile et des concepts financiers."; levelColorVar = "success"; }
+    else if (pct >= 75) { levelLabel = "Bon niveau"; levelDesc = "Quelques points à consolider."; levelColorVar = "success"; }
+    else if (pct >= 60) { levelLabel = "Niveau correct"; levelDesc = "Des révisions ciblées sont nécessaires."; levelColorVar = "warning"; }
+    else { levelLabel = "À reprendre"; levelDesc = "Revoyez le module de gestion de projet."; levelColorVar = "danger"; }
+
+    const badge = document.getElementById("levelBadge");
+    badge.textContent = levelLabel;
+    badge.style.background = "var(--" + levelColorVar + "-dim, var(--surface-2))";
+    badge.style.color = "var(--" + levelColorVar + ")";
+    badge.style.border = "1px solid var(--" + levelColorVar + ")";
+    document.getElementById("levelDesc").textContent = levelDesc;
+
+    const comps = ["Scrum", "Finance", "Pilotage"];
+    const compStats = {};
+    comps.forEach(c => {
+        const idxs = QUESTIONS.map((q, i) => q.comp === c ? i : -1).filter(i => i >= 0);
+        const correctCount = idxs.filter(i => isCorrectAnswer(QUESTIONS[i], answers[i])).length;
+        compStats[c] = { correct: correctCount, total: idxs.length, pct: Math.round(correctCount / idxs.length * 100) };
+    });
+
+    const barsWrap = document.getElementById("compBars");
+    barsWrap.innerHTML = "";
+    comps.forEach(c => {
+        const s = compStats[c];
+        const color = s.pct >= 75 ? "var(--success)" : s.pct >= 50 ? "var(--warning)" : "var(--danger)";
+        const row = document.createElement("div");
+        row.className = "barrow";
+        row.innerHTML = '<span class="lbl">' + c + '</span><span class="track"><span class="fill" style="width:' + s.pct + '%; background:' + color + ';"></span></span><span class="pct">' + s.correct + "/" + s.total + '</span>';
+        barsWrap.appendChild(row);
+    });
+
+    const sorted = comps.slice().sort((a, b) => compStats[b].pct - compStats[a].pct);
+    const strengths = sorted.filter(c => compStats[c].pct >= 65);
+    const weaknesses = sorted.filter(c => compStats[c].pct < 65);
+    const strengthsList = document.getElementById("strengthsList");
+    const weaknessesList = document.getElementById("weaknessesList");
+    strengthsList.innerHTML = "";
+    weaknessesList.innerHTML = "";
+    if (strengths.length === 0) strengthsList.innerHTML = "<li>Aucun thème au-dessus de 65%.</li>";
+    else strengths.forEach(c => { const li = document.createElement("li"); li.textContent = c + " (" + compStats[c].pct + "%)"; strengthsList.appendChild(li); });
+    if (weaknesses.length === 0) weaknessesList.innerHTML = "<li>Aucune faiblesse marquée.</li>";
+    else weaknesses.forEach(c => { const li = document.createElement("li"); li.textContent = c + " (" + compStats[c].pct + "%)"; weaknessesList.appendChild(li); });
+
+    renderReview("all");
+    document.querySelectorAll(".filterbtn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(".filterbtn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderReview(btn.dataset.f);
+        });
+    });
+}
+
+function renderReview(filter) {
+    const list = document.getElementById("reviewList");
+    list.innerHTML = "";
+    const letters = ["A", "B", "C", "D"];
+    QUESTIONS.forEach((item, i) => {
+        const ans = answers[i];
+        const isCorrect = isCorrectAnswer(item, ans);
+        if (filter === "wrong" && isCorrect) return;
+        if (["Scrum", "Finance", "Pilotage"].includes(filter) && item.comp !== filter) return;
+        const div = document.createElement("div");
+        div.className = "reviewitem " + (isCorrect ? "right" : "wrong");
+        let yourAnswerText = ans === null ? "(sans réponse)" : (Array.isArray(ans) ? ans.map(x => letters[x]).join(" ; ") : letters[ans]);
+        let correctText = Array.isArray(item.correct) ? item.correct.map(x => letters[x]).join(" ; ") : letters[item.correct];
+        div.innerHTML =
+            '<div class="rtop"><span class="chip">' + item.comp + (item.type === "multi" ? " · choix multiples" : "") + '</span><span class="chip">' + (isCorrect ? "Correct" : "Erreur") + '</span></div>' +
+            '<div class="rq">' + (i + 1) + ". " + item.q + '</div>' +
+            '<div class="ryour" style="color:' + (isCorrect ? "var(--success)" : "var(--danger)") + '">Votre réponse : ' + yourAnswerText + '</div>' +
+            (isCorrect ? "" : '<div class="rcorrect">Bonne réponse : ' + correctText + '</div>') +
+            '<div class="rexp">' + item.exp + '</div>' +
+            '<div class="rsrc">' + item.srcLabel + '</div>';
+        list.appendChild(div);
+    });
+}
+
+document.getElementById("restartBtn").addEventListener("click", () => {
+    current = 0;
+    answers = new Array(QUESTIONS.length).fill(null);
+    screenResults.classList.add("hidden");
+    screenIntro.classList.remove("hidden");
+});
+</script>
+</body>
+</html>

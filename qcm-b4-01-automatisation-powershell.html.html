@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QCM Bloc 4 — Automatisation PowerShell</title>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0b1413;
+                --surface: #101c1b;
+                --surface-2: #16211f;
+                --ink: #e7eeec;
+                --ink-soft: #9fb0ac;
+                --line: #24332f;
+                --accent: #3fc2b9;
+                --accent-ink: #bff3ee;
+                --accent-dim: #1c3a38;
+                --success: #4fbe7b;
+                --success-dim: #16302170;
+                --danger: #e2685d;
+                --danger-dim: #3a1c1970;
+                --warning: #e0ac55;
+                --warning-dim: #3a2f1670;
+                --shadow: 0 12px 32px -16px rgba(0, 0, 0, .55);
+            }
+        }
+        :root {
+            --bg: #f3f6f4;
+            --surface: #ffffff;
+            --surface-2: #e9edeb;
+            --ink: #142221;
+            --ink-soft: #526460;
+            --line: #d9e1de;
+            --accent: #0e7c86;
+            --accent-ink: #063c42;
+            --accent-dim: #dcefee;
+            --success: #2e8b57;
+            --success-dim: #e3f3e8;
+            --danger: #c1443b;
+            --danger-dim: #fbe7e5;
+            --warning: #a3701f;
+            --warning-dim: #f7ecda;
+            --shadow: 0 12px 32px -18px rgba(20, 40, 38, .28);
+            --font-mono: ui-monospace, "Cascadia Code", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+            --font-sans: "Segoe UI", "Segoe UI Variable", "Helvetica Neue", Arial, sans-serif;
+        }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; }
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-sans);
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+        .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 80px; }
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: var(--bg);
+            padding-top: 6px;
+            padding-bottom: 10px;
+        }
+        .linkbar { height: 6px; border-radius: 4px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--line); }
+        .linkbar>span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-ink)); transition: width .35s ease; }
+        .topmeta { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); letter-spacing: .02em; }
+        .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+        h1 { font-size: clamp(24px, 4vw, 32px); line-height: 1.15; margin: 0 0 12px; text-wrap: balance; letter-spacing: -.01em; }
+        h2 { font-size: 19px; margin: 0 0 10px; text-wrap: balance; }
+        p { color: var(--ink-soft); margin: 0 0 14px; }
+        strong { color: var(--ink); }
+        .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; box-shadow: var(--shadow); }
+        .grid4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 18px 0 22px; }
+        @media (max-width: 520px) { .grid4 { grid-template-columns: 1fr; } }
+        .comp-tile { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--surface-2); }
+        .comp-tile .tag { font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: .05em; }
+        .comp-tile .name { font-size: 13.5px; margin-top: 3px; color: var(--ink); }
+        button.primary {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            letter-spacing: .02em;
+            cursor: pointer;
+            background: var(--accent);
+            color: var(--surface);
+            border: none;
+            border-radius: 9px;
+            padding: 13px 22px;
+            box-shadow: var(--shadow);
+        }
+        button.primary:hover { filter: brightness(1.06); }
+        button.ghost {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            cursor: pointer;
+            background: transparent;
+            color: var(--ink-soft);
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 11px 18px;
+        }
+        button.ghost:hover { color: var(--ink); border-color: var(--ink-soft); }
+        button:disabled { opacity: .4; cursor: not-allowed; }
+        .btnrow { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: .04em;
+            padding: 4px 9px;
+            border-radius: 100px;
+            border: 1px solid var(--line);
+            color: var(--ink-soft);
+            background: var(--surface-2);
+            text-transform: uppercase;
+        }
+        .qhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .qnum { font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+        .qtext { font-size: 17px; color: var(--ink); margin: 0 0 8px; text-wrap: balance; }
+        .qhint { font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin: 0 0 14px; text-transform: uppercase; letter-spacing: .05em; min-height: 14px; }
+        .opt {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            text-align: left;
+            width: 100%;
+            background: var(--surface-2);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 13px 14px;
+            margin-bottom: 9px;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            font-size: 14.5px;
+            color: var(--ink);
+            transition: border-color .15s, background .15s;
+        }
+        .opt:hover { border-color: var(--accent); }
+        .opt .letter { font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 5px; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; flex: none; margin-top: 1px; }
+        .opt.selected { border-color: var(--accent); background: var(--accent-dim); }
+        .opt.correct { border-color: var(--success); background: var(--success-dim); }
+        .opt.incorrect { border-color: var(--danger); background: var(--danger-dim); }
+        .opt.missed { border-color: var(--warning); background: var(--warning-dim); }
+        .opt.disabled { cursor: default; }
+        .explain { display: none; margin-top: 4px; padding: 13px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); font-size: 13.5px; color: var(--ink-soft); }
+        .explain.show { display: block; }
+        .explain b { color: var(--ink); }
+        .explain .src { display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--accent); }
+        .scorewrap { display: flex; align-items: center; gap: 22px; margin-bottom: 20px; flex-wrap: wrap; }
+        .scoregauge { position: relative; width: 128px; height: 128px; flex: none; }
+        .scoregauge svg { transform: rotate(-90deg); }
+        .scoregauge .num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--font-mono); }
+        .scoregauge .num .val { font-size: 26px; font-variant-numeric: tabular-nums; }
+        .scoregauge .num .max { font-size: 11px; color: var(--ink-soft); }
+        .level-badge { font-family: var(--font-mono); font-size: 13px; letter-spacing: .02em; padding: 5px 11px; border-radius: 100px; display: inline-block; margin-bottom: 6px; }
+        .barrow { display: grid; grid-template-columns: 150px 1fr 48px; align-items: center; gap: 10px; margin-bottom: 12px; }
+        .barrow .lbl { font-size: 13px; color: var(--ink); }
+        .barrow .track { height: 9px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+        .barrow .fill { height: 100%; border-radius: 6px; }
+        .barrow .pct { font-family: var(--font-mono); font-size: 12px; text-align: right; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+        .col2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0; }
+        @media (max-width: 560px) { .col2 { grid-template-columns: 1fr; } }
+        .verdict-box { border-radius: 12px; padding: 16px 17px; border: 1px solid var(--line); }
+        .verdict-box.good { background: var(--success-dim); border-color: var(--success); }
+        .verdict-box.bad { background: var(--danger-dim); border-color: var(--danger); }
+        .verdict-box .vt { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+        .verdict-box.good .vt { color: var(--success); }
+        .verdict-box.bad .vt { color: var(--danger); }
+        .verdict-box ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink); }
+        .verdict-box li { margin-bottom: 4px; }
+        .reviewfilters { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 16px; }
+        .filterbtn { font-family: var(--font-mono); font-size: 12px; padding: 7px 12px; border-radius: 100px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-soft); cursor: pointer; }
+        .filterbtn.active { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+        .reviewitem { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; background: var(--surface-2); }
+        .reviewitem.wrong { border-left: 3px solid var(--danger); }
+        .reviewitem.right { border-left: 3px solid var(--success); }
+        .reviewitem .rtop { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+        .reviewitem .rq { font-size: 14px; color: var(--ink); margin-bottom: 6px; }
+        .reviewitem .ryour { font-size: 13px; margin-bottom: 3px; }
+        .reviewitem .rcorrect { font-size: 13px; color: var(--success); margin-bottom: 6px; }
+        .reviewitem .rexp { font-size: 13px; color: var(--ink-soft); }
+        .reviewitem .rsrc { font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin-top: 4px; }
+        footer.note { margin-top: 26px; font-size: 12px; color: var(--ink-soft); font-family: var(--font-mono); }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="topbar hidden" id="topbar">
+        <div class="linkbar"><span id="progressFill" style="width:0%"></span></div>
+        <div class="topmeta">
+            <span id="progressText">Question 0/50</span>
+            <span id="scoreLiveText">Score provisoire : 0</span>
+        </div>
+    </div>
+
+    <section id="screenIntro">
+        <p class="eyebrow">Bloc 4 — Automatisation PowerShell</p>
+        <h1>QCM Automatisation PowerShell<br>— Du script simple au déploiement industrialisé</h1>
+        <p>Ce QCM couvre l'intégralité du support « Automatiser l'administration avec PowerShell » : installation, objets et pipeline, scripts structurés, gestion des erreurs, administration distante, tâches planifiées, déploiement silencieux et sécurité.</p>
+        <div class="card">
+            <h2>Ce que ce QCM évalue</h2>
+            <div class="grid4">
+                <div class="comp-tile"><div class="tag">50 questions</div><div class="name">Choix unique ou choix multiples</div></div>
+                <div class="comp-tile"><div class="tag">Bloc 4</div><div class="name">Automatisation PowerShell</div></div>
+                <div class="comp-tile"><div class="tag">Niveau</div><div class="name">Administrateur expérimenté — AIS</div></div>
+                <div class="comp-tile"><div class="tag">Corrigé</div><div class="name">Explications détaillées avec références</div></div>
+            </div>
+            <p style="margin-bottom:0;">Pour les questions à choix multiples, sélectionnez toutes les bonnes réponses puis validez.</p>
+            <div class="btnrow">
+                <button class="primary" id="startBtn">Commencer le QCM →</button>
+            </div>
+        </div>
+        <footer class="note">Source : support « Automatiser l'administration avec PowerShell » — AIS TP-01352</footer>
+    </section>
+
+    <section id="screenQuiz" class="hidden">
+        <div class="card">
+            <div class="qhead">
+                <span class="chip" id="compChip">Thème</span>
+                <span class="qnum" id="qNumLabel">Q1/50</span>
+            </div>
+            <p class="qtext" id="qText"></p>
+            <p class="qhint" id="qHint"></p>
+            <div id="optsWrap"></div>
+            <div class="explain" id="explainBox"></div>
+            <div class="btnrow">
+                <button class="primary hidden" id="validateBtn" disabled>Valider ma réponse</button>
+                <button class="primary" id="nextBtn" disabled>Question suivante →</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="screenResults" class="hidden">
+        <p class="eyebrow">Résultat</p>
+        <h1 id="resultsTitle">Bilan de votre préparation</h1>
+        <div class="card">
+            <div class="scorewrap">
+                <div class="scoregauge">
+                    <svg width="128" height="128" viewBox="0 0 128 128">
+                        <circle cx="64" cy="64" r="54" fill="none" stroke="var(--surface-2)" stroke-width="12"/>
+                        <circle id="gaugeCircle" cx="64" cy="64" r="54" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="339" stroke-dashoffset="339"/>
+                    </svg>
+                    <div class="num"><span class="val" id="scoreVal">0</span><span class="max">/ 50</span></div>
+                </div>
+                <div>
+                    <span class="level-badge" id="levelBadge">—</span>
+                    <p id="levelDesc" style="margin:0; max-width:420px;"></p>
+                </div>
+            </div>
+            <h2>Score par thème</h2>
+            <div id="compBars"></div>
+            <div class="col2">
+                <div class="verdict-box good"><div class="vt">Points forts</div><ul id="strengthsList"></ul></div>
+                <div class="verdict-box bad"><div class="vt">Points à consolider</div><ul id="weaknessesList"></ul></div>
+            </div>
+        </div>
+        <h2 style="margin-top:30px;">Corrigé détaillé</h2>
+        <div class="reviewfilters" id="reviewFilters">
+            <button class="filterbtn active" data-f="all">Toutes (50)</button>
+            <button class="filterbtn" data-f="wrong">Erreurs</button>
+            <button class="filterbtn" data-f="Installation">Installation</button>
+            <button class="filterbtn" data-f="Scripting">Scripting</button>
+            <button class="filterbtn" data-f="Administration">Administration</button>
+            <button class="filterbtn" data-f="Sécurité">Sécurité</button>
+        </div>
+        <div id="reviewList"></div>
+        <div class="btnrow">
+            <button class="ghost" id="restartBtn">Recommencer un passage</button>
+        </div>
+        <footer class="note">Entraînement local — aucune donnée n'est envoyée.</footer>
+    </section>
+</div>
+
+<script>
+const QUESTIONS = [
+    // === Installation et versions ===
+    { comp: "Installation", q: "Quelle est la différence principale entre Windows PowerShell 5.1 et PowerShell 7 ?", opts: ["Windows PowerShell 5.1 est multiplateforme, PowerShell 7 ne l'est pas", "PowerShell 7 est un produit distinct, multiplateforme, lancé avec pwsh.exe", "Windows PowerShell 5.1 est plus récent que PowerShell 7", "Il n'y a aucune différence, ce sont les mêmes"], correct: 1, exp: "Windows PowerShell 5.1 est intégré à Windows et s'exécute avec powershell.exe. PowerShell 7 est un produit distinct, multiplateforme, lancé avec pwsh.exe. Les deux peuvent coexister.", srcLabel: "Chapitre 2.1" },
+    { comp: "Installation", q: "Sur Windows Server 2019 Core, quelle méthode d'installation de PowerShell 7 est la plus adaptée ?", opts: ["WinGet", "Microsoft Store", "MSI en ligne de commande ou archive ZIP", "dotnet tool global"], correct: 2, exp: "Windows Server 2019 Core n'est pas pris en charge par WinGet (dépendances App Installer manquantes). Le MSI en ligne de commande ou l'archive ZIP sont les méthodes adaptées.", srcLabel: "Chapitre 2.3" },
+    { comp: "Installation", q: "Quelle commande permet d'installer PowerShell 7 avec WinGet sur un système compatible ?", opts: ["winget install --id Microsoft.PowerShell --source winget", "msiexec.exe /i PowerShell.msi /quiet", "Install-Module PowerShell -Force", "Add-WindowsCapability -Online -Name PowerShell"], correct: 0, exp: "WinGet simplifie l'installation sur les systèmes pris en charge. La commande winget install --id Microsoft.PowerShell --source winget est la syntaxe correcte.", srcLabel: "Chapitre 2.3" },
+    { comp: "Installation", q: "Comment faire cohabiter plusieurs versions de PowerShell 7 sur une même machine ?", opts: ["C'est impossible", "Installer chaque version dans un dossier distinct (ex: archives ZIP)", "Utiliser le Microsoft Store pour gérer les versions", "Désinstaller la version précédente avant d'installer la nouvelle"], correct: 1, exp: "L'archive ZIP dans des dossiers distincts permet de conserver plusieurs versions côte à côte. Chaque version est appelée explicitement via son pwsh.exe.", srcLabel: "Chapitre 2.5" },
+    { comp: "Installation", q: "Quel est le code retour MSI indiquant une réussite nécessitant un redémarrage ?", opts: ["0", "3010", "1603", "1"], correct: 1, exp: "Le code 0 indique une réussite. Le code 3010 signale une réussite nécessitant un redémarrage ultérieur. 1603 est une erreur fatale d'installation.", srcLabel: "Chapitre 2.6" },
+
+    // === Objets et pipeline ===
+    { comp: "Scripting", q: "PowerShell transmet des objets dans le pipeline plutôt que du texte. Quel avantage cela procure-t-il ?", opts: ["Les scripts sont plus rapides", "On peut filtrer et transformer des informations sans découper des chaînes", "Cela rend PowerShell compatible avec Linux", "Les objets sont plus légers que le texte"], correct: 1, exp: "Contrairement aux shells textuels, PowerShell transmet des objets .NET avec des propriétés et des méthodes, permettant des traitements structurés sans parsing manuel.", srcLabel: "Chapitre 3.1" },
+    { comp: "Scripting", q: "Quelle commande permet d'explorer les propriétés et méthodes d'un objet PowerShell ?", opts: ["Get-Command", "Get-Help", "Get-Member", "Get-Object"], correct: 2, exp: "Get-Member affiche les propriétés, méthodes et événements d'un objet. Exemple : Get-Service | Get-Member.", srcLabel: "Chapitre 3.1" },
+    { comp: "Scripting", q: "Quelle est la séquence correcte d'un pipeline PowerShell efficace ?", opts: ["Filtrer → Collecter → Sélectionner → Exporter", "Collecter → Filtrer → Sélectionner → Exporter", "Sélectionner → Collecter → Filtrer → Exporter", "Exporter → Collecter → Filtrer → Sélectionner"], correct: 1, exp: "La séquence typique est : collecter les objets, filtrer avec Where-Object, sélectionner les propriétés avec Select-Object, puis exporter le résultat.", srcLabel: "Chapitre 3.2" },
+    { comp: "Scripting", q: "Comment créer une propriété calculée dans Select-Object ?", opts: ["@{Name='Nom';Expression={valeur}}", "@{Nom='Nom';Valeur={Expression}}", "Select-Object -Calculated @{Nom='Nom';Expression={valeur}}", "Cela n'est pas possible avec Select-Object"], correct: 0, exp: "Une propriété calculée s'écrit @{Name='Nom';Expression={valeur}}. Exemple : Get-Volume | Select-Object @{Name='SizeGB';Expression={$_.Size/1GB}}.", srcLabel: "Chapitre 3.4" },
+
+    // === Scripts structurés ===
+    { comp: "Scripting", q: "Quel est l'effet de Set-StrictMode -Version Latest dans un script ?", opts: ["Désactive toutes les vérifications", "Aide à repérer les variables non initialisées et certaines erreurs de script", "Force l'utilisation de PowerShell 7", "Désactive les erreurs d'exécution"], correct: 1, exp: "Set-StrictMode aide à repérer les variables non initialisées et certaines erreurs de script, améliorant la robustesse du code.", srcLabel: "Chapitre 4.1" },
+    { comp: "Scripting", q: "Quelle convention de nommage est recommandée pour une fonction PowerShell ?", opts: ["Verbe approuvé + nom singulier (ex: Get-ServerHealth)", "Nom en majuscules uniquement", "Un seul mot sans verbe", "Verbe + nom en camelCase"], correct: 0, exp: "Les fonctions PowerShell suivent la convention 'Verbe approuvé + Nom singulier'. Exemple : Get-Service, Set-ADUser, Test-Connection.", srcLabel: "Chapitre 4.3" },
+    { comp: "Scripting", q: "Comment intégrer une aide basée sur les commentaires dans un script ?", opts: ["<# .SYNOPSIS ... #>", "/* SYNOPSIS */", "// SYNOPSIS", "-- SYNOPSIS"], correct: 0, exp: "L'aide basée sur les commentaires utilise la syntaxe <# .SYNOPSIS ... #> et permet ensuite d'utiliser Get-Help sur le script.", srcLabel: "Chapitre 4.4" },
+    { comp: "Scripting", q: "Quel attribut de paramètre permet de limiter les valeurs acceptées à une liste prédéfinie ?", opts: ["[ValidateRange()]", "[ValidateSet()]", "[ValidatePattern()]", "[ValidateScript()]"], correct: 1, exp: "ValidateSet limite les valeurs à une liste prédéfinie. Exemple : [ValidateSet('Audit','Correction')] $Mode.", srcLabel: "Chapitre 4.2" },
+    { comp: "Scripting", q: "Quelle est la structure correcte d'un bloc try/catch dans PowerShell ?", opts: ["try { ... } catch { ... } finally { ... }", "try { ... } except { ... } finally { ... }", "try { ... } on error { ... }", "try { ... } catch (Exception e) { ... }"], correct: 0, exp: "Le bloc try/catch/finally est la structure standard. catch peut cibler des exceptions spécifiques : catch [ServiceCommandException] { ... }.", srcLabel: "Chapitre 6.1" },
+    { comp: "Scripting", q: "Qu'est-ce qu'un script idempotent ?", opts: ["Un script qui s'exécute rapidement", "Un script qui vérifie l'état avant d'agir et peut être relancé sans dégrader le système", "Un script qui ne produit aucun journal", "Un script qui ne peut être exécuté qu'une seule fois"], correct: 1, exp: "Un script idempotent vérifie l'état avant d'agir. Il peut être relancé sans multiplier les objets ni dégrader le système.", srcLabel: "Chapitre 6.3" },
+
+    // === Administration Windows ===
+    { comp: "Administration", q: "Quelle commande permet de lister les services Windows avec leur état et type de démarrage ?", opts: ["Get-Process", "Get-Service", "Get-WinEvent", "Get-CimInstance Win32_Service"], correct: 1, exp: "Get-Service est la commande native pour lister les services. Exemple : Get-Service | Select-Object Name, Status, StartType.", srcLabel: "Chapitre 7.1" },
+    { comp: "Administration", q: "Comment récupérer les erreurs système des dernières 24 heures avec Get-WinEvent ?", opts: ["Get-WinEvent -LogName System -Level 1,2 | Where-Object TimeCreated -gt (Get-Date).AddHours(-24)", "Get-WinEvent -FilterHashtable @{LogName='System'; Level=1,2; StartTime=(Get-Date).AddHours(-24)}", "Get-EventLog -LogName System -EntryType Error -After (Get-Date).AddHours(-24)", "Get-WinEvent -LogName System -MaxEvents 100"], correct: 1, exp: "Get-WinEvent avec FilterHashtable est plus efficace que la récupération complète suivie d'un Where-Object. Le filtre natif réduit le temps de traitement.", srcLabel: "Chapitre 7.6" },
+    { comp: "Administration", q: "Quelle commande PowerShell permet de tester la connectivité réseau vers un port spécifique ?", opts: ["ping", "Test-Connection", "Test-NetConnection", "Invoke-Command"], correct: 2, exp: "Test-NetConnection -ComputerName 'srv' -Port 53 permet de tester la connectivité sur un port spécifique. Test-Connection est l'équivalent de ping.", srcLabel: "Chapitre 7.3" },
+    { comp: "Administration", q: "Comment créer un compte local de manière idempotente ?", opts: ["New-LocalUser sans vérification préalable", "Vérifier l'existence avec Get-LocalUser avant de créer", "Utiliser un script Bash", "Créer le compte manuellement"], correct: 1, exp: "L'idempotence exige de vérifier l'existence avec Get-LocalUser -ErrorAction SilentlyContinue avant de créer avec New-LocalUser.", srcLabel: "Chapitre 7.4" },
+    { comp: "Administration", q: "Quel module est nécessaire pour utiliser les commandes Active Directory (Get-ADUser, etc.) ?", opts: ["ActiveDirectory", "ADDS", "DirectoryServices", "Microsoft.PowerShell.AD"], correct: 0, exp: "Le module ActiveDirectory (fourni avec RSAT ou présent sur un DC) est requis pour les cmdlets AD. Exemple : Import-Module ActiveDirectory.", srcLabel: "Chapitre 7.5" },
+
+    // === Administration distante ===
+    { comp: "Administration", q: "Quel protocole est utilisé par PowerShell Remoting sur Windows ?", opts: ["SSH", "WS-Management (WinRM)", "RPC", "Telnet"], correct: 1, exp: "PowerShell Remoting sur Windows s'appuie sur WS-Management (WinRM). SSH est également supporté depuis PowerShell 7 sur certaines plateformes.", srcLabel: "Chapitre 8.1" },
+    { comp: "Administration", q: "Quelle commande active PowerShell Remoting sur une machine Windows ?", opts: ["Start-Service WinRM", "Enable-PSRemoting -Force", "Set-ExecutionPolicy RemoteSigned", "Install-WindowsFeature WinRM"], correct: 1, exp: "Enable-PSRemoting -Force démarre et configure WinRM, crée un écouteur, ajuste les règles de pare-feu et enregistre les endpoints.", srcLabel: "Chapitre 8.2" },
+    { comp: "Administration", q: "Quelle commande exécute un script sur une machine distante ?", opts: ["Invoke-Command -ComputerName SRV -ScriptBlock { ... }", "Start-Job -ComputerName SRV -ScriptBlock { ... }", "Enter-PSSession -ComputerName SRV", "Remote-Command -ComputerName SRV -Script { ... }"], correct: 0, exp: "Invoke-Command exécute un ScriptBlock sur une ou plusieurs machines distantes. Exemple : Invoke-Command -ComputerName SRV-APP01 -ScriptBlock { Get-Service }.", srcLabel: "Chapitre 8.3" },
+    { comp: "Administration", q: "Comment créer une session persistante avec PowerShell Remoting ?", opts: ["Invoke-Command -Session (New-PSSession)", "New-PSSession -ComputerName SRV", "Connect-PSSession -ComputerName SRV", "Enter-PSSession -ComputerName SRV"], correct: 1, exp: "New-PSSession crée une session persistante réutilisable. Invoke-Command peut utiliser cette session avec -Session.", srcLabel: "Chapitre 8.4" },
+
+    // === Tâches planifiées ===
+    { comp: "Administration", q: "Quelle est une cause fréquente d'échec d'une tâche planifiée ?", opts: ["Le script utilise des chemins relatifs", "Le script est trop court", "Le script contient des commentaires", "La tâche est exécutée trop tôt"], correct: 0, exp: "Les chemins relatifs fonctionnent en session interactive mais échouent souvent en tâche planifiée car le répertoire de travail n'est pas le même. Utiliser des chemins absolus.", srcLabel: "Chapitre 9.4" },
+    { comp: "Administration", q: "Comment créer une tâche planifiée avec PowerShell ?", opts: ["New-ScheduledTaskAction, New-ScheduledTaskTrigger, Register-ScheduledTask", "Start-ScheduledTask", "Add-Task", "Schedule-Task"], correct: 0, exp: "La création d'une tâche planifiée utilise : New-ScheduledTaskAction (commande), New-ScheduledTaskTrigger (planification), puis Register-ScheduledTask.", srcLabel: "Chapitre 9.2" },
+
+    // === Déploiement silencieux ===
+    { comp: "Administration", q: "Quelle commande installe silencieusement un MSI avec journalisation ?", opts: ["msiexec.exe /i package.msi /quiet /log log.txt", "msiexec.exe /install package.msi /silent", "msiexec.exe /i package.msi /passive", "msiexec.exe /i package.msi /quiet /norestart /log log.txt"], correct: 3, exp: "La combinaison /quiet, /norestart et /log avec le chemin du journal est la plus complète pour une installation silencieuse tracée.", srcLabel: "Chapitre 10.2" },
+    { comp: "Administration", q: "Pourquoi ne faut-il pas supposer que WinGet est disponible sur tous les serveurs ?", opts: ["WinGet est un logiciel payant", "WinGet nécessite App Installer, qui n'est pas disponible sur tous les serveurs (ex: Server 2019)", "WinGet est obsolète", "WinGet ne fonctionne qu'en mode graphique"], correct: 1, exp: "WinGet est fourni avec App Installer, pris en charge sur Windows 10/11 et Server 2025. Windows Server 2019 n'est pas pris en charge.", srcLabel: "Chapitre 10.3" },
+
+    // === Sécurité ===
+    { comp: "Sécurité", q: "Quelle est la stratégie d'exécution recommandée pour un script signé en entreprise ?", opts: ["Unrestricted", "RemoteSigned", "AllSigned", "Bypass"], correct: 2, exp: "AllSigned exige que tous les scripts soient signés par un éditeur de confiance. RemoteSigned est moins restrictif (les scripts locaux peuvent être non signés).", srcLabel: "Chapitre 11.1" },
+    { comp: "Sécurité", q: "Comment vérifier la signature d'un script PowerShell ?", opts: ["Get-Signature script.ps1", "Get-AuthenticodeSignature script.ps1", "Test-ScriptSignature script.ps1", "Verify-Signature script.ps1"], correct: 1, exp: "Get-AuthenticodeSignature vérifie la signature d'un script. Exemple : Get-AuthenticodeSignature 'C:\\Scripts\\Audit.ps1'.", srcLabel: "Chapitre 11.1" },
+    { comp: "Sécurité", q: "Pourquoi ne doit-on jamais écrire un mot de passe en clair dans un script ?", opts: ["Les scripts sont lus par les utilisateurs", "Les mots de passe en clair sont visibles dans les journaux, dépôts et exports", "Les scripts sont automatiquement cryptés", "Les mots de passe doivent être en majuscules"], correct: 1, exp: "Un mot de passe en clair dans un script est exposé dans les journaux, le code source, les exports CSV, et les dépôts Git. Utiliser des comptes gérés ou SecretManagement.", srcLabel: "Chapitre 11.2" },
+    { comp: "Sécurité", q: "Quelle est la bonne pratique pour les comptes de service dans les scripts ?", opts: ["Utiliser un compte administrateur local", "Créer une identité dédiée avec des droits minimaux et documenter son propriétaire", "Partager le compte entre tous les administrateurs", "Utiliser le compte SYSTEM pour toutes les tâches"], correct: 1, exp: "Un compte de service dédié avec des droits minimaux, non interactif, et documenté est la bonne pratique. Le compte SYSTEM a trop de droits.", srcLabel: "Chapitre 11.3" },
+    { comp: "Sécurité", q: "Quelle commande permet de valider qu'un chemin est sécurisé (aucun '..' , etc.) ?", opts: ["Test-Path", "[ValidateScript({ $_ -notcontains '..' })]", "Validate-SafePath", "Il n'existe pas de validation possible"], correct: 1, exp: "ValidateScript permet de valider les paramètres. Exemple : [ValidateScript({ $_ -like 'C:\\Reports\\*' -and -not $_.Contains('..') })]", srcLabel: "Chapitre 11.4" },
+
+    // === Cas fil rouge et synthèse ===
+    { comp: "Administration", q: "Quel est le principe du moindre privilège appliqué aux scripts ?", opts: ["Un script doit être exécuté avec les droits maximum", "Un script ne doit avoir que les droits strictement nécessaires à sa fonction", "Un script doit être exécuté par un administrateur", "Un script doit désactiver tous les contrôles de sécurité"], correct: 1, exp: "Le moindre privilège signifie qu'un script (ou le compte qui l'exécute) ne doit avoir que les droits strictement nécessaires à sa fonction.", srcLabel: "Chapitre 11.3" },
+
+    // === Questions supplémentaires ===
+    { comp: "Scripting", q: "Que fait la commande $PSVersionTable ?", opts: ["Affiche la version de Windows", "Affiche les informations de version PowerShell", "Affiche la liste des modules installés", "Affiche les variables d'environnement"], correct: 1, exp: "$PSVersionTable est une variable automatique qui affiche les informations de version PowerShell (PSVersion, PSEdition, etc.)", srcLabel: "Chapitre 2.1" },
+    { comp: "Scripting", q: "Quelle est la syntaxe correcte pour un commentaire en PowerShell ?", opts: ["// Commentaire", "/* Commentaire */", "# Commentaire", "-- Commentaire"], correct: 2, exp: "En PowerShell, les commentaires utilisent #. Les commentaires multilignes utilisent <# ... #>", srcLabel: "Chapitre 4.3" },
+    { comp: "Scripting", q: "Comment exécuter un script PowerShell avec le paramètre -WhatIf ?", opts: [".\\script.ps1 -WhatIf", ".\\script.ps1 --dry-run", ".\\script.ps1 -Simulate", ".\\script.ps1 /test"], correct: 0, exp: "-WhatIf est un paramètre commun qui simule l'exécution sans effectuer de modifications réelles. Il est pris en charge par SupportsShouldProcess.", srcLabel: "Chapitre 5.5" },
+    { comp: "Scripting", q: "Que signifie le paramètre -ErrorAction Stop ?", opts: ["Il ignore toutes les erreurs", "Il traite les erreurs comme terminantes, les capturant par try/catch", "Il arrête le script sans journal", "Il redémarre l'ordinateur en cas d'erreur"], correct: 1, exp: "-ErrorAction Stop rend les erreurs non-terminantes terminantes, permettant de les capturer dans un bloc try/catch.", srcLabel: "Chapitre 6.1" },
+    { comp: "Scripting", q: "Qu'est-ce que la vélocité dans un contexte de gestion de projet ?", opts: ["La vitesse du réseau", "La somme des Story Points réalisés par Sprint", "Le nombre de lignes de code écrites", "Le temps de réponse des serveurs"], correct: 1, exp: "La vélocité est la somme des Story Points de tous les Incréments réalisés dans un Sprint. C'est une mesure de la capacité de l'équipe.", srcLabel: "Gestion de projet" },
+];
+
+// === LOGIQUE QCM ===
+function isCorrectAnswer(item, ans) {
+    if (item.type === "multi") {
+        if (!Array.isArray(ans) || ans.length === 0) return false;
+        return ans.slice().sort().join(",") === item.correct.slice().sort().join(",");
+    }
+    return ans === item.correct;
+}
+
+let current = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+let locked = false;
+let multiSelected = new Set();
+
+const screenIntro = document.getElementById("screenIntro");
+const screenQuiz = document.getElementById("screenQuiz");
+const screenResults = document.getElementById("screenResults");
+const topbar = document.getElementById("topbar");
+
+document.getElementById("startBtn").addEventListener("click", () => {
+    screenIntro.classList.add("hidden");
+    screenQuiz.classList.remove("hidden");
+    topbar.classList.remove("hidden");
+    renderQuestion();
+});
+
+function renderQuestion() {
+    locked = false;
+    multiSelected = new Set();
+    const item = QUESTIONS[current];
+    const isMulti = item.type === "multi";
+    document.getElementById("compChip").textContent = item.comp;
+    document.getElementById("qNumLabel").textContent = "Q" + (current + 1) + "/" + QUESTIONS.length;
+    document.getElementById("qText").textContent = item.q;
+    document.getElementById("qHint").textContent = isMulti ? "Plusieurs réponses possibles" : "";
+    document.getElementById("progressFill").style.width = ((current) / QUESTIONS.length * 100) + "%";
+    document.getElementById("progressText").textContent = "Question " + (current + 1) + "/" + QUESTIONS.length;
+
+    const explainBox = document.getElementById("explainBox");
+    explainBox.classList.remove("show");
+    explainBox.innerHTML = "";
+
+    const wrap = document.getElementById("optsWrap");
+    wrap.innerHTML = "";
+    const letters = ["A", "B", "C", "D", "E"];
+    item.opts.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt";
+        btn.innerHTML = '<span class="letter">' + letters[idx] + '</span><span>' + optText + '</span>';
+        btn.addEventListener("click", () => isMulti ? toggleMulti(idx, btn) : selectAnswer(idx));
+        wrap.appendChild(btn);
+    });
+
+    const validateBtn = document.getElementById("validateBtn");
+    if (isMulti) { validateBtn.classList.remove("hidden"); validateBtn.disabled = true; }
+    else { validateBtn.classList.add("hidden"); }
+
+    document.getElementById("nextBtn").disabled = true;
+    document.getElementById("nextBtn").textContent = (current === QUESTIONS.length - 1) ? "Voir mon bilan →" : "Question suivante →";
+}
+
+function toggleMulti(idx, btn) {
+    if (locked) return;
+    if (multiSelected.has(idx)) { multiSelected.delete(idx); btn.classList.remove("selected"); }
+    else { multiSelected.add(idx); btn.classList.add("selected"); }
+    document.getElementById("validateBtn").disabled = multiSelected.size === 0;
+}
+
+document.getElementById("validateBtn").addEventListener("click", () => {
+    if (locked || multiSelected.size === 0) return;
+    locked = true;
+    const item = QUESTIONS[current];
+    answers[current] = Array.from(multiSelected);
+    const correctSet = new Set(item.correct);
+    const opts = document.querySelectorAll("#optsWrap .opt");
+    opts.forEach((el, i) => {
+        el.classList.add("disabled");
+        const wasSelected = multiSelected.has(i);
+        const isCorrectOpt = correctSet.has(i);
+        if (isCorrectOpt && wasSelected) el.classList.add("correct");
+        else if (isCorrectOpt && !wasSelected) el.classList.add("missed");
+        else if (!isCorrectOpt && wasSelected) el.classList.add("incorrect");
+    });
+    const ok = isCorrectAnswer(item, answers[current]);
+    const explainBox = document.getElementById("explainBox");
+    explainBox.innerHTML = (ok ? "<b>✓ Bonne réponse.</b> " : "<b>✗ Réponse incomplète ou incorrecte.</b> ") + item.exp + '<span class="src">' + item.srcLabel + '</span>';
+    explainBox.classList.add("show");
+    document.getElementById("validateBtn").classList.add("hidden");
+    document.getElementById("nextBtn").disabled = false;
+});
+
+function selectAnswer(idx) {
+    if (locked) return;
+    locked = true;
+    answers[current] = idx;
+    const item = QUESTIONS[current];
+    const opts = document.querySelectorAll("#optsWrap .opt");
+    opts.forEach((el, i) => {
+        el.classList.add("disabled");
+        if (i === item.correct) el.classList.add("correct");
+        if (i === idx && idx !== item.correct) el.classList.add("incorrect");
+        if (i === idx) el.classList.add("selected");
+    });
+    const explainBox = document.getElementById("explainBox");
+    explainBox.innerHTML = (idx === item.correct ? "<b>✓ Bonne réponse.</b> " : "<b>✗ Réponse incorrecte.</b> ") + item.exp + '<span class="src">' + item.srcLabel + '</span>';
+    explainBox.classList.add("show");
+    document.getElementById("nextBtn").disabled = false;
+}
+
+document.getElementById("nextBtn").addEventListener("click", () => {
+    current++;
+    if (current >= QUESTIONS.length) { showResults(); }
+    else { renderQuestion(); }
+});
+
+function showResults() {
+    screenQuiz.classList.add("hidden");
+    topbar.classList.add("hidden");
+    screenResults.classList.remove("hidden");
+
+    const total = QUESTIONS.length;
+    const score = answers.filter((a, i) => isCorrectAnswer(QUESTIONS[i], a)).length;
+    const pct = Math.round(score / total * 100);
+
+    document.getElementById("scoreVal").textContent = score;
+    const circumference = 339;
+    const offset = circumference - (pct / 100) * circumference;
+    document.getElementById("gaugeCircle").style.strokeDashoffset = offset;
+
+    let levelLabel, levelDesc, levelColorVar;
+    if (pct >= 90) { levelLabel = "Expert PowerShell"; levelDesc = "Maîtrise solide de l'automatisation PowerShell."; levelColorVar = "success"; }
+    else if (pct >= 75) { levelLabel = "Bon niveau"; levelDesc = "Quelques points à consolider. Revoyez les thèmes faibles."; levelColorVar = "success"; }
+    else if (pct >= 60) { levelLabel = "Niveau correct"; levelDesc = "Des révisions ciblées sont nécessaires."; levelColorVar = "warning"; }
+    else { levelLabel = "À reprendre"; levelDesc = "Revoyez le support PowerShell avant de retenter."; levelColorVar = "danger"; }
+
+    const badge = document.getElementById("levelBadge");
+    badge.textContent = levelLabel;
+    badge.style.background = "var(--" + levelColorVar + "-dim, var(--surface-2))";
+    badge.style.color = "var(--" + levelColorVar + ")";
+    badge.style.border = "1px solid var(--" + levelColorVar + ")";
+    document.getElementById("levelDesc").textContent = levelDesc;
+
+    const comps = ["Installation", "Scripting", "Administration", "Sécurité"];
+    const compStats = {};
+    comps.forEach(c => {
+        const idxs = QUESTIONS.map((q, i) => q.comp === c ? i : -1).filter(i => i >= 0);
+        const correctCount = idxs.filter(i => isCorrectAnswer(QUESTIONS[i], answers[i])).length;
+        compStats[c] = { correct: correctCount, total: idxs.length, pct: Math.round(correctCount / idxs.length * 100) };
+    });
+
+    const barsWrap = document.getElementById("compBars");
+    barsWrap.innerHTML = "";
+    comps.forEach(c => {
+        const s = compStats[c];
+        const color = s.pct >= 75 ? "var(--success)" : s.pct >= 50 ? "var(--warning)" : "var(--danger)";
+        const row = document.createElement("div");
+        row.className = "barrow";
+        row.innerHTML = '<span class="lbl">' + c + '</span><span class="track"><span class="fill" style="width:' + s.pct + '%; background:' + color + ';"></span></span><span class="pct">' + s.correct + "/" + s.total + '</span>';
+        barsWrap.appendChild(row);
+    });
+
+    const sorted = comps.slice().sort((a, b) => compStats[b].pct - compStats[a].pct);
+    const strengths = sorted.filter(c => compStats[c].pct >= 65);
+    const weaknesses = sorted.filter(c => compStats[c].pct < 65);
+    const strengthsList = document.getElementById("strengthsList");
+    const weaknessesList = document.getElementById("weaknessesList");
+    strengthsList.innerHTML = "";
+    weaknessesList.innerHTML = "";
+    if (strengths.length === 0) strengthsList.innerHTML = "<li>Aucun thème au-dessus de 65%.</li>";
+    else strengths.forEach(c => { const li = document.createElement("li"); li.textContent = c + " (" + compStats[c].pct + "%)"; strengthsList.appendChild(li); });
+    if (weaknesses.length === 0) weaknessesList.innerHTML = "<li>Aucune faiblesse marquée.</li>";
+    else weaknesses.forEach(c => { const li = document.createElement("li"); li.textContent = c + " (" + compStats[c].pct + "%)"; weaknessesList.appendChild(li); });
+
+    renderReview("all");
+    document.querySelectorAll(".filterbtn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(".filterbtn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderReview(btn.dataset.f);
+        });
+    });
+}
+
+function renderReview(filter) {
+    const list = document.getElementById("reviewList");
+    list.innerHTML = "";
+    const letters = ["A", "B", "C", "D", "E"];
+    QUESTIONS.forEach((item, i) => {
+        const ans = answers[i];
+        const isCorrect = isCorrectAnswer(item, ans);
+        if (filter === "wrong" && isCorrect) return;
+        if (["Installation", "Scripting", "Administration", "Sécurité"].includes(filter) && item.comp !== filter) return;
+        const div = document.createElement("div");
+        div.className = "reviewitem " + (isCorrect ? "right" : "wrong");
+        let yourAnswerText = ans === null ? "(sans réponse)" : (Array.isArray(ans) ? ans.map(x => letters[x]).join(" ; ") : letters[ans]);
+        let correctText = Array.isArray(item.correct) ? item.correct.map(x => letters[x]).join(" ; ") : letters[item.correct];
+        div.innerHTML =
+            '<div class="rtop"><span class="chip">' + item.comp + (item.type === "multi" ? " · choix multiples" : "") + '</span><span class="chip">' + (isCorrect ? "Correct" : "Erreur") + '</span></div>' +
+            '<div class="rq">' + (i + 1) + ". " + item.q + '</div>' +
+            '<div class="ryour" style="color:' + (isCorrect ? "var(--success)" : "var(--danger)") + '">Votre réponse : ' + yourAnswerText + '</div>' +
+            (isCorrect ? "" : '<div class="rcorrect">Bonne réponse : ' + correctText + '</div>') +
+            '<div class="rexp">' + item.exp + '</div>' +
+            '<div class="rsrc">' + item.srcLabel + '</div>';
+        list.appendChild(div);
+    });
+}
+
+document.getElementById("restartBtn").addEventListener("click", () => {
+    current = 0;
+    answers = new Array(QUESTIONS.length).fill(null);
+    screenResults.classList.add("hidden");
+    screenIntro.classList.remove("hidden");
+});
+</script>
+</body>
+</html>
