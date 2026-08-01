@@ -1,13 +1,3 @@
-<!--
-  Nomenclature des fichiers QCM : qcm-b{bloc}-{seq}-{slug}.html
-    bloc  : 1, 2 ou 3 (bloc de compétences RNCP37680)
-    seq   : numéro à 2 chiffres, 01 à 30, ordre de passage conseillé dans le bloc
-    slug  : 2 à 5 mots-clés en kebab-case, sans accent, décrivant le contenu
-  Exemples : qcm-b1-01-fondamentaux-cours-personnels.html
-             qcm-b2-03-diagnostic-panne-reseau.html
-  Pour ajouter un QCM : déposer le fichier ici en respectant ce nom, puis
-  copier un bloc <a> dans la section .modules du bloc concerné ci-dessous.
--->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -68,7 +58,7 @@
   <section class="hero">
     <p class="eyebrow">RNCP 37680 · TP-01352 · Administrateur d'Infrastructures Sécurisées</p>
     <h1>Portail QCM — Auto-évaluation AIS</h1>
-    <p class="hero-copy">Tous les QCM de révision générés pour préparer les 3 blocs de compétences du titre professionnel, centralisés ici. Chaque QCM se passe hors ligne, corrige immédiatement et calcule un score par compétence. Ce portail est prévu pour grandir jusqu'à une trentaine de QCM au fil de la formation.</p>
+    <p class="hero-copy">Tous les QCM de révision générés pour préparer les 7 blocs de compétences du titre professionnel, centralisés ici. Chaque QCM se passe hors ligne, corrige immédiatement et calcule un score par compétence. Ce portail est prévu pour grandir jusqu'à une trentaine de QCM au fil de la formation.</p>
   </section>
   <div class="layout">
     <aside class="sidebar">
@@ -77,17 +67,22 @@
         <nav class="nav">
           <ul>
             <li><a href="#bloc1">Bloc 1 — Infrastructures</a></li>
-            <li><a href="#bloc2">Bloc 2 — Évolution</a></li>
+            <li><a href="#bloc2">Bloc 2 — Conception</a></li>
             <li><a href="#bloc3">Bloc 3 — Cybersécurité</a></li>
+            <li><a href="#bloc4">Bloc 4 — PowerShell</a></li>
+            <li><a href="#bloc5">Bloc 5 — Technologies WAN</a></li>
+            <li><a href="#bloc6">Bloc 6 — Gestion Projet</a></li>
+            <li><a href="#bloc7">Bloc 7 — Projet GT2S</a></li>
           </ul>
         </nav>
       </section>
       <section class="panel">
         <h2 class="side-title">Source</h2>
-        <p class="meta"><code>QCM-AIS/index.html</code><br>10 QCM disponibles · capacité du portail : 30 par bloc</p>
+        <p class="meta"><code>QCM-AIS/index.html</code><br>14 QCM disponibles · capacité du portail : 30 par bloc</p>
       </section>
     </aside>
     <main class="main">
+      <!-- BLOC 1 -->
       <section class="panel" id="bloc1">
         <div class="native-source">
   <h1>Bloc 1 — Administrer et sécuriser les infrastructures</h1>
@@ -138,6 +133,7 @@
         </div>
       </section>
 
+      <!-- BLOC 2 -->
       <section class="panel" id="bloc2">
         <div class="native-source">
   <h1>Bloc 2 — Concevoir et mettre en œuvre une solution</h1>
@@ -154,6 +150,7 @@
         </div>
       </section>
 
+      <!-- BLOC 3 -->
       <section class="panel" id="bloc3">
         <div class="native-source">
   <h1>Bloc 3 — Participer à la gestion de la cybersécurité</h1>
@@ -179,6 +176,90 @@
       </span>
     </a>
   </div>
+        </div>
+      </section>
+
+      <!-- BLOC 4 — PowerShell -->
+      <section class="panel" id="bloc4">
+        <div class="native-source">
+  <h1>Bloc 4 — Automatiser l'administration avec PowerShell</h1>
+  <p class="subtitle">Du script simple au déploiement industrialisé — administration Windows, WinRM, tâches planifiées.</p>
+
+  <span class="badge">1 QCM · 50 questions</span>
+
+  <div class="modules">
+    <a href="qcm-b4-01-automatisation-powershell.html">
+      <span>
+        <span class="mtitle">01 · QCM Bloc 4 — Automatisation PowerShell</span>
+        <span class="msub">50 questions · installation, objets/pipeline, scripts, erreurs, remoting, tâches planifiées, déploiement MSI, sécurité</span>
+      </span>
+    </a>
+  </div>
+
+  <p class="note">Ce QCM couvre les compétences clés : Get-Help, Get-Member, pipeline, paramètres, try/catch, Invoke-Command, ScheduledTasks, msiexec, stratégie d'exécution, gestion des secrets.</p>
+        </div>
+      </section>
+
+      <!-- BLOC 5 — Technologies WAN -->
+      <section class="panel" id="bloc5">
+        <div class="native-source">
+  <h1>Bloc 5 — Technologies WAN</h1>
+  <p class="subtitle">MPLS, VPN, SD-WAN, SDN, SASE, Cloud hybride — comprendre, choisir et mettre en œuvre.</p>
+
+  <span class="badge">1 QCM · 50 questions</span>
+
+  <div class="modules">
+    <a href="qcm-b5-01-technologies-wan-mpls-sdwan.html">
+      <span>
+        <span class="mtitle">01 · QCM Bloc 5 — Technologies WAN</span>
+        <span class="msub">50 questions · MPLS, VPN IPsec, SD-WAN, SDN, SASE, routage, QoS, redondance, liaison privée cloud</span>
+      </span>
+    </a>
+  </div>
+
+  <p class="note">Conçu pour maîtriser les concepts clés : underlay/overlay, sélection dynamique de chemin, VRF, breakout local, comparaison MPLS vs SD-WAN, architecture multi-cloud.</p>
+        </div>
+      </section>
+
+      <!-- BLOC 6 — Gestion de Projet Agile & Finance -->
+      <section class="panel" id="bloc6">
+        <div class="native-source">
+  <h1>Bloc 6 — Gestion de Projet Agile & Finance</h1>
+  <p class="subtitle">Scrum, TCO, ROI, CAPEX/OPEX — piloter un projet d'infrastructure sécurisée.</p>
+
+  <span class="badge">1 QCM · 50 questions</span>
+
+  <div class="modules">
+    <a href="qcm-b6-01-gestion-projet-agile-finance.html">
+      <span>
+        <span class="mtitle">01 · QCM Bloc 6 — Gestion de Projet Agile & Finance</span>
+        <span class="msub">50 questions · Scrum (rôles, événements, artefacts), CAPEX/OPEX, TCO, ROI, plan de capacité, arbitrages</span>
+      </span>
+    </a>
+  </div>
+
+  <p class="note">Inspiré du module académique « Gestion de Projet Agile & Finance pour l'Administration d'Infrastructures Sécurisées » — analogie de l'archipel fortifié.</p>
+        </div>
+      </section>
+
+      <!-- BLOC 7 — Projet GT2S -->
+      <section class="panel" id="bloc7">
+        <div class="native-source">
+  <h1>Bloc 7 — Projet GT2S</h1>
+  <p class="subtitle">Modernisation, sécurisation et industrialisation de l'infrastructure système et réseau GT2S.</p>
+
+  <span class="badge">1 QCM · 67 questions</span>
+
+  <div class="modules">
+    <a href="qcm-b7-01-projet-gt2s-infrastructure.html">
+      <span>
+        <span class="mtitle">01 · QCM Bloc 7 — Projet GT2S</span>
+        <span class="msub">67 questions · réseau (VLAN, HSRP, ACL), sécurité (pfSense, DMZ, Wazuh), services (AD, DHCP, Veeam), exploitation, questions avancées de soutenance</span>
+      </span>
+    </a>
+  </div>
+
+  <p class="note">Ce QCM reprend l'intégralité du projet GT2S avec 50 questions techniques et 17 questions de soutenance avancée issues du rapport d'évaluation jury.</p>
         </div>
       </section>
     </main>
