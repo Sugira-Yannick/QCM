@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QCM pfSense GT2S — 70 questions</title>
+    <style>
+        /* === STYLES === */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0b1413;
+                --surface: #101c1b;
+                --surface-2: #16211f;
+                --ink: #e7eeec;
+                --ink-soft: #9fb0ac;
+                --line: #24332f;
+                --accent: #3fc2b9;
+                --accent-ink: #bff3ee;
+                --accent-dim: #1c3a38;
+                --success: #4fbe7b;
+                --success-dim: #16302170;
+                --danger: #e2685d;
+                --danger-dim: #3a1c1970;
+                --warning: #e0ac55;
+                --warning-dim: #3a2f1670;
+                --shadow: 0 12px 32px -16px rgba(0, 0, 0, .55);
+            }
+        }
+        :root {
+            --bg: #f3f6f4;
+            --surface: #ffffff;
+            --surface-2: #e9edeb;
+            --ink: #142221;
+            --ink-soft: #526460;
+            --line: #d9e1de;
+            --accent: #0e7c86;
+            --accent-ink: #063c42;
+            --accent-dim: #dcefee;
+            --success: #2e8b57;
+            --success-dim: #e3f3e8;
+            --danger: #c1443b;
+            --danger-dim: #fbe7e5;
+            --warning: #a3701f;
+            --warning-dim: #f7ecda;
+            --shadow: 0 12px 32px -18px rgba(20, 40, 38, .28);
+            --font-mono: ui-monospace, "Cascadia Code", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+            --font-sans: "Segoe UI", "Segoe UI Variable", "Helvetica Neue", Arial, sans-serif;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-sans);
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+        .wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 28px 20px 80px;
+        }
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: var(--bg);
+            padding-top: 6px;
+            padding-bottom: 10px;
+        }
+        .linkbar {
+            height: 6px;
+            border-radius: 4px;
+            background: var(--surface-2);
+            overflow: hidden;
+            border: 1px solid var(--line);
+        }
+        .linkbar>span {
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-ink));
+            transition: width .35s ease;
+        }
+        .topmeta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--ink-soft);
+            letter-spacing: .02em;
+        }
+        .eyebrow {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin: 0 0 10px;
+        }
+        h1 {
+            font-size: clamp(24px, 4vw, 32px);
+            line-height: 1.15;
+            margin: 0 0 12px;
+            text-wrap: balance;
+            letter-spacing: -.01em;
+        }
+        h2 {
+            font-size: 19px;
+            margin: 0 0 10px;
+            text-wrap: balance;
+        }
+        p {
+            color: var(--ink-soft);
+            margin: 0 0 14px;
+        }
+        strong {
+            color: var(--ink);
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+        .grid4 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 18px 0 22px;
+        }
+        @media (max-width: 520px) {
+            .grid4 {
+                grid-template-columns: 1fr;
+            }
+        }
+        .comp-tile {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 12px 14px;
+            background: var(--surface-2);
+        }
+        .comp-tile .tag {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--accent);
+            letter-spacing: .05em;
+        }
+        .comp-tile .name {
+            font-size: 13.5px;
+            margin-top: 3px;
+            color: var(--ink);
+        }
+        button.primary {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            letter-spacing: .02em;
+            cursor: pointer;
+            background: var(--accent);
+            color: var(--surface);
+            border: none;
+            border-radius: 9px;
+            padding: 13px 22px;
+            box-shadow: var(--shadow);
+        }
+        button.primary:hover {
+            filter: brightness(1.06);
+        }
+        button.primary:focus-visible,
+        button.ghost:focus-visible,
+        .opt:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+        button.ghost {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            cursor: pointer;
+            background: transparent;
+            color: var(--ink-soft);
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 11px 18px;
+        }
+        button.ghost:hover {
+            color: var(--ink);
+            border-color: var(--ink-soft);
+        }
+        button:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+        .btnrow {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: .04em;
+            padding: 4px 9px;
+            border-radius: 100px;
+            border: 1px solid var(--line);
+            color: var(--ink-soft);
+            background: var(--surface-2);
+            text-transform: uppercase;
+        }
+        .qhead {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .qnum {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--ink-soft);
+            font-variant-numeric: tabular-nums;
+        }
+        .qtext {
+            font-size: 17px;
+            color: var(--ink);
+            margin: 0 0 8px;
+            text-wrap: balance;
+        }
+        .qhint {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--accent);
+            margin: 0 0 14px;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            min-height: 14px;
+        }
+        .opt {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            text-align: left;
+            width: 100%;
+            background: var(--surface-2);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 13px 14px;
+            margin-bottom: 9px;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            font-size: 14.5px;
+            color: var(--ink);
+            transition: border-color .15s, background .15s;
+        }
+        .opt:hover {
+            border-color: var(--accent);
+        }
+        .opt .letter {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--ink-soft);
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: none;
+            margin-top: 1px;
+        }
+        .opt.selected {
+            border-color: var(--accent);
+            background: var(--accent-dim);
+        }
+        .opt.correct {
+            border-color: var(--success);
+            background: var(--success-dim);
+        }
+        .opt.incorrect {
+            border-color: var(--danger);
+            background: var(--danger-dim);
+        }
+        .opt.missed {
+            border-color: var(--warning);
+            background: var(--warning-dim);
+        }
+        .opt.correct .letter {
+            border-color: var(--success);
+            color: var(--success);
+        }
+        .opt.incorrect .letter {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+        .opt.missed .letter {
+            border-color: var(--warning);
+            color: var(--warning);
+        }
+        .opt.disabled {
+            cursor: default;
+        }
+        .explain {
+            display: none;
+            margin-top: 4px;
+            padding: 13px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--surface-2);
+            font-size: 13.5px;
+            color: var(--ink-soft);
+        }
+        .explain.show {
+            display: block;
+        }
+        .explain b {
+            color: var(--ink);
+        }
+        .explain .src {
+            display: block;
+            margin-top: 8px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--accent);
+        }
+        .scorewrap {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .scoregauge {
+            position: relative;
+            width: 128px;
+            height: 128px;
+            flex: none;
+        }
+        .scoregauge svg {
+            transform: rotate(-90deg);
+        }
+        .scoregauge .num {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+        }
+        .scoregauge .num .val {
+            font-size: 26px;
+            font-variant-numeric: tabular-nums;
+        }
+        .scoregauge .num .max {
+            font-size: 11px;
+            color: var(--ink-soft);
+        }
+        .level-badge {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            letter-spacing: .02em;
+            padding: 5px 11px;
+            border-radius: 100px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+        .barrow {
+            display: grid;
+            grid-template-columns: 150px 1fr 48px;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .barrow .lbl {
+            font-size: 13px;
+            color: var(--ink);
+        }
+        .barrow .track {
+            height: 9px;
+            background: var(--surface-2);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .barrow .fill {
+            height: 100%;
+            border-radius: 6px;
+        }
+        .barrow .pct {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            text-align: right;
+            color: var(--ink-soft);
+            font-variant-numeric: tabular-nums;
+        }
+        .col2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 22px 0;
+        }
+        @media (max-width: 560px) {
+            .col2 {
+                grid-template-columns: 1fr;
+            }
+        }
+        .verdict-box {
+            border-radius: 12px;
+            padding: 16px 17px;
+            border: 1px solid var(--line);
+        }
+        .verdict-box.good {
+            background: var(--success-dim);
+            border-color: var(--success);
+        }
+        .verdict-box.bad {
+            background: var(--danger-dim);
+            border-color: var(--danger);
+        }
+        .verdict-box .vt {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            margin-bottom: 6px;
+        }
+        .verdict-box.good .vt {
+            color: var(--success);
+        }
+        .verdict-box.bad .vt {
+            color: var(--danger);
+        }
+        .verdict-box ul {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 13.5px;
+            color: var(--ink);
+        }
+        .verdict-box li {
+            margin-bottom: 4px;
+        }
+        .reviewfilters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 22px 0 16px;
+        }
+        .filterbtn {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            padding: 7px 12px;
+            border-radius: 100px;
+            border: 1px solid var(--line);
+            background: var(--surface-2);
+            color: var(--ink-soft);
+            cursor: pointer;
+        }
+        .filterbtn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--surface);
+        }
+        .reviewitem {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            background: var(--surface-2);
+        }
+        .reviewitem.wrong {
+            border-left: 3px solid var(--danger);
+        }
+        .reviewitem.right {
+            border-left: 3px solid var(--success);
+        }
+        .reviewitem .rtop {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+        .reviewitem .rq {
+            font-size: 14px;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+        .reviewitem .ryour {
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+        .reviewitem .rcorrect {
+            font-size: 13px;
+            color: var(--success);
+            margin-bottom: 6px;
+        }
+        .reviewitem .rexp {
+            font-size: 13px;
+            color: var(--ink-soft);
+        }
+        .reviewitem .rsrc {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--accent);
+            margin-top: 4px;
+        }
+        footer.note {
+            margin-top: 26px;
+            font-size: 12px;
+            color: var(--ink-soft);
+            font-family: var(--font-mono);
+        }
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="topbar hidden" id="topbar">
+            <div class="linkbar"><span id="progressFill" style="width:0%"></span></div>
+            <div class="topmeta">
+                <span id="progressText">Question 0/70</span>
+                <span id="scoreLiveText">Score provisoire : 0</span>
+            </div>
+        </div>
+
+        <section id="screenIntro">
+            <p class="eyebrow">Préparation à la soutenance — pfSense GT2S</p>
+            <h1>QCM pfSense GT2S —<br>70 questions sur la couche sécurité périmétrique</h1>
+            <p>Ce QCM couvre l'intégralité de la couche pfSense du projet GT2S : architecture, interfaces, HA/CARP, WAN/gateways, règles firewall, NAT, DMZ, OpenVPN, recette, incidents et gouvernance.</p>
+            <div class="card">
+                <h2>Thèmes couverts</h2>
+                <div class="grid4">
+                    <div class="comp-tile"><div class="tag">Architecture</div><div class="name">Plan maître, interfaces, VLANs</div></div>
+                    <div class="comp-tile"><div class="tag">HA / CARP</div><div class="name">Haute disponibilité, pfsync, XMLRPC</div></div>
+                    <div class="comp-tile"><div class="tag">WAN / Gateways</div><div class="name">Orange/Free, bascule, SD-WAN</div></div>
+                    <div class="comp-tile"><div class="tag">Règles &amp; NAT</div><div class="name">Politique firewall, publication</div></div>
+                    <div class="comp-tile"><div class="tag">DMZ</div><div class="name">Switch dédié, segment L2</div></div>
+                    <div class="comp-tile"><div class="tag">OpenVPN</div><div class="name">Admin, stagiaires, incident, recette</div></div>
+                    <div class="comp-tile"><div class="tag">Shell / WebGUI</div><div class="name">Lecture terrain, diagnostic</div></div>
+                    <div class="comp-tile"><div class="tag">Gouvernance</div><div class="name">Écarts, reste à faire, preuves</div></div>
+                </div>
+                <p><strong>70 questions</strong> issues des <strong>19 fichiers d'explications approfondies pfSense</strong>.</p>
+                <div class="btnrow">
+                    <button class="primary" id="startBtn">Commencer le QCM →</button>
+                </div>
+            </div>
+            <footer class="note">Entraînement local — 70 questions basées sur les explications approfondies pfSense GT2S.</footer>
+        </section>
+
+        <section id="screenQuiz" class="hidden">
+            <div class="card">
+                <div class="qhead">
+                    <span class="chip" id="compChip">Thème</span>
+                    <span class="qnum" id="qNumLabel">Q1/70</span>
+                </div>
+                <p class="qtext" id="qText"></p>
+                <p class="qhint" id="qHint"></p>
+                <div id="optsWrap"></div>
+                <div class="explain" id="explainBox"></div>
+                <div class="btnrow">
+                    <button class="primary" id="nextBtn" disabled>Question suivante →</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="screenResults" class="hidden">
+            <p class="eyebrow">Résultat</p>
+            <h1 id="resultsTitle">Bilan de votre préparation pfSense</h1>
+            <div class="card">
+                <div class="scorewrap">
+                    <div class="scoregauge">
+                        <svg width="128" height="128" viewBox="0 0 128 128">
+                            <circle cx="64" cy="64" r="54" fill="none" stroke="var(--surface-2)" stroke-width="12"/>
+                            <circle id="gaugeCircle" cx="64" cy="64" r="54" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="339" stroke-dashoffset="339"/>
+                        </svg>
+                        <div class="num"><span class="val" id="scoreVal">0</span><span class="max">/ 70</span></div>
+                    </div>
+                    <div>
+                        <span class="level-badge" id="levelBadge">—</span>
+                        <p id="levelDesc" style="margin:0; max-width:420px;"></p>
+                    </div>
+                </div>
+                <h2>Score par thème</h2>
+                <div id="compBars"></div>
+                <div class="col2">
+                    <div class="verdict-box good">
+                        <div class="vt">Points forts</div>
+                        <ul id="strengthsList"></ul>
+                    </div>
+                    <div class="verdict-box bad">
+                        <div class="vt">Points à consolider</div>
+                        <ul id="weaknessesList"></ul>
+                    </div>
+                </div>
+            </div>
+            <h2 style="margin-top:30px;">Corrigé détaillé</h2>
+            <div class="reviewfilters" id="reviewFilters">
+                <button class="filterbtn active" data-f="all">Toutes (70)</button>
+                <button class="filterbtn" data-f="Architecture">Architecture</button>
+                <button class="filterbtn" data-f="HA">HA / CARP</button>
+                <button class="filterbtn" data-f="WAN">WAN / Gateways</button>
+                <button class="filterbtn" data-f="Firewall">Règles & NAT</button>
+                <button class="filterbtn" data-f="DMZ">DMZ</button>
+                <button class="filterbtn" data-f="VPN">OpenVPN</button>
+                <button class="filterbtn" data-f="Exploitation">Shell / WebGUI</button>
+                <button class="filterbtn" data-f="Gouvernance">Gouvernance</button>
+            </div>
+            <div id="reviewList"></div>
+            <div class="btnrow">
+                <button class="ghost" id="restartBtn">Recommencer un passage</button>
+            </div>
+            <footer class="note">Entraînement local — aucune donnée n'est envoyée.</footer>
+        </section>
+    </div>
+
+    <script>
+        // === QUESTIONS — 70 questions issues des explications approfondies pfSense GT2S ===
+        const QUESTIONS = [
+            // === ARCHITECTURE GÉNÉRALE (00_EXP~1.HTM, 12_EXP~1.HTM) ===
+            // Q1 à Q6
+            {
+                comp: "Architecture",
+                q: "Quel est le rôle principal de pfSense dans l'architecture GT2S ?",
+                opts: [
+                    "Un simple routeur de sortie Internet",
+                    "La frontière de sécurité entre les réseaux internes, les WAN, la DMZ et les accès distants",
+                    "Un serveur DHCP centralisé",
+                    "Un commutateur de niveau 2"
+                ],
+                correct: 1,
+                exp: "pfSense est la frontière de contrôle GT2S. Il filtre les flux, gère le NAT, assure la haute disponibilité, sépare la DMZ du LAN et contrôle les accès distants.",
+                srcLabel: "00_EXP~1 — Role du service ou composant dans GT2S"
+            },
+            {
+                comp: "Architecture",
+                q: "Quelle est l'adresse IP de la VIP LAN cible dans l'architecture GT2S ?",
+                opts: ["172.16.6.131/26", "172.16.6.130/26", "172.16.6.132/26", "172.16.6.128/26"],
+                correct: 1,
+                exp: "La VIP LAN cible est 172.16.6.130/26. C'est l'adresse virtuelle partagée par les deux pare-feu pfSense, utilisée par la distribution comme passerelle de sortie.",
+                srcLabel: "00_EXP~1 — Valeurs terrain de référence"
+            },
+            {
+                comp: "Architecture",
+                q: "Quelle est l'adresse IP du tunnel OpenVPN Admin dans GT2S ?",
+                opts: ["10.10.10.0/27", "10.10.10.0/24", "172.16.6.130/26", "192.168.199.60/24"],
+                correct: 0,
+                exp: "Le tunnel OpenVPN Admin utilise le réseau 10.10.10.0/27. C'est le réseau attribué aux clients VPN administrateurs.",
+                srcLabel: "00_EXP~1 — Valeurs terrain de référence"
+            },
+            {
+                comp: "Architecture",
+                q: "Quel est le rôle de la distribution par rapport à pfSense dans l'architecture GT2S ?",
+                opts: [
+                    "La distribution assure le filtrage périmétrique",
+                    "La distribution gère le routage inter-VLAN interne et les ACL de proximité, pfSense gère la frontière",
+                    "La distribution et pfSense assurent la même fonction",
+                    "La distribution est un pare-feu secondaire"
+                ],
+                correct: 1,
+                exp: "La distribution gère le routage inter-VLAN interne et les ACL de proximité. pfSense gère la frontière : filtrage périmétrique, NAT, HA, DMZ, WAN.",
+                srcLabel: "00_EXP~1 — Différence entre ACL distribution et regles pfSense"
+            },
+            {
+                comp: "Architecture",
+                q: "Quelle est l'adresse IP du WAN Free de GT2S-FW-A ?",
+                opts: ["192.168.199.60", "192.168.10.253", "192.168.10.254", "172.16.6.131"],
+                correct: 1,
+                exp: "Le WAN Free de GT2S-FW-A est 192.168.10.253. La passerelle Free est 192.168.10.254.",
+                srcLabel: "00_EXP~1 — Valeurs terrain de référence"
+            },
+            {
+                comp: "Architecture",
+                q: "Que signifie le principe 'une configuration saisie n'est pas forcément une configuration fonctionnelle' dans le contexte pfSense ?",
+                opts: [
+                    "Il faut toujours redémarrer après chaque modification",
+                    "La WebGUI montre l'intention, mais le shell confirme l'état réel chargé par le système",
+                    "Les configurations ne sont jamais appliquées automatiquement",
+                    "Il ne faut jamais utiliser la WebGUI"
+                ],
+                correct: 1,
+                exp: "La WebGUI montre l'intention configurée, mais le shell confirme l'état réel chargé par le système. Une règle peut être saisie sans être active, ou un service peut être configuré mais ne pas démarrer.",
+                srcLabel: "12_EXP~1 — Points a retenir"
+            },
+
+            // === INTERFACES, VLANs, LAN, WAN, DMZ (02_EXP~2.HTM) ===
+            // Q7 à Q13
+            {
+                comp: "Architecture",
+                q: "Quelle est l'interface physique utilisée pour le LAN sur GT2S-FW-A ?",
+                opts: ["bge0", "re0", "re1", "re2"],
+                correct: 2,
+                exp: "L'interface physique pour le LAN sur GT2S-FW-A est re1. Elle porte l'adresse 172.16.6.131/26.",
+                srcLabel: "02_EXP~2 — Interfaces et roles"
+            },
+            {
+                comp: "Architecture",
+                q: "Quelle est l'interface physique utilisée pour le WAN_1_ORANGE sur GT2S-FW-A ?",
+                opts: ["bge0", "re0", "re1", "re2"],
+                correct: 0,
+                exp: "L'interface physique pour le WAN_1_ORANGE sur GT2S-FW-A est bge0, avec l'IP 192.168.199.60.",
+                srcLabel: "02_EXP~2 — Interfaces et roles"
+            },
+            {
+                comp: "Architecture",
+                q: "Quelle est l'interface physique utilisée pour la DMZ sur GT2S-FW-A ?",
+                opts: ["bge0", "re0", "re1", "re2"],
+                correct: 3,
+                exp: "L'interface physique pour la DMZ sur GT2S-FW-A est re2, avec l'IP 172.16.8.28/27.",
+                srcLabel: "02_EXP~2 — Interfaces et roles"
+            },
+            {
+                comp: "Architecture",
+                q: "Quelle est la VIP CARP DMZ dans l'architecture GT2S ?",
+                opts: ["172.16.8.28/27", "172.16.8.29/27", "172.16.8.30/27", "172.16.8.31/27"],
+                correct: 2,
+                exp: "La VIP CARP DMZ est 172.16.8.30/27. C'est l'adresse virtuelle partagée par les deux pare-feu pour la DMZ.",
+                srcLabel: "02_EXP~2 — Adressage de reference"
+            },
+            {
+                comp: "Architecture",
+                q: "Pourquoi est-il important de ne pas confondre le libelle d'interface pfSense, l'interface physique et le rôle terrain ?",
+                opts: [
+                    "Pour des raisons de performance",
+                    "Pour éviter des erreurs de filtrage et de NAT",
+                    "Pour simplifier la configuration DNS",
+                    "Pour économiser des adresses IP"
+                ],
+                correct: 1,
+                exp: "Un libelle comme 'LAN' peut temporairement désigner le WAN Free. Il faut toujours raisonner avec trois niveaux : nom pfSense, interface physique et fonction terrain.",
+                srcLabel: "02_EXP~2 — Probleme auquel il repond"
+            },
+            {
+                comp: "Architecture",
+                q: "Quel switch assure le segment L2 commun pour la DMZ dans GT2S ?",
+                opts: ["GT2S-SW-INFRA-01", "GT2S-SW-DMZ-01", "GT2S-CORE-A", "GT2S-SW-FORM-L2-01"],
+                correct: 1,
+                exp: "GT2S-SW-DMZ-01 est le switch dédié à la DMZ. Il relie les interfaces DMZ des pare-feu et les uplinks ESXi DMZ.",
+                srcLabel: "02_EXP~2 — Raccordement DMZ valide"
+            },
+            {
+                comp: "Architecture",
+                q: "Quel est le VLAN utilisé pour la DMZ dans GT2S ?",
+                opts: ["VLAN 10", "VLAN 130", "VLAN 140", "VLAN 170"],
+                correct: 2,
+                exp: "La DMZ utilise le VLAN 140 sur le switch GT2S-SW-DMZ-01. Le réseau est 172.16.8.0/27.",
+                srcLabel: "08_EXP~1 — Parametres de reference"
+            },
+
+            // === HA / CARP / pfsync / XMLRPC (0_pfSense_HA_CARP_pfsync_XMLRPC_GT2S.html, 04_EXP~1.HTM) ===
+            // Q14 à Q21
+            {
+                comp: "HA",
+                q: "Que signifie CARP dans le contexte pfSense GT2S ?",
+                opts: [
+                    "Common Address Redundancy Protocol — protocole de redondance d'adresses IP",
+                    "Central Authentication Routing Protocol",
+                    "Carrier Aggregation Routing Protocol",
+                    "Critical Address Resolution Protocol"
+                ],
+                correct: 0,
+                exp: "CARP (Common Address Redundancy Protocol) permet de partager une adresse IP virtuelle entre deux pare-feu. Il est utilisé pour les VIP LAN et DMZ.",
+                srcLabel: "0_pfSense_HA_CARP — Pourquoi CARP est utilise"
+            },
+            {
+                comp: "HA",
+                q: "Quel est le rôle de pfsync dans la haute disponibilité pfSense ?",
+                opts: [
+                    "Synchroniser la configuration entre les pare-feu",
+                    "Synchroniser les états de connexion (tables d'états) entre les pare-feu",
+                    "Synchroniser les adresses IP virtuelles",
+                    "Synchroniser les certificats SSL"
+                ],
+                correct: 1,
+                exp: "pfsync synchronise les états de connexion entre les pare-feu. Cela permet de maintenir les sessions actives lors d'une bascule CARP.",
+                srcLabel: "0_pfSense_HA_CARP — Pourquoi pfsync est important"
+            },
+            {
+                comp: "HA",
+                q: "Quel est le rôle de XMLRPC dans la haute disponibilité pfSense ?",
+                opts: [
+                    "Synchroniser les états de connexion",
+                    "Synchroniser la configuration du pare-feu principal vers le secondaire",
+                    "Assurer la bascule des adresses IP virtuelles",
+                    "Gérer les certificats SSL"
+                ],
+                correct: 1,
+                exp: "XMLRPC synchronise la configuration du pare-feu principal (GT2S-FW-A) vers le secondaire (GT2S-FW-B). Il évite de reproduire manuellement les règles.",
+                srcLabel: "0_pfSense_HA_CARP — Pourquoi XMLRPC est utilise"
+            },
+            {
+                comp: "HA",
+                q: "Quelle est l'adresse du réseau SYNC_HA utilisé par les pare-feu ?",
+                opts: ["10.10.60.0/28", "10.10.10.0/27", "172.16.6.0/26", "192.168.10.0/24"],
+                correct: 0,
+                exp: "Le réseau SYNC_HA est 10.10.60.0/28. GT2S-FW-A utilise 10.10.60.1 et GT2S-FW-B utilise 10.10.60.2.",
+                srcLabel: "0_pfSense_HA_CARP — Adressage perimetrique retenu"
+            },
+            {
+                comp: "HA",
+                q: "Pourquoi CARP DMZ exige-t-il un segment L2 commun ?",
+                opts: [
+                    "Pour des raisons de performance",
+                    "Pour que les annonces CARP, la MAC virtuelle et l'apprentissage ARP soient cohérents",
+                    "Pour économiser des adresses IP",
+                    "Pour simplifier la configuration des routes"
+                ],
+                correct: 1,
+                exp: "CARP repose sur des annonces entre nœuds, une MAC virtuelle et la capacité des équipements voisins à apprendre le bon chemin L2. Un segment L2 commun est indispensable.",
+                srcLabel: "0_pfSense_HA_CARP — Pourquoi CARP DMZ exige un segment L2 commun"
+            },
+            {
+                comp: "HA",
+                q: "Quel est l'état CARP attendu lorsque GT2S-FW-A est sain ?",
+                opts: ["FW-A BACKUP, FW-B MASTER", "FW-A MASTER, FW-B BACKUP", "FW-A et FW-B MASTER", "FW-A et FW-B BACKUP"],
+                correct: 1,
+                exp: "Lorsque GT2S-FW-A est sain, il doit être MASTER. GT2S-FW-B reste en BACKUP, prêt à prendre le relais en cas de panne.",
+                srcLabel: "0_pfSense_HA_CARP — Pourquoi CARP est utilise"
+            },
+            {
+                comp: "HA",
+                q: "Quel est le sens de synchronisation XMLRPC retenu dans GT2S ?",
+                opts: [
+                    "GT2S-FW-B vers GT2S-FW-A",
+                    "GT2S-FW-A vers GT2S-FW-B",
+                    "Synchronisation bidirectionnelle",
+                    "Pas de synchronisation"
+                ],
+                correct: 1,
+                exp: "Le sens retenu est GT2S-FW-A vers GT2S-FW-B. Il ne faut pas configurer une synchronisation dans les deux sens, car deux sources de vérité créent des conflits.",
+                srcLabel: "0_pfSense_HA_CARP — Pourquoi XMLRPC est utilise"
+            },
+            {
+                comp: "HA",
+                q: "Quels sont les trois mécanismes de la haute disponibilité pfSense dans GT2S ?",
+                opts: [
+                    "CARP, pfsync, XMLRPC",
+                    "HSRP, VRRP, GLBP",
+                    "CARP, OSPF, BGP",
+                    "pfsync, NAT, DHCP"
+                ],
+                correct: 0,
+                exp: "Les trois mécanismes sont : CARP (adresses virtuelles), pfsync (états de connexion) et XMLRPC (synchronisation de configuration).",
+                srcLabel: "04_EXP~1 — Probleme auquel il repond"
+            },
+
+            // === WAN / GATEWAYS / BASCULE (03_Explication_approfondie_WAN_Gateways_SDWAN_pfSense_GT2S.html) ===
+            // Q22 à Q28
+            {
+                comp: "WAN",
+                q: "Quel est le nom du groupe de passerelles configuré pour la bascule WAN dans GT2S ?",
+                opts: [
+                    "GWG_ORANGE_PRIMARY_FREE_BACKUP",
+                    "GWG_FREE_PRIMARY_ORANGE_BACKUP",
+                    "GWG_ORANGE_FREE_LOADBALANCE",
+                    "GWG_ORANGE_ONLY"
+                ],
+                correct: 0,
+                exp: "Le groupe de passerelles est GWG_ORANGE_PRIMARY_FREE_BACKUP. Orange est le chemin primaire, Free est le chemin de secours.",
+                srcLabel: "03_WAN_Gateways_SDWAN — Complement cible"
+            },
+            {
+                comp: "WAN",
+                q: "Quelle est la passerelle Free dans l'architecture GT2S ?",
+                opts: ["192.168.199.1", "192.168.10.254", "192.168.10.1", "172.16.6.190"],
+                correct: 1,
+                exp: "La passerelle Free est 192.168.10.254. C'est l'adresse du routeur Free auquel GT2S-FW-A est raccordé sur 192.168.10.253.",
+                srcLabel: "03_WAN_Gateways_SDWAN — Valeurs terrain de reference"
+            },
+            {
+                comp: "WAN",
+                q: "Pourquoi le double NAT (pfSense + routeur opérateur) est-il conservé dans GT2S ?",
+                opts: [
+                    "Pour améliorer les performances",
+                    "Pour que pfSense reste le point central de filtrage et que les réseaux internes ne soient pas exposés aux routeurs opérateurs",
+                    "Pour économiser des adresses IP",
+                    "Parce que c'est obligatoire"
+                ],
+                correct: 1,
+                exp: "Le double NAT est conservé car pfSense reste le point central de filtrage. Les réseaux internes ne sont pas exposés directement aux routeurs opérateurs, et les flux sortants sont visibles et contrôlables.",
+                srcLabel: "03_WAN_Gateways_SDWAN — Pourquoi le NAT est conserve sur pfSense"
+            },
+            {
+                comp: "WAN",
+                q: "Que doit-on vérifier pour qu'un flux entrant OpenVPN fonctionne par Free en cas de bascule ?",
+                opts: [
+                    "Le groupe de passerelles GWG_ORANGE_PRIMARY_FREE_BACKUP",
+                    "La redirection UDP/1194 sur la box Free et l'entrée remote correspondante dans le profil client",
+                    "La configuration DNS des pare-feu",
+                    "La route par défaut vers Free"
+                ],
+                correct: 1,
+                exp: "Pour qu'OpenVPN fonctionne par Free, il faut que la redirection UDP/1194 soit configurée sur la box Free, et que le profil client contienne une entrée remote correspondante.",
+                srcLabel: "03_WAN_Gateways_SDWAN — Complement cible"
+            },
+            {
+                comp: "WAN",
+                q: "Quelle est l'adresse IP du WAN Orange de GT2S-FW-A ?",
+                opts: ["192.168.199.60", "192.168.10.253", "192.168.10.254", "172.16.6.131"],
+                correct: 0,
+                exp: "Le WAN Orange de GT2S-FW-A est 192.168.199.60. C'est l'adresse attribuée par le routeur Orange.",
+                srcLabel: "03_WAN_Gateways_SDWAN — Valeurs terrain de reference"
+            },
+            {
+                comp: "WAN",
+                q: "Le groupe de passerelles GWG_ORANGE_PRIMARY_FREE_BACKUP influence-t-il les flux entrants ?",
+                opts: [
+                    "Oui, il influence tous les flux",
+                    "Non, il influence surtout les flux sortants et le policy-based routing",
+                    "Oui, il influence uniquement les flux entrants",
+                    "Non, il n'a aucun effet"
+                ],
+                correct: 1,
+                exp: "Le groupe de passerelles influence surtout les flux sortants et le policy-based routing. Pour un flux entrant, il faut que le NAT amont existe sur les deux routeurs.",
+                srcLabel: "03_WAN_Gateways_SDWAN — Complement cible"
+            },
+            {
+                comp: "WAN",
+                q: "Quel est le premier diagnostic si Orange tombe et que la sortie Internet ne bascule pas sur Free ?",
+                opts: [
+                    "Redémarrer les deux pare-feu",
+                    "Vérifier l'état des gateways, le monitor IP, le groupe de passerelles et les règles qui utilisent explicitement une gateway",
+                    "Reconfigurer le NAT sortant",
+                    "Changer l'ordre des interfaces"
+                ],
+                correct: 1,
+                exp: "Si Orange tombe et que la sortie Internet ne bascule pas, il faut vérifier l'état des gateways, le monitor IP, le groupe de passerelles, les règles qui utilisent explicitement une gateway, puis le NAT sortant.",
+                srcLabel: "03_WAN_Gateways_SDWAN — Complement cible"
+            },
+
+            // === RÈGLES FIREWALL ET NAT (05_Explication_approfondie_Regles_NAT_Politique_pfSense_GT2S.html) ===
+            // Q29 à Q35
+            {
+                comp: "Firewall",
+                q: "Quelles sont les quatre questions auxquelles doit répondre une règle firewall dans GT2S ?",
+                opts: [
+                    "Source, destination, protocole, justification",
+                    "Interface, VLAN, IP, masque",
+                    "Source, port, protocole, action",
+                    "Interface, source, destination, action"
+                ],
+                correct: 0,
+                exp: "Une règle firewall doit répondre à quatre questions : Quelle source ? Quelle destination ? Quel service/protocole ? Pourquoi ce flux est-il nécessaire (justification) ?",
+                srcLabel: "05_Regles_NAT_Politique — Pourquoi les regles finales doivent etre structurees par flux"
+            },
+            {
+                comp: "Firewall",
+                q: "Quelle est la différence entre une ACL de distribution et une règle pfSense ?",
+                opts: [
+                    "Les ACL de distribution filtrent au niveau VLAN, pfSense filtre aux frontières",
+                    "Les ACL de distribution filtrent le trafic WAN, pfSense filtre le trafic interne",
+                    "Il n'y a pas de différence",
+                    "Les ACL de distribution remplacent pfSense"
+                ],
+                correct: 0,
+                exp: "Les ACL de distribution filtrent au niveau des VLANs internes. pfSense filtre aux frontières : WAN, DMZ, NAT, publications.",
+                srcLabel: "05_Regles_NAT_Politique — Difference entre ACL distribution et regles pfSense"
+            },
+            {
+                comp: "Firewall",
+                q: "Quelle est une règle de sécurité fondamentale concernant la DMZ ?",
+                opts: [
+                    "La DMZ doit avoir un accès libre au LAN",
+                    "La DMZ ne doit pas initier librement des flux vers le LAN",
+                    "La DMZ doit être dans le même VLAN que le LAN",
+                    "La DMZ ne doit pas avoir de règles de filtrage"
+                ],
+                correct: 1,
+                exp: "La DMZ ne doit pas initier librement des flux vers le LAN. Si un service DMZ a besoin d'une ressource interne, la règle doit être précise : service DMZ → serveur précis → port précis.",
+                srcLabel: "05_Regles_NAT_Politique — DMZ : pourquoi elle doit rester separee du LAN"
+            },
+            {
+                comp: "Firewall",
+                q: "Une règle 'any any' dans pfSense est-elle acceptable en production ?",
+                opts: [
+                    "Oui, c'est la règle la plus performante",
+                    "Non, elle contredit le principe de moindre privilège et n'est pas une politique de sécurité finale",
+                    "Oui, si elle est en bas de la liste des règles",
+                    "Non, car elle bloque tous les flux"
+                ],
+                correct: 1,
+                exp: "Une règle 'any any' peut être acceptable temporairement pour éviter un blocage d'administration, mais elle n'est pas une politique de sécurité finale. Elle contredit le principe de moindre privilège.",
+                srcLabel: "05_Regles_NAT_Politique — Pourquoi les regles finales doivent etre structurees par flux"
+            },
+            {
+                comp: "Firewall",
+                q: "Quel est le rôle du NAT sortant sur pfSense dans GT2S ?",
+                opts: [
+                    "Traduire les adresses internes pour la sortie Internet",
+                    "Publier des services internes vers l'extérieur",
+                    "Bloquer les flux entrants",
+                    "Gérer les règles de filtrage"
+                ],
+                correct: 0,
+                exp: "Le NAT sortant traduit les adresses internes pour la sortie Internet. Il permet aux postes internes de sortir vers Internet via les adresses WAN de pfSense.",
+                srcLabel: "05_Regles_NAT_Politique — Pourquoi le NAT est conserve sur pfSense"
+            },
+            {
+                comp: "Firewall",
+                q: "Quelle est l'adresse de la VIP LAN utilisée par la distribution comme next-hop ?",
+                opts: ["172.16.6.131", "172.16.6.130", "172.16.6.132", "172.16.6.190"],
+                correct: 1,
+                exp: "La distribution utilise 172.16.6.130 comme next-hop de sortie. Les coeurs ne pointent pas vers l'adresse physique d'un seul pare-feu.",
+                srcLabel: "05_Regles_NAT_Politique — LAN securite"
+            },
+            {
+                comp: "Firewall",
+                q: "Quelle est la règle de base pour les flux entre la DMZ et le LAN ?",
+                opts: [
+                    "Tous les flux DMZ → LAN sont autorisés",
+                    "Seuls les flux strictement nécessaires sont autorisés, avec source, destination et port précis",
+                    "Aucun flux DMZ → LAN n'est autorisé",
+                    "Tous les flux LAN → DMZ sont bloqués"
+                ],
+                correct: 1,
+                exp: "Seuls les flux strictement nécessaires sont autorisés entre la DMZ et le LAN, avec source, destination et port précis. Une DMZ mal filtrée devient un second LAN.",
+                srcLabel: "05_Regles_NAT_Politique — DMZ : pourquoi elle doit rester separee du LAN"
+            },
+
+            // === SWITCH DMZ DÉDIÉ (08_Explication_approfondie_Switch_DMZ_GT2S-SW-DMZ-01_GT2S.html) ===
+            // Q36 à Q40
+            {
+                comp: "DMZ",
+                q: "Quel est le rôle principal de GT2S-SW-DMZ-01 dans l'architecture GT2S ?",
+                opts: [
+                    "Fournir un segment L2 commun pour la DMZ entre les pare-feu et l'ESXi DMZ",
+                    "Raccorder les postes utilisateurs de la DMZ",
+                    "Assurer le routage inter-VLAN de la DMZ",
+                    "Héberger les services DMZ"
+                ],
+                correct: 0,
+                exp: "GT2S-SW-DMZ-01 fournit le segment L2 commun pour la DMZ. Il relie les interfaces DMZ des pare-feu (Fa1/0/1, Fa1/0/2) et les uplinks ESXi DMZ (Fa1/0/47-48).",
+                srcLabel: "08_EXP~1 — Role du service ou composant dans GT2S"
+            },
+            {
+                comp: "DMZ",
+                q: "Quels ports du switch GT2S-SW-DMZ-01 sont utilisés pour les pare-feu ?",
+                opts: ["Fa1/0/1 et Fa1/0/2", "Fa1/0/47 et Fa1/0/48", "Gi1/0/1 et Gi1/0/2", "Fa1/0/3 et Fa1/0/4"],
+                correct: 0,
+                exp: "Les ports Fa1/0/1 et Fa1/0/2 sont utilisés pour les pare-feu : Fa1/0/1 pour GT2S-FW-A re2, Fa1/0/2 pour GT2S-FW-B re2.",
+                srcLabel: "08_EXP~1 — Plan de cablage"
+            },
+            {
+                comp: "DMZ",
+                q: "Quels ports du switch GT2S-SW-DMZ-01 sont utilisés pour l'hôte ESXi DMZ ?",
+                opts: ["Fa1/0/1 et Fa1/0/2", "Fa1/0/47 et Fa1/0/48", "Gi1/0/1 et Gi1/0/2", "Fa1/0/3 et Fa1/0/4"],
+                correct: 1,
+                exp: "Les ports Fa1/0/47 et Fa1/0/48 sont utilisés pour SRV-DMZ-01 (les deux uplinks ESXi DMZ).",
+                srcLabel: "08_EXP~1 — Plan de cablage"
+            },
+            {
+                comp: "DMZ",
+                q: "Quel est le VLAN utilisé sur GT2S-SW-DMZ-01 pour la DMZ ?",
+                opts: ["VLAN 10", "VLAN 130", "VLAN 140", "VLAN 170"],
+                correct: 2,
+                exp: "GT2S-SW-DMZ-01 utilise le VLAN 140 pour la DMZ. Le réseau est 172.16.8.0/27.",
+                srcLabel: "08_EXP~1 — Parametres de reference"
+            },
+            {
+                comp: "DMZ",
+                q: "Que doit-on vérifier sur le switch DMZ pour confirmer le fonctionnement CARP DMZ ?",
+                opts: [
+                    "Que les ports Fa1/0/1 et Fa1/0/2 sont en trunk",
+                    "Que les pings vers 172.16.8.28, 172.16.8.29, 172.16.8.30 et 172.16.8.11 répondent",
+                    "Que les ports sont en VLAN 999",
+                    "Que STP est désactivé"
+                ],
+                correct: 1,
+                exp: "Pour confirmer le fonctionnement CARP DMZ, il faut que les pings vers 172.16.8.28 (FW-A), 172.16.8.29 (FW-B), 172.16.8.30 (VIP) et 172.16.8.11 (reverse proxy) répondent.",
+                srcLabel: "08_EXP~1 — Verification pfSense"
+            },
+
+            // === OPENVPN — ADMIN ET STAGIAIRES (06_VPN, 09_OpenVPN, 10_Recette_OpenVPN, 13_Architecture_VPN) ===
+            // Q41 à Q50
+            {
+                comp: "VPN",
+                q: "Quel protocole est utilisé pour l'accès distant administrateur dans GT2S ?",
+                opts: ["IPsec", "OpenVPN", "L2TP", "PPTP"],
+                correct: 1,
+                exp: "OpenVPN est utilisé pour l'accès distant administrateur. Il est configuré sur pfSense pour les profils admin et stagiaires.",
+                srcLabel: "06_VPN — Protocoles et ports"
+            },
+            {
+                comp: "VPN",
+                q: "Quel est le port utilisé par OpenVPN dans GT2S ?",
+                opts: ["TCP 443", "UDP 1194", "TCP 22", "UDP 500"],
+                correct: 1,
+                exp: "OpenVPN utilise le port UDP 1194 pour les connexions clientes. Les deux WAN (Orange et Free) doivent rediriger ce port.",
+                srcLabel: "06_VPN — Protocoles et ports"
+            },
+            {
+                comp: "VPN",
+                q: "Quelle est l'adresse du tunnel OpenVPN Admin dans GT2S ?",
+                opts: ["10.10.10.0/27", "10.10.60.0/28", "172.16.6.0/26", "192.168.10.0/24"],
+                correct: 0,
+                exp: "Le tunnel OpenVPN Admin utilise le réseau 10.10.10.0/27. C'est le réseau attribué aux clients VPN administrateurs.",
+                srcLabel: "06_VPN — Flux logiques et flux reseau"
+            },
+            {
+                comp: "VPN",
+                q: "Quelle est la cause racine de l'incident OpenVPN sur GT2S-FW-A ?",
+                opts: [
+                    "Un problème de certificat",
+                    "Une erreur dans Custom options : push et keepalive collées sur la même ligne",
+                    "Un problème de routage",
+                    "Un problème de NAT"
+                ],
+                correct: 1,
+                exp: "La cause racine était une erreur dans Custom options : push et keepalive étaient collées sur la même ligne. OpenVPN 2.6 a refusé l'option, le serveur ne démarrait pas.",
+                srcLabel: "11_Incident_OpenVPN — Cause racine"
+            },
+            {
+                comp: "VPN",
+                q: "Quelle est la première chose à vérifier si OpenVPN ne répond pas depuis Internet ?",
+                opts: [
+                    "Le service OpenVPN sur pfSense",
+                    "Le profil client, le DNS, le NAT des box, l'interface d'écoute pfSense, la règle WAN, le port UDP/1194 et les logs",
+                    "La configuration du routeur interne",
+                    "La table de routage de la distribution"
+                ],
+                correct: 1,
+                exp: "Si OpenVPN ne répond pas depuis Internet, il faut vérifier le profil client, le DNS, le NAT de la box Orange et Free, l'interface d'écoute pfSense, la règle WAN, le port UDP/1194, le service OpenVPN et les logs.",
+                srcLabel: "11_Incident_OpenVPN — Exemple de raisonnement"
+            },
+            {
+                comp: "VPN",
+                q: "Quelle est la principale différence entre l'instance VPN Admin et l'instance VPN Stagiaires dans GT2S ?",
+                opts: [
+                    "Admin utilise TCP, Stagiaires utilisent UDP",
+                    "Admin a accès au réseau 172.16.0.0/20, Stagiaires ont des droits limités par profils",
+                    "Admin est sur FW-A, Stagiaires sur FW-B",
+                    "Admin utilise OpenVPN, Stagiaires utilisent IPsec"
+                ],
+                correct: 1,
+                exp: "L'instance Admin a accès au réseau interne 172.16.0.0/20. L'instance Stagiaires a des droits limités par profils, groupes et règles firewall.",
+                srcLabel: "13_Architecture_VPN — Instance VPN Admin et Stagiaires"
+            },
+            {
+                comp: "VPN",
+                q: "Pourquoi les profils VPN doivent-ils être nominatifs dans GT2S ?",
+                opts: [
+                    "Pour des raisons de performance",
+                    "Pour permettre la révocation individuelle et le suivi des accès",
+                    "Pour simplifier la configuration",
+                    "Parce que c'est obligatoire par la licence"
+                ],
+                correct: 1,
+                exp: "Les profils VPN doivent être nominatifs pour permettre la révocation individuelle et le suivi des accès. Un profil partagé ne permet pas de tracer l'identité de l'utilisateur.",
+                srcLabel: "13_Architecture_VPN — Securite et gouvernance"
+            },
+            {
+                comp: "VPN",
+                q: "Quel est le paquet pfSense à installer pour faciliter l'export des profils OpenVPN ?",
+                opts: ["OpenVPN Client Export", "pfSense-pkg-openvpn-client-export", "openvpn-export", "vpn-client-tools"],
+                correct: 1,
+                exp: "Le paquet 'pfSense-pkg-openvpn-client-export' permet d'exporter facilement les profils OpenVPN pour les clients.",
+                srcLabel: "09_OpenVPN — Pas-a-pas graphique pfSense"
+            },
+            {
+                comp: "VPN",
+                q: "Quelle est la procédure de recette pour tester la bascule OpenVPN de Orange vers Free ?",
+                opts: [
+                    "Redémarrer le service OpenVPN",
+                    "Basculer manuellement le WAN dans pfSense, puis tester la connexion OpenVPN depuis l'extérieur",
+                    "Modifier le profil client",
+                    "Désactiver le NAT sur la box Orange"
+                ],
+                correct: 1,
+                exp: "Pour tester la bascule OpenVPN, il faut basculer manuellement le WAN dans pfSense (désactiver la passerelle Orange), puis tester la connexion OpenVPN depuis l'extérieur via les deux chemins.",
+                srcLabel: "10_Recette_OpenVPN — Recette bascule Orange vers Free"
+            },
+            {
+                comp: "VPN",
+                q: "Quelle est la leçon principale de l'incident OpenVPN sur GT2S-FW-A ?",
+                opts: [
+                    "Il ne faut jamais utiliser OpenVPN",
+                    "Une configuration saisie dans la WebGUI peut être fonctionnelle, mais le processus peut ne pas démarrer. Il faut vérifier la chaîne complète.",
+                    "Il faut toujours redémarrer après chaque modification",
+                    "OpenVPN est trop complexe pour GT2S"
+                ],
+                correct: 1,
+                exp: "La leçon principale est qu'un service peut être configuré dans la WebGUI sans être fonctionnel au niveau processus. Le diagnostic doit suivre la chaîne : config XML, fichier généré, service, socket, log, firewall, NAT, client.",
+                srcLabel: "11_Incident_OpenVPN — Lecon retenue"
+            },
+
+            // === RECETTE ET VALIDATION (07_Explication_approfondie_Recette_validation_pfSense_GT2S.html) ===
+            // Q51 à Q56
+            {
+                comp: "Exploitation",
+                q: "Quel est l'objectif principal de la recette pfSense dans GT2S ?",
+                opts: [
+                    "Prouver qu'une configuration fonctionne réellement, pas seulement qu'elle est saisie",
+                    "Vérifier que la WebGUI est accessible",
+                    "Tester les performances du pare-feu",
+                    "Générer des rapports d'audit"
+                ],
+                correct: 0,
+                exp: "La recette relie chaque intention à une preuve : ping, route, état service, règle pf, NAT, bascule, capture, log. Une configuration sans preuve ne doit pas être considérée comme terminée.",
+                srcLabel: "07_Recette_validation — Probleme auquel il repond"
+            },
+            {
+                comp: "Exploitation",
+                q: "Quelle est la première étape d'un diagnostic propre sur pfSense ?",
+                opts: [
+                    "Redémarrer le pare-feu",
+                    "Identifier le symptôme exact avec date, source, destination et protocole",
+                    "Vérifier les logs système",
+                    "Appeler le support"
+                ],
+                correct: 1,
+                exp: "Un diagnostic propre commence par identifier le symptôme exact avec date, source, destination et protocole. Ensuite on vérifie l'IP cible, l'interface d'entrée, les règles, le NAT, les routes retour.",
+                srcLabel: "07_Recette_validation — Comment diagnostiquer un ecart"
+            },
+            {
+                comp: "Exploitation",
+                q: "Quelles commandes permettent de vérifier l'état firewall en shell sur pfSense ?",
+                opts: ["pfctl -sr", "ifconfig", "netstat -rn", "Toutes les réponses ci-dessus"],
+                correct: 3,
+                exp: "pfctl -sr affiche les règles, ifconfig affiche les interfaces, netstat -rn affiche la table de routage. Toutes sont utiles pour un diagnostic en shell.",
+                srcLabel: "07_Recette_validation — Comment lire l'etat terrain"
+            },
+            {
+                comp: "Exploitation",
+                q: "Quelle est la règle de preuve dans le contexte pfSense GT2S ?",
+                opts: [
+                    "Une configuration est valide si elle est saisie dans la WebGUI",
+                    "Une preuve doit montrer l'état réel : capture, log, sortie de commande, ping cible, test applicatif ou export de configuration",
+                    "Un screenshot suffit comme preuve",
+                    "La preuve est optionnelle"
+                ],
+                correct: 1,
+                exp: "Une preuve doit montrer l'état réel : capture, log, sortie de commande, ping cible, test applicatif ou export de configuration. Une configuration saisie n'est pas une preuve.",
+                srcLabel: "07_Recette_validation — Comment lire l'etat terrain"
+            },
+            {
+                comp: "Exploitation",
+                q: "Quelle est la première chose à vérifier si un VPN ne répond pas depuis Internet ?",
+                opts: [
+                    "Le service OpenVPN sur pfSense",
+                    "Le profil client, le DNS, le NAT des box, l'interface d'écoute pfSense, la règle WAN, le port UDP/1194 et les logs",
+                    "La configuration du routeur interne",
+                    "La table de routage de la distribution"
+                ],
+                correct: 1,
+                exp: "Si un VPN ne répond pas depuis Internet, il faut vérifier le profil client, le DNS, le NAT de la box Orange, le NAT de la box Free, l'interface d'écoute pfSense, la règle WAN, le port UDP/1194, le service OpenVPN et les logs.",
+                srcLabel: "07_Recette_validation — Exemple de raisonnement"
+            },
+            {
+                comp: "Exploitation",
+                q: "Quelle est la procédure de correction recommandée en cas d'écart constaté sur pfSense ?",
+                opts: [
+                    "Appliquer directement la correction",
+                    "Audit terrain, preuve, correction du document, puis modification de configuration si autorisée",
+                    "Redémarrer le pare-feu",
+                    "Restaurer une sauvegarde automatiquement"
+                ],
+                correct: 1,
+                exp: "La priorité est : audit terrain, preuve, correction du document, puis seulement modification de configuration si elle est autorisée. Cela évite de créer des écarts supplémentaires.",
+                srcLabel: "07_Recette_validation — Lien avec les tutoriels de mise en oeuvre"
+            },
+
+            // === CLIENTS LÉGERS / ADMINISTRATION (01_EXP~1.HTM, 01_EXP~2.HTM) ===
+            // Q57 à Q60
+            {
+                comp: "Architecture",
+                q: "Pourquoi un client léger mal préparé peut-il faire croire à un problème pfSense ?",
+                opts: [
+                    "Parce que pfSense est instable",
+                    "Parce que le problème peut venir du poste : navigateur, profil OpenVPN, route locale, DNS, certificat ou droits",
+                    "Parce que pfSense ne supporte pas les clients légers",
+                    "Parce que les clients légers sont interdits dans GT2S"
+                ],
+                correct: 1,
+                exp: "Un client léger mal préparé peut faire croire à un problème pfSense alors que le défaut vient du poste : navigateur, profil OpenVPN absent, route locale, DNS, certificat non importé ou droits insuffisants.",
+                srcLabel: "01_EXP~1 — Probleme auquel il repond"
+            },
+            {
+                comp: "Architecture",
+                q: "Quel est le protocole utilisé pour l'administration WebGUI de pfSense ?",
+                opts: ["HTTP", "HTTPS", "SSH", "Telnet"],
+                correct: 1,
+                exp: "L'administration WebGUI de pfSense utilise HTTPS (port 443) pour garantir le chiffrement des échanges.",
+                srcLabel: "01_EXP~2 — Protocoles et ports"
+            },
+            {
+                comp: "Architecture",
+                q: "Quel est le protocole utilisé pour le contrôle technique en shell de pfSense ?",
+                opts: ["HTTP", "HTTPS", "SSH", "Telnet"],
+                correct: 2,
+                exp: "Le contrôle technique en shell utilise SSH (port 22) pour l'accès sécurisé à la console pfSense.",
+                srcLabel: "01_EXP~2 — Protocoles et ports"
+            },
+            {
+                comp: "Architecture",
+                q: "Quelle est la règle importante concernant les regles temporaires d'administration dans GT2S ?",
+                opts: [
+                    "Elles doivent rester en production",
+                    "Elles doivent être supprimées ou justifiées en phase d'exploitation",
+                    "Elles sont interdites",
+                    "Elles remplacent les règles finales"
+                ],
+                correct: 1,
+                exp: "Les règles temporaires sont utiles en phase projet, mais doivent être supprimées ou justifiées en phase d'exploitation. Elles ne doivent pas être confondues avec la politique finale.",
+                srcLabel: "01_EXP~1 — Pourquoi les regles temporaires d'administration existent"
+            },
+
+            // === SHELL / LECTURE INTERNE (02_EXP~1.HTM) ===
+            // Q61 à Q63
+            {
+                comp: "Exploitation",
+                q: "Pourquoi le shell pfSense est-il indispensable en complément de la WebGUI ?",
+                opts: [
+                    "Pour des raisons de performance",
+                    "Pour vérifier l'état réel du système : interfaces, routage, règles pf, NAT, services, logs",
+                    "Pour configurer les règles",
+                    "Pour administrer les utilisateurs"
+                ],
+                correct: 1,
+                exp: "Le shell permet de vérifier l'état réel du système : interfaces vues par FreeBSD, table de routage, règles pf chargées, NAT actif, état OpenVPN, services en écoute.",
+                srcLabel: "02_EXP~1 — Probleme auquel il repond"
+            },
+            {
+                comp: "Exploitation",
+                q: "Quelle commande permet d'afficher les règles firewall chargées sur pfSense ?",
+                opts: ["ifconfig", "pfctl -sr", "netstat -rn", "sockstat -4 -l"],
+                correct: 1,
+                exp: "pfctl -sr affiche les règles firewall chargées sur le système. C'est une commande essentielle pour vérifier l'état réel du filtrage.",
+                srcLabel: "02_EXP~1 — Controles typiques"
+            },
+            {
+                comp: "Exploitation",
+                q: "Quelle commande permet d'afficher les règles NAT chargées sur pfSense ?",
+                opts: ["ifconfig", "pfctl -sn", "netstat -rn", "sockstat -4 -l"],
+                correct: 1,
+                exp: "pfctl -sn affiche les règles NAT chargées sur le système. Elle confirme que le NAT est actif comme configuré dans la WebGUI.",
+                srcLabel: "02_EXP~1 — Controles typiques"
+            },
+
+            // === GOUVERNANCE DES ÉCARTS (14_Explication_approfondie_Gouvernance_Ecarts_pfSense_GT2S.html) ===
+            // Q64 à Q66
+            {
+                comp: "Gouvernance",
+                q: "À quoi sert le document 'Reste à faire' dans le contexte pfSense GT2S ?",
+                opts: [
+                    "À lister toutes les tâches non réalisées",
+                    "À piloter les écarts avec état connu, dépendances, preuves attendues, risques ouverts et critères de clôture",
+                    "À remplacer le tutoriel de mise en œuvre",
+                    "À stocker les configurations de secours"
+                ],
+                correct: 1,
+                exp: "Le 'Reste à faire' est un outil de gouvernance : état connu, dépendances, preuves attendues, risques ouverts, journal de mise à jour et critères de clôture.",
+                srcLabel: "14_Gouvernance_Ecarts — Probleme auquel il repond"
+            },
+            {
+                comp: "Gouvernance",
+                q: "Que doit-on faire si le terrain contredit le tutoriel pfSense ?",
+                opts: [
+                    "Modifier immédiatement la configuration",
+                    "Audit terrain, preuve, correction du document, puis modification de configuration si autorisée",
+                    "Ignorer l'écart",
+                    "Supprimer le tutoriel"
+                ],
+                correct: 1,
+                exp: "Si le terrain contredit le tutoriel, la priorité est : audit terrain, preuve, correction du document, puis seulement modification de configuration si elle est autorisée.",
+                srcLabel: "14_Gouvernance_Ecarts — Lien avec les tutoriels de mise en oeuvre"
+            },
+            {
+                comp: "Gouvernance",
+                q: "Quels sont les risques principaux d'une documentation non alignée sur le terrain pfSense ?",
+                opts: [
+                    "Aucun risque, la documentation n'est pas importante",
+                    "Mauvaise décision d'exploitation, incapacité à diagnostiquer correctement",
+                    "La documentation est automatiquement mise à jour",
+                    "Le système refuse les modifications"
+                ],
+                correct: 1,
+                exp: "Une documentation non alignée sur le terrain peut conduire à de mauvaises décisions d'exploitation et à l'incapacité de diagnostiquer correctement un incident.",
+                srcLabel: "14_Gouvernance_Ecarts — Risques, limites et compromis"
+            },
+
+            // === SYNTHÈSE / INDEX ===
+            // Q67 à Q70
+            {
+                comp: "Architecture",
+                q: "Combien de fichiers d'explications approfondies pfSense sont répertoriés dans l'index GT2S ?",
+                opts: ["14", "15", "16", "17"],
+                correct: 3,
+                exp: "L'index répertorie 17 explications approfondies pfSense, couvrant l'ensemble des sujets : plan maître, clients, WebGUI, shell, interfaces, WAN, HA, règles, VPN, recette, DMZ, incidents, gouvernance.",
+                srcLabel: "INDEX_Explications_Approfondies_pfSense_GT2S — Correspondance source vers approfondissement"
+            },
+            {
+                comp: "Architecture",
+                q: "Quelle est la phrase de synthèse pour expliquer la couche pfSense en soutenance ?",
+                opts: [
+                    "pfSense est un simple routeur Internet",
+                    "pfSense est la frontière de contrôle entre réseaux internes, WAN, DMZ et services exposés",
+                    "pfSense est un serveur DHCP",
+                    "pfSense est un commutateur de niveau 2"
+                ],
+                correct: 1,
+                exp: "pfSense est la frontière de contrôle entre réseaux internes, WAN, DMZ et services exposés. Il ne se limite pas à une simple sortie Internet.",
+                srcLabel: "0_pfSense_HA_CARP — Comment l'expliquer en soutenance"
+            },
+            {
+                comp: "Architecture",
+                q: "Quelle est l'idée forte à retenir sur la DMZ dans GT2S ?",
+                opts: [
+                    "La DMZ doit être dans le même VLAN que le LAN",
+                    "La DMZ doit rester séparée du LAN, même quand elle est facile à joindre en phase projet",
+                    "La DMZ n'a pas besoin de règles de filtrage",
+                    "La DMZ est un VLAN utilisateur"
+                ],
+                correct: 1,
+                exp: "La DMZ doit rester séparée du LAN, même quand elle est facile à joindre en phase projet. C'est un principe fondamental de sécurité.",
+                srcLabel: "0_pfSense_HA_CARP — Points a retenir"
+            },
+            {
+                comp: "Architecture",
+                q: "Quelle est la règle de gouvernance pour toute correction importante sur pfSense ?",
+                opts: [
+                    "Appliquer la correction sans documentation",
+                    "Produire une preuve et une mise à jour documentaire",
+                    "Attendre la fin du projet",
+                    "Ne pas modifier la configuration"
+                ],
+                correct: 1,
+                exp: "Toute correction importante doit produire une preuve et une mise à jour documentaire. C'est une règle de gouvernance essentielle.",
+                srcLabel: "0_pfSense_HA_CARP — Points a retenir"
+            }
+        ];
+
+        // === LOGIQUE QCM ===
+        let current = 0;
+        let answers = new Array(QUESTIONS.length).fill(null);
+        let locked = false;
+
+        const screenIntro = document.getElementById("screenIntro");
+        const screenQuiz = document.getElementById("screenQuiz");
+        const screenResults = document.getElementById("screenResults");
+        const topbar = document.getElementById("topbar");
+
+        document.getElementById("startBtn").addEventListener("click", () => {
+            screenIntro.classList.add("hidden");
+            screenQuiz.classList.remove("hidden");
+            topbar.classList.remove("hidden");
+            renderQuestion();
+        });
+
+        function renderQuestion() {
+            locked = false;
+            const item = QUESTIONS[current];
+            document.getElementById("compChip").textContent = item.comp;
+            document.getElementById("qNumLabel").textContent = "Q" + (current + 1) + "/" + QUESTIONS.length;
+            document.getElementById("qText").textContent = item.q;
+            document.getElementById("qHint").textContent = "";
+            document.getElementById("progressFill").style.width = ((current) / QUESTIONS.length * 100) + "%";
+            document.getElementById("progressText").textContent = "Question " + (current + 1) + "/" + QUESTIONS.length;
+            const scoreSoFar = answers.filter((a, i) => a !== null && a === QUESTIONS[i].correct).length;
+            document.getElementById("scoreLiveText").textContent = "Score provisoire : " + scoreSoFar;
+
+            const explainBox = document.getElementById("explainBox");
+            explainBox.classList.remove("show");
+            explainBox.innerHTML = "";
+
+            const wrap = document.getElementById("optsWrap");
+            wrap.innerHTML = "";
+            const letters = ["A", "B", "C", "D"];
+            item.opts.forEach((optText, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "opt";
+                btn.innerHTML = '<span class="letter">' + letters[idx] + '</span><span>' + optText + '</span>';
+                btn.addEventListener("click", () => selectAnswer(idx));
+                wrap.appendChild(btn);
+            });
+
+            document.getElementById("nextBtn").disabled = true;
+            document.getElementById("nextBtn").textContent = (current === QUESTIONS.length - 1) ? "Voir mon bilan →" :
+                "Question suivante →";
+        }
+
+        function selectAnswer(idx) {
+            if (locked) return;
+            locked = true;
+            answers[current] = idx;
+            const item = QUESTIONS[current];
+            const opts = document.querySelectorAll("#optsWrap .opt");
+            opts.forEach((el, i) => {
+                el.classList.add("disabled");
+                if (i === item.correct) el.classList.add("correct");
+                if (i === idx && idx !== item.correct) el.classList.add("incorrect");
+                if (i === idx) el.classList.add("selected");
+            });
+            const explainBox = document.getElementById("explainBox");
+            explainBox.innerHTML = (idx === item.correct ? "<b>✓ Bonne réponse.</b> " : "<b>✗ Réponse incorrecte.</b> ") +
+                item.exp + '<span class="src">Source : ' + item.srcLabel + '</span>';
+            explainBox.classList.add("show");
+            document.getElementById("nextBtn").disabled = false;
+        }
+
+        document.getElementById("nextBtn").addEventListener("click", () => {
+            current++;
+            if (current >= QUESTIONS.length) {
+                showResults();
+            } else {
+                renderQuestion();
+            }
+        });
+
+        function showResults() {
+            screenQuiz.classList.add("hidden");
+            topbar.classList.add("hidden");
+            screenResults.classList.remove("hidden");
+
+            const total = QUESTIONS.length;
+            const score = answers.filter((a, i) => a !== null && a === QUESTIONS[i].correct).length;
+            const pct = Math.round(score / total * 100);
+
+            document.getElementById("scoreVal").textContent = score;
+            const circumference = 339;
+            const offset = circumference - (pct / 100) * circumference;
+            document.getElementById("gaugeCircle").style.strokeDashoffset = offset;
+
+            let levelLabel, levelDesc, levelColorVar;
+            if (pct >= 90) { levelLabel = "Prêt pour la soutenance pfSense";
+                levelDesc = "Maîtrise solide de la couche pfSense GT2S."; levelColorVar = "success"; } else if (pct >= 75) {
+                levelLabel = "Bon niveau, quelques révisions ciblées";
+                levelDesc = "Reprenez les thèmes où le score est plus bas."; levelColorVar = "success"; } else if (pct >= 60) {
+                levelLabel = "Niveau correct, à consolider";
+                levelDesc = "Certains aspects pfSense restent fragiles."; levelColorVar = "warning"; } else if (pct >= 40) {
+                levelLabel = "Fragile — travail de fond requis";
+                levelDesc = "Reprenez le dossier pfSense méthodiquement."; levelColorVar = "danger"; } else { levelLabel =
+                    "À reprendre depuis le début";
+                levelDesc = "Revoyez l'ensemble de la couche pfSense GT2S."; levelColorVar = "danger"; }
+
+            const badge = document.getElementById("levelBadge");
+            badge.textContent = levelLabel;
+            badge.style.background = "var(--" + levelColorVar + "-dim, var(--surface-2))";
+            badge.style.color = "var(--" + levelColorVar + ")";
+            badge.style.border = "1px solid var(--" + levelColorVar + ")";
+            document.getElementById("levelDesc").textContent = levelDesc;
+
+            const comps = ["Architecture", "HA", "WAN", "Firewall", "DMZ", "VPN", "Exploitation", "Gouvernance"];
+            const compStats = {};
+            comps.forEach(c => {
+                const idxs = QUESTIONS.map((q, i) => q.comp === c ? i : -1).filter(i => i >= 0);
+                const correctCount = idxs.filter(i => answers[i] !== null && answers[i] === QUESTIONS[i].correct).length;
+                compStats[c] = { correct: correctCount, total: idxs.length, pct: Math.round(correctCount / idxs.length *
+                        100) };
+            });
+
+            const barsWrap = document.getElementById("compBars");
+            barsWrap.innerHTML = "";
+            comps.forEach(c => {
+                const s = compStats[c];
+                const color = s.pct >= 75 ? "var(--success)" : s.pct >= 50 ? "var(--warning)" : "var(--danger)";
+                const row = document.createElement("div");
+                row.className = "barrow";
+                row.innerHTML = '<span class="lbl">' + c + '</span>' +
+                    '<span class="track"><span class="fill" style="width:' + s.pct + '%; background:' + color +
+                    ';"></span></span>' +
+                    '<span class="pct">' + s.correct + "/" + s.total + '</span>';
+                barsWrap.appendChild(row);
+            });
+
+            const sorted = comps.slice().sort((a, b) => compStats[b].pct - compStats[a].pct);
+            const strengths = sorted.filter(c => compStats[c].pct >= 65);
+            const weaknesses = sorted.filter(c => compStats[c].pct < 65);
+            const strengthsList = document.getElementById("strengthsList");
+            const weaknessesList = document.getElementById("weaknessesList");
+            strengthsList.innerHTML = "";
+            weaknessesList.innerHTML = "";
+            if (strengths.length === 0) strengthsList.innerHTML = "<li>Aucun thème au-dessus de 65% pour l'instant.</li>";
+            else strengths.forEach(c => { const li = document.createElement("li");
+                li.textContent = c + " (" + compStats[c].pct + "%)";
+                strengthsList.appendChild(li); });
+            if (weaknesses.length === 0) weaknessesList.innerHTML =
+                "<li>Aucune faiblesse marquée — tous les thèmes sont à 65% ou plus.</li>";
+            else weaknesses.forEach(c => { const li = document.createElement("li");
+                li.textContent = c + " (" + compStats[c].pct + "%)";
+                weaknessesList.appendChild(li); });
+
+            renderReview("all");
+            document.querySelectorAll(".filterbtn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".filterbtn").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    renderReview(btn.dataset.f);
+                });
+            });
+        }
+
+        function renderReview(filter) {
+            const list = document.getElementById("reviewList");
+            list.innerHTML = "";
+            const letters = ["A", "B", "C", "D"];
+            QUESTIONS.forEach((item, i) => {
+                const ans = answers[i];
+                const isCorrect = ans !== null && ans === item.correct;
+                if (filter === "wrong" && isCorrect) return;
+                if (["Architecture", "HA", "WAN", "Firewall", "DMZ", "VPN", "Exploitation", "Gouvernance"].includes(
+                        filter) && item.comp !== filter) return;
+                const div = document.createElement("div");
+                div.className = "reviewitem " + (isCorrect ? "right" : "wrong");
+                const yourAnswer = ans !== null ? letters[ans] + ". " + item.opts[ans] : "(sans réponse)";
+                const correctAnswer = letters[item.correct] + ". " + item.opts[item.correct];
+                div.innerHTML =
+                    '<div class="rtop"><span class="chip">' + item.comp + '</span><span class="chip">' + (isCorrect ?
+                        "Correct" : "Erreur") + '</span></div>' +
+                    '<div class="rq">' + (i + 1) + ". " + item.q + '</div>' +
+                    '<div class="ryour" style="color:' + (isCorrect ? "var(--success)" : "var(--danger)") +
+                    '">Votre réponse : ' + yourAnswer + '</div>' +
+                    (isCorrect ? "" : '<div class="rcorrect">Bonne réponse : ' + correctAnswer + '</div>') +
+                    '<div class="rexp">' + item.exp + '</div>' +
+                    '<div class="rsrc">Source : ' + item.srcLabel + '</div>';
+                list.appendChild(div);
+            });
+        }
+
+        document.getElementById("restartBtn").addEventListener("click", () => {
+            current = 0;
+            answers = new Array(QUESTIONS.length).fill(null);
+            screenResults.classList.add("hidden");
+            screenIntro.classList.remove("hidden");
+        });
+    </script>
+</body>
+</html>
