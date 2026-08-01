@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QCM Projet GT2S — Soutenance AIS (67 questions)</title>
+    <style>
+        /* === STYLES IDENTIQUES AU MODÈLE FOURNI === */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0b1413;
+                --surface: #101c1b;
+                --surface-2: #16211f;
+                --ink: #e7eeec;
+                --ink-soft: #9fb0ac;
+                --line: #24332f;
+                --accent: #3fc2b9;
+                --accent-ink: #bff3ee;
+                --accent-dim: #1c3a38;
+                --success: #4fbe7b;
+                --success-dim: #16302170;
+                --danger: #e2685d;
+                --danger-dim: #3a1c1970;
+                --warning: #e0ac55;
+                --warning-dim: #3a2f1670;
+                --shadow: 0 12px 32px -16px rgba(0, 0, 0, .55);
+            }
+        }
+        :root {
+            --bg: #f3f6f4;
+            --surface: #ffffff;
+            --surface-2: #e9edeb;
+            --ink: #142221;
+            --ink-soft: #526460;
+            --line: #d9e1de;
+            --accent: #0e7c86;
+            --accent-ink: #063c42;
+            --accent-dim: #dcefee;
+            --success: #2e8b57;
+            --success-dim: #e3f3e8;
+            --danger: #c1443b;
+            --danger-dim: #fbe7e5;
+            --warning: #a3701f;
+            --warning-dim: #f7ecda;
+            --shadow: 0 12px 32px -18px rgba(20, 40, 38, .28);
+            --font-mono: ui-monospace, "Cascadia Code", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+            --font-sans: "Segoe UI", "Segoe UI Variable", "Helvetica Neue", Arial, sans-serif;
+        }
+        :root[data-theme="dark"] {
+            --bg: #0b1413;
+            --surface: #101c1b;
+            --surface-2: #16211f;
+            --ink: #e7eeec;
+            --ink-soft: #9fb0ac;
+            --line: #24332f;
+            --accent: #3fc2b9;
+            --accent-ink: #bff3ee;
+            --accent-dim: #1c3a38;
+            --success: #4fbe7b;
+            --success-dim: #16302170;
+            --danger: #e2685d;
+            --danger-dim: #3a1c1970;
+            --warning: #e0ac55;
+            --warning-dim: #3a2f1670;
+            --shadow: 0 12px 32px -16px rgba(0, 0, 0, .55);
+        }
+        :root[data-theme="light"] {
+            --bg: #f3f6f4;
+            --surface: #ffffff;
+            --surface-2: #e9edeb;
+            --ink: #142221;
+            --ink-soft: #526460;
+            --line: #d9e1de;
+            --accent: #0e7c86;
+            --accent-ink: #063c42;
+            --accent-dim: #dcefee;
+            --success: #2e8b57;
+            --success-dim: #e3f3e8;
+            --danger: #c1443b;
+            --danger-dim: #fbe7e5;
+            --warning: #a3701f;
+            --warning-dim: #f7ecda;
+            --shadow: 0 12px 32px -18px rgba(20, 40, 38, .28);
+        }
+        * {
+            box-sizing: border-box;
+        }
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-sans);
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+        .wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 28px 20px 80px;
+        }
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: var(--bg);
+            padding-top: 6px;
+            padding-bottom: 10px;
+        }
+        .linkbar {
+            height: 6px;
+            border-radius: 4px;
+            background: var(--surface-2);
+            overflow: hidden;
+            border: 1px solid var(--line);
+        }
+        .linkbar>span {
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-ink));
+            transition: width .35s ease;
+        }
+        .topmeta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--ink-soft);
+            letter-spacing: .02em;
+        }
+        .eyebrow {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin: 0 0 10px;
+        }
+        h1 {
+            font-size: clamp(24px, 4vw, 32px);
+            line-height: 1.15;
+            margin: 0 0 12px;
+            text-wrap: balance;
+            letter-spacing: -.01em;
+        }
+        h2 {
+            font-size: 19px;
+            margin: 0 0 10px;
+            text-wrap: balance;
+        }
+        p {
+            color: var(--ink-soft);
+            margin: 0 0 14px;
+        }
+        strong {
+            color: var(--ink);
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+        .grid4 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 18px 0 22px;
+        }
+        @media (max-width: 520px) {
+            .grid4 {
+                grid-template-columns: 1fr;
+            }
+        }
+        .comp-tile {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 12px 14px;
+            background: var(--surface-2);
+        }
+        .comp-tile .tag {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--accent);
+            letter-spacing: .05em;
+        }
+        .comp-tile .name {
+            font-size: 13.5px;
+            margin-top: 3px;
+            color: var(--ink);
+        }
+        button.primary {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            letter-spacing: .02em;
+            cursor: pointer;
+            background: var(--accent);
+            color: var(--surface);
+            border: none;
+            border-radius: 9px;
+            padding: 13px 22px;
+            box-shadow: var(--shadow);
+        }
+        button.primary:hover {
+            filter: brightness(1.06);
+        }
+        button.primary:focus-visible,
+        button.ghost:focus-visible,
+        .opt:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+        button.ghost {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            cursor: pointer;
+            background: transparent;
+            color: var(--ink-soft);
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 11px 18px;
+        }
+        button.ghost:hover {
+            color: var(--ink);
+            border-color: var(--ink-soft);
+        }
+        button:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+        .btnrow {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: .04em;
+            padding: 4px 9px;
+            border-radius: 100px;
+            border: 1px solid var(--line);
+            color: var(--ink-soft);
+            background: var(--surface-2);
+            text-transform: uppercase;
+        }
+        .qhead {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .qnum {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--ink-soft);
+            font-variant-numeric: tabular-nums;
+        }
+        .qtext {
+            font-size: 17px;
+            color: var(--ink);
+            margin: 0 0 8px;
+            text-wrap: balance;
+        }
+        .qhint {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--accent);
+            margin: 0 0 14px;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            min-height: 14px;
+        }
+        .opt {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            text-align: left;
+            width: 100%;
+            background: var(--surface-2);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 13px 14px;
+            margin-bottom: 9px;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            font-size: 14.5px;
+            color: var(--ink);
+            transition: border-color .15s, background .15s;
+        }
+        .opt:hover {
+            border-color: var(--accent);
+        }
+        .opt .letter {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--ink-soft);
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: none;
+            margin-top: 1px;
+        }
+        .opt.selected {
+            border-color: var(--accent);
+            background: var(--accent-dim);
+        }
+        .opt.correct {
+            border-color: var(--success);
+            background: var(--success-dim);
+        }
+        .opt.incorrect {
+            border-color: var(--danger);
+            background: var(--danger-dim);
+        }
+        .opt.missed {
+            border-color: var(--warning);
+            background: var(--warning-dim);
+        }
+        .opt.correct .letter {
+            border-color: var(--success);
+            color: var(--success);
+        }
+        .opt.incorrect .letter {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+        .opt.missed .letter {
+            border-color: var(--warning);
+            color: var(--warning);
+        }
+        .opt.disabled {
+            cursor: default;
+        }
+        .explain {
+            display: none;
+            margin-top: 4px;
+            padding: 13px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--surface-2);
+            font-size: 13.5px;
+            color: var(--ink-soft);
+        }
+        .explain.show {
+            display: block;
+        }
+        .explain b {
+            color: var(--ink);
+        }
+        .explain .src {
+            display: block;
+            margin-top: 8px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--accent);
+        }
+        .scorewrap {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .scoregauge {
+            position: relative;
+            width: 128px;
+            height: 128px;
+            flex: none;
+        }
+        .scoregauge svg {
+            transform: rotate(-90deg);
+        }
+        .scoregauge .num {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+        }
+        .scoregauge .num .val {
+            font-size: 26px;
+            font-variant-numeric: tabular-nums;
+        }
+        .scoregauge .num .max {
+            font-size: 11px;
+            color: var(--ink-soft);
+        }
+        .level-badge {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            letter-spacing: .02em;
+            padding: 5px 11px;
+            border-radius: 100px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+        .barrow {
+            display: grid;
+            grid-template-columns: 150px 1fr 48px;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .barrow .lbl {
+            font-size: 13px;
+            color: var(--ink);
+        }
+        .barrow .track {
+            height: 9px;
+            background: var(--surface-2);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .barrow .fill {
+            height: 100%;
+            border-radius: 6px;
+        }
+        .barrow .pct {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            text-align: right;
+            color: var(--ink-soft);
+            font-variant-numeric: tabular-nums;
+        }
+        .col2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 22px 0;
+        }
+        @media (max-width: 560px) {
+            .col2 {
+                grid-template-columns: 1fr;
+            }
+        }
+        .verdict-box {
+            border-radius: 12px;
+            padding: 16px 17px;
+            border: 1px solid var(--line);
+        }
+        .verdict-box.good {
+            background: var(--success-dim);
+            border-color: var(--success);
+        }
+        .verdict-box.bad {
+            background: var(--danger-dim);
+            border-color: var(--danger);
+        }
+        .verdict-box .vt {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            margin-bottom: 6px;
+        }
+        .verdict-box.good .vt {
+            color: var(--success);
+        }
+        .verdict-box.bad .vt {
+            color: var(--danger);
+        }
+        .verdict-box ul {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 13.5px;
+            color: var(--ink);
+        }
+        .verdict-box li {
+            margin-bottom: 4px;
+        }
+        .reviewfilters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 22px 0 16px;
+        }
+        .filterbtn {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            padding: 7px 12px;
+            border-radius: 100px;
+            border: 1px solid var(--line);
+            background: var(--surface-2);
+            color: var(--ink-soft);
+            cursor: pointer;
+        }
+        .filterbtn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--surface);
+        }
+        .reviewitem {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            background: var(--surface-2);
+        }
+        .reviewitem.wrong {
+            border-left: 3px solid var(--danger);
+        }
+        .reviewitem.right {
+            border-left: 3px solid var(--success);
+        }
+        .reviewitem .rtop {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+        .reviewitem .rq {
+            font-size: 14px;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+        .reviewitem .ryour {
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+        .reviewitem .rcorrect {
+            font-size: 13px;
+            color: var(--success);
+            margin-bottom: 6px;
+        }
+        .reviewitem .rexp {
+            font-size: 13px;
+            color: var(--ink-soft);
+        }
+        .reviewitem .rsrc {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--accent);
+            margin-top: 4px;
+        }
+        footer.note {
+            margin-top: 26px;
+            font-size: 12px;
+            color: var(--ink-soft);
+            font-family: var(--font-mono);
+        }
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="topbar hidden" id="topbar">
+            <div class="linkbar"><span id="progressFill" style="width:0%"></span></div>
+            <div class="topmeta">
+                <span id="progressText">Question 0/67</span>
+                <span id="scoreLiveText">Score provisoire : 0</span>
+            </div>
+        </div>
+
+        <section id="screenIntro">
+            <p class="eyebrow">Préparation à la soutenance — Version enrichie</p>
+            <h1>QCM Projet GT2S —<br>67 questions dont 17 questions avancées</h1>
+            <p>Ce QCM reprend les 50 questions techniques du projet GT2S et intègre <strong>17 questions de soutenance avancée</strong> issues du rapport d'évaluation jury. Ces nouvelles questions couvrent les aspects approfondis que le jury est susceptible d'aborder : HSRP, filtrage DMZ, Veeam, ZFS, Wazuh, Guacamole, Ansible, DHCP failover, plan de capacité, licences, criticité, et gestion de projet.</p>
+            <div class="card">
+                <h2>Ce que ce QCM évalue</h2>
+                <div class="grid4">
+                    <div class="comp-tile"><div class="tag">67 questions</div><div class="name">Choix unique ou choix multiples</div></div>
+                    <div class="comp-tile"><div class="tag">Niveau avancé</div><div class="name">Questions techniques approfondies</div></div>
+                    <div class="comp-tile"><div class="tag">Soutenance</div><div class="name">Questions type jury</div></div>
+                    <div class="comp-tile"><div class="tag">Corrigé</div><div class="name">Explications détaillées avec références projet</div></div>
+                </div>
+                <p>Les 17 nouvelles questions abordent : HSRP v1/v2, règles de filtrage DMZ, priorisation Veeam, snapshots ZFS, alertes Wazuh, sécurisation Guacamole, playbooks Ansible, DHCP failover, plan de capacité, licences communautaires, criticité des composants, dimensionnement VLSM, freins projet, arbitrages, leçons tirées.</p>
+                <p style="margin-bottom:0;">Pour les questions à choix multiples, sélectionnez toutes les bonnes réponses puis validez. Pas de retour en arrière possible.</p>
+                <div class="btnrow">
+                    <button class="primary" id="startBtn">Commencer le QCM →</button>
+                </div>
+            </div>
+            <footer class="note">Conçu pour un entraînement intensif à la soutenance — 67 questions calées sur le projet GT2S et le rapport d'évaluation jury.</footer>
+        </section>
+
+        <section id="screenQuiz" class="hidden">
+            <div class="card">
+                <div class="qhead">
+                    <span class="chip" id="compChip">Thème</span>
+                    <span class="qnum" id="qNumLabel">Q1/67</span>
+                </div>
+                <p class="qtext" id="qText"></p>
+                <p class="qhint" id="qHint"></p>
+                <div id="optsWrap"></div>
+                <div class="explain" id="explainBox"></div>
+                <div class="btnrow">
+                    <button class="primary hidden" id="validateBtn" disabled>Valider ma réponse</button>
+                    <button class="primary" id="nextBtn" disabled>Question suivante →</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="screenResults" class="hidden">
+            <p class="eyebrow">Résultat</p>
+            <h1 id="resultsTitle">Bilan de votre préparation</h1>
+            <div class="card">
+                <div class="scorewrap">
+                    <div class="scoregauge">
+                        <svg width="128" height="128" viewBox="0 0 128 128">
+                            <circle cx="64" cy="64" r="54" fill="none" stroke="var(--surface-2)" stroke-width="12"/>
+                            <circle id="gaugeCircle" cx="64" cy="64" r="54" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="339" stroke-dashoffset="339"/>
+                        </svg>
+                        <div class="num"><span class="val" id="scoreVal">0</span><span class="max">/ 67</span></div>
+                    </div>
+                    <div>
+                        <span class="level-badge" id="levelBadge">—</span>
+                        <p id="levelDesc" style="margin:0; max-width:420px;"></p>
+                    </div>
+                </div>
+                <h2>Score par thème</h2>
+                <div id="compBars"></div>
+                <div class="col2">
+                    <div class="verdict-box good">
+                        <div class="vt">Points forts</div>
+                        <ul id="strengthsList"></ul>
+                    </div>
+                    <div class="verdict-box bad">
+                        <div class="vt">Points à consolider</div>
+                        <ul id="weaknessesList"></ul>
+                    </div>
+                </div>
+            </div>
+            <h2 style="margin-top:30px;">Corrigé détaillé</h2>
+            <div class="reviewfilters" id="reviewFilters">
+                <button class="filterbtn active" data-f="all">Toutes (67)</button>
+                <button class="filterbtn" data-f="wrong">Erreurs</button>
+                <button class="filterbtn" data-f="Réseau">Réseau</button>
+                <button class="filterbtn" data-f="Sécurité">Sécurité</button>
+                <button class="filterbtn" data-f="Services">Services</button>
+                <button class="filterbtn" data-f="Exploitation">Exploitation</button>
+                <button class="filterbtn" data-f="Conception">Conception</button>
+                <button class="filterbtn" data-f="Gestion">Gestion de projet</button>
+            </div>
+            <div id="reviewList"></div>
+            <div class="btnrow">
+                <button class="ghost" id="restartBtn">Recommencer un passage</button>
+            </div>
+            <footer class="note">Entraînement local — aucune donnée n'est envoyée.</footer>
+        </section>
+    </div>
+
+    <script>
+        // === DONNÉES DU QCM — 67 QUESTIONS (50 originales + 17 soutenance avancée) ===
+        const QUESTIONS = [
+            // --- QUESTIONS ORIGINALES 1 à 50 (conservées) ---
+            { comp: "Réseau", q: "Dans le projet GT2S, le plan d'adressage est structuré en 172.16.0.0/20. Combien d'adresses IP totales ce bloc contient-il ?", opts: ["1024", "2048", "4096", "8192"], correct: 2, exp: "Un préfixe /20 correspond à 2^(32-20) = 2^12 = 4096 adresses. Ce bloc permet de découper de nombreux sous-réseaux pour les VLAN de l'entreprise.", srcLabel: "Plan d'adressage — 172.16.0.0/20" },
+            { comp: "Réseau", q: "Quelle est la plage d'adresses utilisables du sous-réseau 172.16.0.0/24 ?", opts: ["172.16.0.0 à 172.16.0.255", "172.16.0.1 à 172.16.0.254", "172.16.0.0 à 172.16.0.254", "172.16.0.1 à 172.16.0.255"], correct: 1, exp: "Pour un /24, l'adresse réseau est 172.16.0.0, le broadcast 172.16.0.255. Les adresses utilisables vont donc de .1 à .254.", srcLabel: "Sous-réseau /24" },
+            { comp: "Réseau", q: "Le projet utilise HSRP pour la redondance des passerelles VLAN. Que signifie HSRP ?", opts: ["High-Speed Routing Protocol", "Hot Standby Router Protocol", "High Availability Service Redundancy Protocol", "Hierarchical Static Route Protocol"], correct: 1, exp: "HSRP (Hot Standby Router Protocol) est un protocole Cisco de premier saut qui permet à plusieurs routeurs de partager une adresse IP virtuelle pour assurer la continuité de la passerelle.", srcLabel: "HSRP — protocole de redondance" },
+            { comp: "Réseau", q: "Dans le projet, les commutateurs de distribution utilisent HSRP. Quelle est l'adresse virtuelle utilisée par les clients comme passerelle ?", opts: ["L'adresse IP physique de CORE-A", "L'adresse IP physique de CORE-B", "Une adresse IP virtuelle partagée par les deux routeurs", "L'adresse IP du serveur DHCP"], correct: 2, exp: "HSRP permet de créer une adresse IP virtuelle (par ex. 172.16.20.1) qui est reconnue comme passerelle par les clients. Un des routeurs actifs répond à cette adresse.", srcLabel: "HSRP — adresse virtuelle" },
+            { comp: "Réseau", q: "Le projet mentionne l'utilisation de trunks 802.1Q. À quelle couche du modèle OSI se situent les décisions d'étiquetage VLAN ?", opts: ["Couche 1 — Physique", "Couche 2 — Liaison de données", "Couche 3 — Réseau", "Couche 4 — Transport"], correct: 1, exp: "L'étiquetage VLAN (802.1Q) s'opère au niveau de la trame Ethernet, à la couche 2 du modèle OSI. C'est une fonction de la couche liaison de données.", srcLabel: "802.1Q — couche OSI" },
+            { comp: "Réseau", q: "Le projet utilise EtherChannel pour agréger des liens entre les commutateurs. Quel protocole standard permet cette agrégation ?", opts: ["STP", "LACP", "VTP", "CDP"], correct: 1, exp: "LACP (Link Aggregation Control Protocol, IEEE 802.1AX) est le protocole standard qui négocie automatiquement l'agrégation de liens entre équipements.", srcLabel: "EtherChannel — LACP" },
+            { comp: "Réseau", q: "Un trunk en mode 'desirable' avec DTP est actif sur un port du commutateur. Quel risque cela peut-il poser en production ?", opts: ["Aucun risque, DTP sécurise automatiquement le trunk", "Un risque de négociation de trunk non souhaitée", "Un risque de perte de configuration VLAN", "Un risque de surcharge CPU"], correct: 1, exp: "DTP (Dynamic Trunking Protocol) peut négocier un trunk avec un équipement qui le demande. En production, il est recommandé de fixer manuellement le mode.", srcLabel: "DTP — risques" },
+            { comp: "Réseau", q: "Le projet prévoit des ACL inter-VLAN. Quelle est la différence fondamentale entre une ACL standard et une ACL étendue ?", opts: ["L'ACL standard filtre sur le port source, l'étendue sur le port destination", "L'ACL standard filtre sur l'adresse source, l'étendue sur source, destination, protocole et ports", "L'ACL standard est numérique, l'étendue est nommée", "L'ACL standard s'applique en entrée, l'étendue en sortie"], correct: 1, exp: "Une ACL standard ne filtre que sur l'adresse IP source, tandis qu'une ACL étendue permet de filtrer sur la source, la destination, le protocole et les ports.", srcLabel: "ACL standard vs étendue" },
+            { comp: "Réseau", q: "Dans le contexte du routage inter-VLAN, quel est le rôle d'une SVI (Switch Virtual Interface) ?", opts: ["Permettre l'accès à la console du switch via SSH", "Créer une interface virtuelle de couche 3 associée à un VLAN", "Interconnecter physiquement deux commutateurs", "Configurer un port en mode access"], correct: 1, exp: "Une SVI est une interface virtuelle de couche 3 sur un commutateur, associée à un VLAN. Elle sert de passerelle pour les hôtes de ce VLAN.", srcLabel: "SVI — Switch Virtual Interface" },
+            { comp: "Réseau", q: "Le projet utilise des VLAN de formation isolés. Quelle est la meilleure pratique pour empêcher un stagiaire de passer d'un VLAN à un autre ?", opts: ["Mettre tous les stagiaires dans un même VLAN /23", "Désactiver le routage inter-VLAN sur le cœur", "Configurer des ACL ou des règles de pare-feu pour bloquer les flux non nécessaires", "Utiliser un routeur Wi-Fi dédié par stagiaire"], correct: 2, exp: "L'isolation entre VLAN de formation se fait en contrôlant les flux inter-VLAN au niveau du routeur/pare-feu.", srcLabel: "Isolation VLAN — ACL/pare-feu" },
+            { comp: "Sécurité", q: "Le projet déploie une paire de pare-feu pfSense en haute disponibilité. Quel protocole pfSense utilise-t-il pour la bascule automatique ?", opts: ["VRRP", "HSRP", "CARP", "GLBP"], correct: 2, exp: "pfSense utilise CARP (Common Address Redundancy Protocol) pour la haute disponibilité.", srcLabel: "pfSense HA — CARP" },
+            { comp: "Sécurité", q: "Dans la configuration multi-WAN de pfSense, quel type de bascule est mis en place entre les accès Orange et Free ?", opts: ["Bascule active/active avec équilibrage de charge", "Bascule active/passive avec monitorage des passerelles", "Bascule manuelle par l'administrateur", "Bascule uniquement en cas de perte de la liaison physique"], correct: 1, exp: "pfSense utilise des groupes de passerelles pour monitorer l'état de chaque lien. La bascule s'effectue automatiquement vers l'accès secondaire si le lien principal est défaillant.", srcLabel: "pfSense multi-WAN" },
+            { comp: "Sécurité", q: "Le projet place les services exposés (DMZ) dans un VLAN dédié (VLAN 140). Pourquoi une DMZ est-elle une bonne pratique de sécurité ?", opts: ["Elle permet d'économiser des adresses IP", "Elle permet d'isoler les services exposés du réseau interne, limitant l'impact en cas de compromission", "Elle simplifie la configuration NAT", "Elle permet d'utiliser des mots de passe plus faibles"], correct: 1, exp: "La DMZ isole les services exposés à Internet du réseau interne. Si un service est compromis, l'attaquant ne peut pas accéder directement au réseau interne.", srcLabel: "DMZ — isolation" },
+            { comp: "Sécurité", q: "Quel service d'authentification centralisée est recommandé pour un Wi-Fi d'entreprise sécurisé (WPA3-Enterprise) ?", opts: ["RADIUS", "LDAP", "Active Directory", "NTP"], correct: 0, exp: "WPA3-Enterprise s'appuie sur 802.1X et un serveur RADIUS pour authentifier individuellement chaque utilisateur.", srcLabel: "Wi-Fi entreprise — RADIUS" },
+            { comp: "Sécurité", q: "Le projet utilise GLPI comme outil d'inventaire. Quelle est la principale vulnérabilité d'un inventaire non à jour en matière de sécurité ?", opts: ["Les utilisateurs ont des mots de passe trop simples", "Les équipements non inventoriés peuvent ne pas être supervisés ni mis à jour, créant des angles morts", "Le réseau devient plus lent", "La facturation est plus complexe"], correct: 1, exp: "Un inventaire incomplet empêche une bonne visibilité sur le parc. Des équipements non répertoriés peuvent manquer de correctifs de sécurité.", srcLabel: "GLPI — inventaire et sécurité" },
+            { comp: "Sécurité", q: "Wazuh est déployé comme solution de supervision de sécurité. Quel est l'agent déployé sur les serveurs Linux ?", opts: ["Syslog-ng", "Osquery", "Wazuh agent", "Snort"], correct: 2, exp: "Wazuh fonctionne avec un agent spécifique (wazuh-agent) qui collecte les journaux, les données d'intégrité et les événements système.", srcLabel: "Wazuh — agent" },
+            { comp: "Sécurité", q: "Le contrôleur Ansible est durci avec Lynis. Quel type d'outil est Lynis ?", opts: ["Un pare-feu applicatif", "Un scanner de vulnérabilités et de conformité pour les systèmes Unix/Linux", "Un outil de monitoring réseau", "Un générateur de rapports de sauvegarde"], correct: 1, exp: "Lynis est un outil de durcissement et d'audit de sécurité pour les systèmes Unix/Linux.", srcLabel: "Lynis — audit de sécurité" },
+            { comp: "Sécurité", q: "Le projet mentionne DHCP Snooping sur les commutateurs. Quels bénéfices de sécurité apporte-t-il ?", opts: ["Il prévient les attaques DHCP starvation et DHCP spoofing", "Il accélère l'attribution des adresses IP", "Il chiffre les échanges DHCP", "Il désactive le VLAN natif"], correct: 0, exp: "DHCP Snooping filtre les messages DHCP entrants sur les ports non fiables, bloquant les serveurs DHCP non autorisés.", srcLabel: "DHCP Snooping — sécurité" },
+            { comp: "Sécurité", q: "Le contrôleur Ansible a été durci. Quelle pratique est recommandée pour les comptes administrateurs sur un serveur Linux ?", opts: ["Utiliser un compte root avec un mot de passe fort et ne jamais utiliser sudo", "Utiliser un compte dédié avec sudo et désactiver la connexion root directe", "Partager un compte commun entre tous les administrateurs", "Utiliser un compte sans mot de passe"], correct: 1, exp: "Il est recommandé de désactiver la connexion directe root et d'utiliser un compte utilisateur avec sudo pour tracer les actions.", srcLabel: "Durcissement Linux — sudo" },
+            { comp: "Sécurité", q: "Pourquoi l'utilisation de SNMPv3 est-elle préconisée dans le projet par rapport à SNMPv2c ?", opts: ["SNMPv3 est plus rapide", "SNMPv3 offre l'authentification et le chiffrement (privacy)", "SNMPv3 est moins gourmand en CPU", "SNMPv3 n'utilise pas de communautés"], correct: 1, exp: "SNMPv3 apporte l'authentification et le chiffrement des échanges, là où SNMPv2c transmet les communautés en clair.", srcLabel: "SNMPv3 — sécurité" },
+            { comp: "Services", q: "Le projet utilise Active Directory comme annuaire. Quel protocole est principalement utilisé pour les requêtes d'authentification ?", opts: ["LDAP", "RADIUS", "Kerberos", "NTP"], correct: 2, exp: "Active Directory utilise Kerberos comme protocole d'authentification principal, et LDAP pour les requêtes d'annuaire.", srcLabel: "AD — Kerberos" },
+            { comp: "Services", q: "Le projet déploie deux contrôleurs de domaine. Quel est l'intérêt principal de cette redondance ?", opts: ["Partage de charge sur les requêtes DNS", "Continuité de service en cas de panne d'un contrôleur", "Réduction de la bande passante", "Sauvegarde automatique des GPO"], correct: 1, exp: "Deux contrôleurs de domaine assurent la haute disponibilité du service d'annuaire.", srcLabel: "AD — redondance" },
+            { comp: "Services", q: "Le projet utilise DHCP avec failover. Dans quelle plage d'adresses se situent les adresses IP des serveurs DHCP ?", opts: ["Sur un VLAN dédié à l'infrastructure (par exemple VLAN 110-118)", "Sur le même VLAN que les utilisateurs", "Dans la DMZ", "Sur un VLAN de management dédié"], correct: 0, exp: "Les serveurs DHCP sont des services d'infrastructure. Dans le projet, ils sont positionnés sur le VLAN des services techniques.", srcLabel: "DHCP — VLAN d'infrastructure" },
+            { comp: "Services", q: "Dans le projet, les SVI des commutateurs sont configurées avec la commande 'ip helper-address'. Que permet cette commande ?", opts: ["Elle attribue une adresse IP fixe au client", "Elle redirige les requêtes DHCP broadcast vers un serveur DHCP spécifique", "Elle active le routage inter-VLAN", "Elle désactive le Spanning Tree sur le VLAN"], correct: 1, exp: "La commande 'ip helper-address' transforme les requêtes DHCP broadcast en unicast vers le serveur DHCP configuré.", srcLabel: "ip helper-address — DHCP relay" },
+            { comp: "Services", q: "Quel service applicatif est utilisé dans le projet comme portail d'administration centralisé pour les connexions RDP/SSH ?", opts: ["RDP Gateway", "Guacamole", "Ansible Tower", "TeamViewer"], correct: 1, exp: "Guacamole est un portail HTML5 qui permet d'accéder à des sessions RDP, SSH et VNC via un navigateur.", srcLabel: "Guacamole — portail d'administration" },
+            { comp: "Services", q: "Le projet met en place un reverse proxy. Quelle est la fonction principale d'un reverse proxy dans ce contexte ?", opts: ["Accélérer les téléchargements", "Cacher les serveurs internes et répartir la charge", "Déchiffrer les paquets SSL", "Faire de la traduction d'adresses"], correct: 1, exp: "Un reverse proxy agit comme un intermédiaire entre les clients externes et les serveurs internes, masquant la structure interne.", srcLabel: "Reverse proxy — fonction" },
+            { comp: "Services", q: "Moodle est hébergé dans le projet. Quel type de service représente-t-il ?", opts: ["Un service de supervision", "Une plateforme de formation ouverte (LMS)", "Un outil d'inventaire", "Un portail d'administration"], correct: 1, exp: "Moodle est un LMS (Learning Management System) utilisé pour la formation, les cours en ligne et la gestion des stagiaires.", srcLabel: "Moodle — LMS" },
+            { comp: "Services", q: "GLPI est déployé dans le projet. Quelle est la particularité de la synchronisation entre GLPI local et GLPI cloud ?", opts: ["La synchronisation est bidirectionnelle et automatique", "La synchronisation s'effectue uniquement du local vers le cloud pour éviter les doublons", "La synchronisation se fait du cloud vers le local uniquement", "Il n'y a pas de synchronisation"], correct: 1, exp: "La synchronisation s'effectue du local (source de référence) vers le cloud, afin d'éviter l'écriture inverse et les doublons.", srcLabel: "GLPI — synchronisation maîtrisée" },
+            { comp: "Services", q: "Quel protocole de messagerie est utilisé par un serveur de notification (type mail) dans un contexte d'infrastructure ?", opts: ["SMTP", "HTTP", "SNMP", "NTP"], correct: 0, exp: "SMTP (Simple Mail Transfer Protocol) est le protocole standard pour l'envoi de courriels.", srcLabel: "SMTP — notifications" },
+            { comp: "Services", q: "Le projet utilise Veeam Backup & Replication. Quelle est la principale limite de la version Community Edition utilisée ?", opts: ["Elle ne supporte pas les sauvegardes des bases de données", "Elle limite le nombre d'instances protégées (hosts/VMs)", "Elle ne fonctionne qu'avec du stockage cloud", "Elle n'inclut pas la restauration de fichiers"], correct: 1, exp: "Veeam Community Edition est limitée à 10 instances pour la protection. Le projet a dû prioriser les VMs critiques.", srcLabel: "Veeam — Community Edition" },
+            { comp: "Exploitation", q: "Le projet supervise l'infrastructure avec Wazuh. Quel type d'événements Wazuh peut-il remonter depuis un serveur Linux ?", opts: ["Uniquement les logs d'authentification", "Les logs système, les modifications de fichiers et les alertes de sécurité", "Uniquement les alertes de pare-feu", "Les logs de performance CPU"], correct: 1, exp: "Wazuh collecte une large gamme d'événements : logs système, intégrité des fichiers, détection de rootkits, etc.", srcLabel: "Wazuh — collecte" },
+            { comp: "Exploitation", q: "Dans le projet, les équipements réseau sont supervisés. Quel protocole est généralement utilisé pour collecter des informations de supervision ?", opts: ["SNMP", "SSH", "HTTP", "ICMP"], correct: 0, exp: "SNMP est le protocole standard pour la supervision des équipements réseau.", srcLabel: "Supervision — SNMP" },
+            { comp: "Exploitation", q: "Dans la stratégie de sauvegarde Veeam, quel est l'objectif d'un test de restauration complet ?", opts: ["Vérifier que le job de sauvegarde s'est exécuté correctement", "Démontrer que les données peuvent être restaurées et que le service fonctionne", "Libérer de l'espace disque sur le stockage", "Générer un rapport de performance"], correct: 1, exp: "Un test de restauration complet valide que les données sauvegardées sont restaurables et que le service est fonctionnel après restauration.", srcLabel: "Sauvegarde — test de restauration" },
+            { comp: "Exploitation", q: "Le projet utilise Ansible pour l'automatisation. Quelle est la particularité d'Ansible par rapport à un script shell ?", opts: ["Ansible est plus rapide que le shell", "Ansible est déclaratif et agentless, il décrit l'état désiré", "Ansible utilise des agents pour communiquer", "Ansible est un langage de programmation généraliste"], correct: 1, exp: "Ansible est un outil d'automatisation déclaratif : on décrit l'état final souhaité (via des playbooks YAML).", srcLabel: "Ansible — agentless" },
+            { comp: "Exploitation", q: "Le projet prévoit une plateforme pédagogique EVE-NG pour 12 stagiaires. Quel est le principal goulot d'étranglement potentiel de cette conception ?", opts: ["Le nombre de ports réseau disponibles", "Les ressources CPU/RAM et le stockage sur les hôtes ESXi", "La licence Windows Server", "La bande passante Wi-Fi"], correct: 1, exp: "12 instances EVE-NG consomment des ressources importantes (CPU, RAM, stockage). Sans planification de capacité, l'infrastructure ESXi peut saturer.", srcLabel: "EVE-NG — planification de capacité" },
+            { comp: "Exploitation", q: "Dans une procédure de traitement d'incident, quelle est la première étape après le signalement ?", opts: ["Appliquer un correctif", "Qualifier le symptôme et collecter les faits", "Clôturer le ticket", "Contacter le fournisseur"], correct: 1, exp: "La procédure structurée commence par la qualification du symptôme et la collecte des faits avant toute action corrective.", srcLabel: "ITSM — incident" },
+            { comp: "Exploitation", q: "Le projet mentionne des 'fenêtres de maintenance'. Quel est leur objectif principal ?", opts: ["Réduire le nombre de sauvegardes", "Planifier les interventions à un moment maîtrisé et limiter l'impact utilisateur", "Désactiver la supervision", "Changer les mots de passe"], correct: 1, exp: "Une fenêtre de maintenance est une période planifiée pour effectuer des opérations avec un impact minimum sur les utilisateurs.", srcLabel: "Fenêtre de maintenance" },
+            { comp: "Exploitation", q: "Quelle est la principale raison d'utiliser un nommage cohérent des équipements et des VLAN dans le projet ?", opts: ["Simplifier la configuration DNS", "Faciliter l'exploitation, la documentation et le diagnostic", "Rendre le réseau plus rapide", "Satisfaire une norme ISO"], correct: 1, exp: "Un nommage cohérent facilite la documentation, l'exploitation quotidienne et le diagnostic rapide des incidents.", srcLabel: "Nommage — exploitabilité" },
+            { comp: "Exploitation", q: "Le projet utilise un serveur de stockage ZFS pour les machines virtuelles. Quelle est une propriété clé de ZFS ?", opts: ["Il ne fonctionne qu'en RAID 0", "Il offre l'intégrité des données via des checksums et des snapshots", "Il ne nécessite pas de sauvegarde", "Il est plus lent que NTFS"], correct: 1, exp: "ZFS est connu pour son système de checksums qui vérifie l'intégrité des données, sa gestion de snapshots et de clones.", srcLabel: "ZFS — intégrité des données" },
+            { comp: "Exploitation", q: "Dans le projet, les ports de commutateur non utilisés sont placés dans un VLAN de parking. Pourquoi ?", opts: ["Pour économiser de l'énergie", "Pour éviter qu'un utilisateur non autorisé ne se branche sur un VLAN actif", "Pour améliorer la vitesse du réseau", "Pour simplifier le câblage"], correct: 1, exp: "Placer les ports inutilisés dans un VLAN de parking empêche un utilisateur non autorisé de se connecter à un VLAN actif.", srcLabel: "VLAN de parking — sécurité" },
+            { comp: "Réseau", type: "multi", q: "Dans le projet, la segmentation réseau est réalisée via des VLAN. Quels sont les bénéfices d'une segmentation réseau ?", opts: ["Réduction des domaines de broadcast", "Isolation des trafics pour la sécurité", "Simplification de l'administration des adresses IP", "Amélioration des performances globales", "Diminution de la latence sur tous les flux"], correct: [0, 1, 2, 3], exp: "La segmentation apporte des bénéfices majeurs : réduction des broadcast, isolation sécuritaire, meilleure organisation des adresses IP, et performance.", srcLabel: "VLAN — bénéfices" },
+            { comp: "Sécurité", type: "multi", q: "Le projet met en place une DMZ pour les services exposés. Quelles sont les règles de filtrage généralement appliquées entre la DMZ et le réseau interne ?", opts: ["Autoriser tous les flux sortants de la DMZ vers l'interne", "N'autoriser que les flux nécessaires depuis l'interne vers la DMZ", "Bloquer tous les flux initiés depuis la DMZ vers l'interne, sauf exception", "Utiliser des règles stateful pour le trafic de retour", "Autoriser le ping de la DMZ vers les serveurs internes"], correct: [1, 2, 3], exp: "La DMZ est isolée : les connexions sont généralement autorisées depuis l'interne vers la DMZ, mais bloquées depuis la DMZ vers l'interne.", srcLabel: "DMZ — filtrage" },
+            { comp: "Services", type: "multi", q: "Le projet utilise Active Directory, DNS et DHCP. Comment ces trois services interagissent-ils ?", opts: ["AD enregistre dynamiquement les clients dans DNS", "DHCP peut mettre à jour DNS pour les clients", "DNS résout les noms des contrôleurs de domaine", "DHCP attribue les adresses IP aux clients", "Les GPO d'AD ne sont pas liées à DHCP"], correct: [0, 1, 2, 3], exp: "AD, DNS et DHCP sont étroitement liés : DHCP peut mettre à jour DNS (DDNS), AD s'appuie sur DNS, et DHCP fournit l'adressage IP.", srcLabel: "AD/DNS/DHCP — interaction" },
+            { comp: "Sécurité", type: "multi", q: "Quelles mesures le projet a-t-il mises en œuvre pour sécuriser l'accès à l'infrastructure ?", opts: ["Centralisation des accès via Guacamole", "Authentification unique via Active Directory", "Utilisation d'un VPN pour l'accès distant", "Portail d'administration avec MFA (non mentionné)", "Utilisation de mots de passe partagés"], correct: [0, 1, 2], exp: "Le projet centralise les accès via Guacamole, utilise AD pour l'authentification, et prévoit un accès distant maîtrisé.", srcLabel: "Accès — sécurisation" },
+            { comp: "Exploitation", type: "multi", q: "Une panne est déclarée sur un serveur Web exposé. Quelles vérifications diagnostiques doivent être effectuées en priorité ?", opts: ["État du service web (Apache/nginx) via systemctl", "Connectivité réseau vers le serveur (ping, port 443)", "Journaux du serveur web et du pare-feu", "Espace disque et charge CPU du serveur", "Vérifier que le certificat SSL n'a pas expiré", "Redémarrer le serveur immédiatement"], correct: [0, 1, 2, 3, 4], exp: "Le diagnostic doit partir du plus proche (service local) vers le plus éloigné (réseau, pare-feu, charge), en consultant les logs.", srcLabel: "Diagnostic — panne Web" },
+            { comp: "Sécurité", type: "multi", q: "Le contrôleur Ansible a été durci avec Lynis. Parmi les recommandations suivantes, lesquelles Lynis pourrait-il suggérer ?", opts: ["Désactiver les services inutiles (ex: telnet, rsh)", "Configurer les permissions strictes sur /etc/passwd", "Vérifier l'absence de mots de passe vides", "Mettre en place une politique de rotation des logs", "Autoriser la connexion root via SSH"], correct: [0, 1, 2, 3], exp: "Lynis recommande de désactiver les services inutiles, de vérifier les permissions, l'absence de mots de passe vides, et la rotation des logs.", srcLabel: "Lynis — recommandations" },
+            { comp: "Réseau", type: "multi", q: "Vous suspectez une boucle de niveau 2 sur le réseau. Quels sont les symptômes et les actions appropriées ?", opts: ["Les voyants des commutateurs clignotent rapidement", "La latence augmente considérablement", "Vérifier les compteurs d'interface pour des trames broadcast excessives", "Vérifier l'état STP sur les ports", "Isoler le lien suspect en le débranchant", "Désactiver STP pour accélérer la résolution"], correct: [0, 1, 2, 3, 4], exp: "Une boucle se manifeste par une tempête de broadcast, des leds clignotantes, une latence élevée. On vérifie les compteurs, l'état STP, et on isole le lien suspect.", srcLabel: "Boucle L2 — diagnostic" },
+            { comp: "Services", type: "multi", q: "Veeam Backup est utilisé pour la sauvegarde des VMs. Quels éléments doivent être pris en compte pour garantir une restauration rapide ?", opts: ["La politique de rétention des sauvegardes", "La disponibilité du stockage de sauvegarde (repository)", "L'état du serveur Veeam", "La bande passante réseau vers le repository", "Le nombre d'instances disponibles dans la licence Community", "La présence d'un plan de restauration testé"], correct: [0, 1, 2, 3, 4, 5], exp: "Tous ces éléments sont cruciaux pour une restauration rapide : rétention, disponibilité du stockage, santé du serveur, bande passante, limitations de licence, et plan de restauration validé.", srcLabel: "Veeam — restauration" },
+            { comp: "Sécurité", type: "multi", q: "Le projet utilise pfSense avec multi-WAN. Quelles sont les fonctions possibles d'un groupe de passerelles dans pfSense ?", opts: ["Surveiller l'état des liens WAN via des probes", "Basculer automatiquement sur le lien secondaire en cas de défaillance", "Répartir le trafic en mode load balancing", "Définir un coût métrique pour le routage", "Bloquer le trafic sortant en cas de perte de lien"], correct: [0, 1, 2, 3], exp: "pfSense utilise les groupes de passerelles pour monitorer l'état des liens, basculer, faire de l'équilibrage de charge, et définir des métriques.", srcLabel: "pfSense — groupes de passerelles" },
+            { comp: "Exploitation", type: "multi", q: "Le projet inclut une plateforme pédagogique EVE-NG déployée via Ansible. Quels bénéfices apporte l'automatisation via Ansible ?", opts: ["Reproductibilité de l'environnement", "Rapidité de déploiement (ex: 12 instances)", "Traçabilité des configurations (playbooks versionnés)", "Réduction des erreurs manuelles", "Isolation réseau des instances par stagiaire", "Gestion des mots de passe de façon centralisée"], correct: [0, 1, 2, 3, 4, 5], exp: "Ansible apporte tous ces bénéfices : reproductibilité, déploiement rapide, traçabilité, réduction des erreurs, isolation réseau, et gestion centralisée des secrets.", srcLabel: "Ansible — bénéfices" },
+
+            // === NOUVELLES QUESTIONS DE SOUTENANCE AVANCÉE (51 à 67) ===
+
+            // QUESTION 51 — HSRP v1 vs v2
+            { comp: "Réseau", q: "HSRP est configuré sur CORE-A et CORE-B pour la redondance des passerelles VLAN. Quelle est la différence majeure entre HSRP v1 et HSRP v2 ?", opts: ["HSRP v2 supporte plus de groupes (4096 vs 255) et utilise une adresse MAC différente (0000.0C9F.Fxxx vs 0000.0C07.ACxx)", "HSRP v1 supporte IPv6 alors que HSRP v2 ne le supporte pas", "HSRP v2 utilise un mécanisme d'élection différent basé sur le plus grand nombre de ports", "HSRP v1 et v2 sont strictement identiques"], correct: 0, exp: "HSRP v2 apporte deux améliorations majeures : le nombre de groupes passe de 255 à 4096, et l'adresse MAC virtuelle devient 0000.0C9F.Fxxx (contre 0000.0C07.ACxx en v1). HSRP v2 supporte également IPv6 et offre une meilleure interopérabilité. Le choix de la version dépend de la compatibilité des équipements.", srcLabel: "HSRP v1 vs v2 — Chapitre 6.2" },
+
+            // QUESTION 52 — Règle de filtrage Direction → DMZ
+            { comp: "Sécurité", type: "multi", q: "Vous devez configurer une règle de filtrage entre le VLAN 20 (Direction) et le VLAN 140 (DMZ) qui héberge un serveur web interne. Quels ports doivent être ouverts et pourquoi ?", opts: ["Port 80 (HTTP) pour l'accès au serveur web depuis la Direction", "Port 443 (HTTPS) pour l'accès sécurisé au serveur web", "Tous les ports entre VLAN 20 et DMZ pour simplifier l'accès", "Port 22 (SSH) pour l'administration du serveur web par les admins", "Port 3389 (RDP) pour permettre l'accès au bureau du serveur web", "Aucune règle : la DMZ doit être bloquée depuis l'interne"], correct: [0, 1, 3], exp: "Les règles doivent suivre le principe de moindre privilège : Port 80/443 pour l'accès au service web, Port 22 (SSH) pour l'administration par les personnes habilitées. Les ports RDP ne doivent pas être ouverts directement — l'accès doit passer par Guacamole. Autoriser tous les ports contredit le principe de moindre privilège.", srcLabel: "Matrice de flux — Chapitre 13" },
+
+            // QUESTION 53 — Priorisation des sauvegardes Veeam
+            { comp: "Services", type: "multi", q: "Veeam Community Edition limite le nombre d'instances protégées. Quels critères avez-vous utilisés pour prioriser les machines virtuelles à sauvegarder ?", opts: ["La criticité métier du service hébergé par la VM", "La fréquence de changement des données sur la VM", "L'impact en cas de perte de la VM sur l'activité", "La taille de la VM (priorité aux plus petites pour économiser le stockage)", "La présence d'une sauvegarde alternative (ex: base de données répliquée)", "La date de création de la VM (les plus récentes d'abord)"], correct: [0, 1, 2, 4], exp: "La priorisation repose sur : la criticité métier (quel service est impacté ?), la fréquence de changement (données dynamiques vs statiques), l'impact sur l'activité (combien d'utilisateurs dépendent du service ?), et la présence d'une sauvegarde alternative (réplication, base de données). La taille ou la date de création ne sont pas des critères pertinents de priorisation.", srcLabel: "Veeam — priorisation — Chapitre 6.9" },
+
+            // QUESTION 54 — Snapshots ZFS
+            { comp: "Exploitation", type: "multi", q: "ZFS est utilisé pour le stockage des machines virtuelles. Avez-vous mis en place des snapshots et quelle est la politique de rétention ?", opts: ["Oui, des snapshots réguliers sont pris pour permettre un retour rapide en cas de corruption", "Les snapshots sont conservés selon une politique de rétention définie (ex: 7 jours, 4 semaines)", "Les snapshots ZFS remplacent complètement la sauvegarde Veeam", "Les snapshots ne sont pas utilisés car ZFS n'en supporte pas", "Les snapshots sont pris manuellement avant chaque mise à jour majeure", "La politique de rétention est de 30 jours maximum"], correct: [0, 1, 4, 5], exp: "Les snapshots ZFS permettent un retour rapide en cas de corruption ou de mise à jour problématique. Une politique de rétention (ex: 7 snapshots quotidiens, 4 hebdomadaires) évite la saturation du stockage. Il est essentiel de rappeler que les snapshots ne remplacent PAS une sauvegarde complète (Veeam) — ils sont complémentaires.", srcLabel: "ZFS — snapshots — Chapitre 12.5" },
+
+            // QUESTION 55 — Alertes Wazuh
+            { comp: "Sécurité", type: "multi", q: "Wazuh collecte des événements pour la supervision de sécurité. Avez-vous configuré des alertes spécifiques pour GT2S ? Donnez un exemple de règle de corrélation pertinente.", opts: ["Détection de plusieurs échecs d'authentification SSH successifs sur un serveur critique", "Détection de modifications non autorisées de fichiers système critiques (/etc/passwd, /etc/shadow)", "Alerte sur un pic inhabituel de trafic réseau sortant depuis un serveur", "Toutes les alertes Wazuh sont génériques et ne nécessitent pas de configuration spécifique", "Alerte sur la désactivation de l'agent Wazuh sur un serveur", "Alerte sur un changement de configuration du pare-feu pfSense"], correct: [0, 1, 2, 4, 5], exp: "Les règles de corrélation doivent être spécifiques au contexte GT2S : échecs SSH répétés (force brute), modifications de fichiers sensibles (intégrité), pic de trafic (exfiltration), désactivation d'agent (blindage), changement de configuration pare-feu (sécurité périmétrique). Les alertes génériques ne sont pas suffisantes — il faut les adapter.", srcLabel: "Wazuh — règles — Chapitre 6.8" },
+
+            // QUESTION 56 — Sécurisation Guacamole
+            { comp: "Sécurité", type: "multi", q: "Guacamole est utilisé comme portail d'administration centralisé. Guacamole est-il accessible depuis Internet et comment avez-vous protégé l'interface ?", opts: ["Non, Guacamole est accessible uniquement depuis le VLAN Management", "Oui, Guacamole est accessible depuis Internet via HTTPS avec un certificat valide", "Une authentification à deux facteurs (MFA) a été mise en place sur Guacamole", "L'accès Guacamole est protégé par une règle de pare-feu restrictive", "Guacamole n'est pas sécurisé car il s'agit d'un outil interne", "Un reverse proxy (Nginx) protège Guacamole et termine le SSL"], correct: [0, 2, 3, 5], exp: "Dans un contexte sécurisé, Guacamole doit être accessible uniquement depuis le VLAN Management (ou via VPN). L'authentification à deux facteurs est une bonne pratique pour un portail d'administration. Un reverse proxy peut terminer SSL et filtrer les requêtes. L'exposition directe sur Internet sans MFA n'est pas recommandée.", srcLabel: "Guacamole — sécurité — Chapitre 6.6" },
+
+            // QUESTION 57 — Ansible Vault / Secrets
+            { comp: "Exploitation", type: "multi", q: "Ansible est utilisé pour déployer la plateforme EVE-NG. Comment avez-vous géré les secrets (mots de passe, clés) dans Ansible ?", opts: ["Utilisation d'Ansible Vault pour chiffrer les fichiers contenant des secrets", "Les secrets sont stockés en clair dans les playbooks (simplification)", "Les secrets sont injectés via des variables d'environnement au moment de l'exécution", "Utilisation d'un gestionnaire de secrets externe (ex: HashiCorp Vault, Azure Key Vault)", "Les mots de passe sont partagés verbalement entre administrateurs", "Les secrets sont stockés dans un fichier .gitignore pour éviter leur versionnement"], correct: [0, 2, 3, 5], exp: "Ansible Vault est la solution native pour chiffrer les secrets dans les playbooks. On peut aussi utiliser des variables d'environnement ou un gestionnaire de secrets externe. Stocker les secrets en clair est une mauvaise pratique, et les partager verbalement ne permet pas de tracer les accès.", srcLabel: "Ansible — gestion des secrets — Chapitre 6.10" },
+
+            // QUESTION 58 — DHCP failover
+            { comp: "Services", q: "Le DHCP failover est configuré dans le projet. Quelle est la relation de failover choisie (load-balancing ou hot-standby) et pourquoi ?", opts: ["Load-balancing : les deux serveurs DHCP répondent simultanément et répartissent la charge", "Hot-standby : un serveur DHCP principal répond, l'autre reste en veille et prend le relais en cas de panne", "Les deux serveurs DHCP fonctionnent indépendamment sans relation de failover", "La relation de failover est configurée en mode 'split-scope' avec 50/50"], correct: 0, exp: "Dans le projet, DHCP failover est configuré en mode load-balancing avec répartition 50/50. Ce choix permet de répartir la charge entre les deux contrôleurs de domaine et d'optimiser les performances, tout en assurant la continuité. Le hot-standby est une alternative valable, mais le load-balancing offre une meilleure utilisation des ressources.", srcLabel: "DHCP failover — Chapitre 6.5" },
+
+            // QUESTION 59 — Plan de capacité (doublage stagiaires)
+            { comp: "Conception", type: "multi", q: "Si GT2S double le nombre de stagiaires (de 12 à 24), votre architecture tiendra-t-elle ? Quels seraient les goulots d'étranglement ?", opts: ["Les hôtes ESXi pourraient manquer de CPU/RAM pour héberger 24 instances EVE-NG", "Le stockage ZFS pourrait saturer en I/O avec 24 instances simultanées", "Le réseau (trunks, cœur) est dimensionné pour supporter la charge supplémentaire", "Le Wi-Fi stagiaires n'est pas dimensionné pour 24 utilisateurs simultanés", "Les licences Veeam Community ne couvrent pas l'augmentation du périmètre", "L'infrastructure est entièrement scalable sans limitation"], correct: [0, 1, 3, 4], exp: "Le passage de 12 à 24 stagiaires impacte plusieurs composants : CPU/RAM ESXi (chaque instance EVE-NG consomme des ressources), I/O du stockage ZFS (24 instances lisent/écrivent simultanément), Wi-Fi (solution actuelle non dimensionnée pour 24 utilisateurs), et licences (Veeam Community limitée). Le cœur réseau est le composant le mieux dimensionné pour supporter la charge.", srcLabel: "Plan de capacité — Chapitre 17" },
+
+            // QUESTION 60 — Licences communautaires
+            { comp: "Conception", type: "multi", q: "Le projet utilise des licences communautaires (Veeam, ESXi, etc.). Quelles sont les limites exactes et comment les avez-vous contournées ?", opts: ["Veeam Community limite à 10 instances protégées — priorisation sur les VMs critiques", "ESXi Free limite à 8 vCPU par VM — pas de contournement, les VMs sont dimensionnées en conséquence", "Veeam Community ne permet pas les sauvegardes applicatives — contournement par scripts pré/post", "ESXi Free n'a pas de vCenter — utilisation de vCenter en mode trial ou licence payante", "Les licences communautaires n'ont aucune limite fonctionnelle", "Les limites sont contournées par l'utilisation de scripts alternatifs"], correct: [0, 1, 2, 3, 5], exp: "Veeam Community est limitée à 10 instances ; ESXi Free limite à 8 vCPU par VM et n'inclut pas vCenter (solution avec vCenter en trial ou licence payante). Les contournements incluent la priorisation des VMs, le dimensionnement adapté, et les scripts pré/post sauvegarde. Les licences communautaires ont des limites fonctionnelles qu'il faut assumer et documenter.", srcLabel: "Licences communautaires — Chapitre 3.3" },
+
+            // QUESTION 61 — Criticité des composants
+            { comp: "Conception", q: "Quel est, selon vous, le composant le plus critique de l'infrastructure GT2S et pourquoi ?", opts: ["Les pare-feu pfSense : ils contrôlent tous les flux entrants et sortants", "Active Directory : l'authentification de tous les utilisateurs dépend de lui", "Le stockage ZFS : toutes les VMs dépendent de sa disponibilité", "Le cœur réseau (CORE-A/CORE-B) : il achemine tout le trafic inter-VLAN", "Veeam : sans sauvegarde, l'entreprise perd sa capacité de reprise", "Tous les composants sont critiques à parts égales"], correct: 3, exp: "Le cœur réseau (CORE-A/CORE-B) est le composant le plus critique car il achemine tout le trafic inter-VLAN. Une panne du cœur isole l'ensemble des VLAN, rendant les serveurs, les postes et les services inaccessibles. Même si d'autres composants sont essentiels, la panne du cœur est la plus impactante. L'infrastructure bénéficie de HSRP pour la redondance de ce composant.", srcLabel: "Criticité — Chapitre 6.2" },
+
+            // QUESTION 62 — Dimensionnement VLSM
+            { comp: "Conception", q: "Le plan VLSM utilise un /24 pour les salles de formation (VLAN 60 et 70). Est-ce que ce dimensionnement est suffisant si GT2S passe de 12 à 30 stagiaires ?", opts: ["Oui, un /24 offre 254 adresses utilisables, largement suffisant pour 30 stagiaires", "Non, un /24 est trop petit pour 30 stagiaires, il faudrait un /23", "Un /24 est suffisant en adresses IP, mais le vrai goulot est la bande passante ou les ressources", "La question ne se pose pas car GT2S ne prévoit pas d'augmenter le nombre de stagiaires"], correct: 2, exp: "Un /24 offre 254 adresses utilisables, ce qui est bien suffisant pour 30 stagiaires. Le vrai problème n'est pas l'adressage, mais les ressources : CPU/RAM sur les hôtes ESXi, I/O du stockage, et bande passante réseau. La question du dimensionnement IP est souvent moins critique que la planification de capacité des ressources.", srcLabel: "VLSM — dimensionnement — Annexe" },
+
+            // QUESTION 63 — Frein principal
+            { comp: "Gestion", q: "Quel a été le frein principal à l'avancement du projet GT2S ?", opts: ["Le manque de matériel disponible pour réaliser les tests", "La complexité de la configuration initiale et des dépendances entre lots", "Le manque de temps dû à la période de 4 mois", "Les difficultés de documentation et de traçabilité", "La réutilisation du matériel existant avec des versions incompatibles", "Tous les freins ont été maîtrisés, il n'y a pas eu de difficulté majeure"], correct: 4, exp: "Le frein principal a été la réutilisation du matériel existant avec des versions parfois incompatibles (ex: anciens commutateurs Cisco avec des fonctionnalités limitées). La contrainte de réutilisation a nécessité des adaptations et des contournements, ce qui a ralenti le déploiement. Les autres freins ont été gérés par la méthodologie de projet.", srcLabel: "Freins projet — Chapitre 3.3" },
+
+            // QUESTION 64 — Arbitrages avec le tuteur
+            { comp: "Gestion", type: "multi", q: "Comment avez-vous géré les arbitrages avec votre tuteur entre l'ambition technique et les contraintes de temps ?", opts: ["Priorisation des lots critiques et report des fonctionnalités non essentielles", "Validation régulière des choix techniques avec le tuteur pour éviter les dérives", "Utilisation de solutions plus simples mais fonctionnelles (ex: Wi-Fi routeur dédié)", "Maintien de toutes les fonctionnalités prévues quitte à dépasser le délai", "Documentation des arbitrages pour garder une trace des décisions", "Sollicitation du tuteur uniquement en fin de projet"], correct: [0, 1, 2, 4], exp: "Les arbitrages ont été gérés par : priorisation des lots (fondations avant services), validation régulière avec le tuteur (éviter les mauvaises surprises), choix de solutions pragmatiques (Wi-Fi isolé), et documentation des décisions. Le maintien de toutes les fonctionnalités au détriment du délai (option 3) n'est pas une bonne pratique de gestion de projet.", srcLabel: "Arbitrages — Chapitre 4" },
+
+            // QUESTION 65 — Ce que vous changeriez
+            { comp: "Gestion", type: "multi", q: "Si vous aviez à refaire le projet GT2S, que changeriez-vous ?", opts: ["J'aurais passé plus de temps sur l'audit initial pour mieux identifier les contraintes", "J'aurais automatisé davantage les tâches répétitives dès le début", "J'aurais documenté plus tôt les configurations et les preuves", "J'aurais choisi des solutions plus complexes pour plus de performance", "J'aurais réalisé les tests de charge avant la mise en production", "Je ne changerais rien, le projet s'est parfaitement déroulé"], correct: [0, 1, 2, 4], exp: "Les enseignements du projet suggèrent : un audit initial plus approfondi (identifier les incompatibilités), une automatisation plus précoce (éviter les tâches manuelles répétitives), une documentation en temps réel (plutôt qu'en fin de projet), et des tests de charge avant production (valider le dimensionnement). Les solutions trop complexes n'auraient pas été adaptées au contexte GT2S.", srcLabel: "Leçons apprises — Chapitre 10" },
+
+            // QUESTION 66 — Leçon principale
+            { comp: "Gestion", q: "Quelle est la principale leçon que vous tirez de ce projet GT2S ?", opts: ["L'importance de la conception et de la planification avant la mise en œuvre", "La maîtrise des technologies ne suffit pas : il faut aussi de la méthode et de la documentation", "La réutilisation du matériel existant est une contrainte majeure qu'il faut anticiper", "La sécurité doit être intégrée dès la conception, pas ajoutée en fin de projet", "Toutes ces leçons sont importantes et complémentaires", "La seule leçon est d'avoir réussi à finaliser le projet dans les délais"], correct: 4, exp: "La principale leçon est que le projet a permis de combiner conception, méthode, documentation, sécurité et gestion des contraintes. Tous ces aspects sont complémentaires et forment la base d'une infrastructure professionnelle. La finalisation dans les délais n'est qu'un aspect parmi d'autres.", srcLabel: "Leçon principale — Chapitre 10" },
+
+            // QUESTION 67 — Gestion des changements
+            { comp: "Gestion", type: "multi", q: "Le projet GT2S a impliqué des changements significatifs sur l'infrastructure. Comment avez-vous géré la communication et la validation des changements avec les utilisateurs ?", opts: ["Les fenêtres de maintenance ont été communiquées en amont aux utilisateurs", "Les changements ont été validés en recette avant d'être déployés en production", "Les utilisateurs ont été informés des impacts potentiels sur les services", "Les changements ont été effectués sans prévenir les utilisateurs pour éviter l'inquiétude", "Un plan de retour arrière (rollback) a été préparé pour chaque changement", "La documentation des changements a été mise à jour après chaque intervention"], correct: [0, 1, 2, 4, 5], exp: "La gestion des changements implique : communication des fenêtres de maintenance, validation en recette avant production, information des utilisateurs sur les impacts, préparation d'un plan de retour arrière, et mise à jour de la documentation. Effectuer des changements sans prévenir les utilisateurs est une mauvaise pratique qui nuit à la confiance.", srcLabel: "Gestion des changements — Chapitre 4.1" },
+        ];
+
+        // === LOGIQUE QCM (identique au modèle fourni) ===
+        function isCorrectAnswer(item, ans) {
+            if (item.type === "multi") {
+                if (!Array.isArray(ans) || ans.length === 0) return false;
+                return ans.slice().sort().join(",") === item.correct.slice().sort().join(",");
+            }
+            return ans === item.correct;
+        }
+
+        let current = 0;
+        let answers = new Array(QUESTIONS.length).fill(null);
+        let locked = false;
+        let multiSelected = new Set();
+
+        const screenIntro = document.getElementById("screenIntro");
+        const screenQuiz = document.getElementById("screenQuiz");
+        const screenResults = document.getElementById("screenResults");
+        const topbar = document.getElementById("topbar");
+
+        document.getElementById("startBtn").addEventListener("click", () => {
+            screenIntro.classList.add("hidden");
+            screenQuiz.classList.remove("hidden");
+            topbar.classList.remove("hidden");
+            renderQuestion();
+        });
+
+        function renderQuestion() {
+            locked = false;
+            multiSelected = new Set();
+            const item = QUESTIONS[current];
+            const isMulti = item.type === "multi";
+            document.getElementById("compChip").textContent = item.comp;
+            document.getElementById("qNumLabel").textContent = "Q" + (current + 1) + "/" + QUESTIONS.length;
+            document.getElementById("qText").textContent = item.q;
+            document.getElementById("qHint").textContent = isMulti ? "Plusieurs réponses possibles — sélectionnez-les puis cliquez sur Valider." : "";
+            document.getElementById("progressFill").style.width = ((current) / QUESTIONS.length * 100) + "%";
+            document.getElementById("progressText").textContent = "Question " + (current + 1) + "/" + QUESTIONS.length;
+            const scoreSoFar = answers.filter((a, i) => a !== null && isCorrectAnswer(QUESTIONS[i], a)).length;
+            document.getElementById("scoreLiveText").textContent = "Score provisoire : " + scoreSoFar;
+
+            const explainBox = document.getElementById("explainBox");
+            explainBox.classList.remove("show");
+            explainBox.innerHTML = "";
+
+            const wrap = document.getElementById("optsWrap");
+            wrap.innerHTML = "";
+            const letters = ["A", "B", "C", "D", "E", "F", "G"];
+            item.opts.forEach((optText, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "opt";
+                btn.innerHTML = '<span class="letter">' + letters[idx] + '</span><span>' + optText + '</span>';
+                btn.addEventListener("click", () => isMulti ? toggleMulti(idx, btn) : selectAnswer(idx));
+                wrap.appendChild(btn);
+            });
+
+            const validateBtn = document.getElementById("validateBtn");
+            if (isMulti) { validateBtn.classList.remove("hidden");
+                validateBtn.disabled = true; } else { validateBtn.classList.add("hidden"); }
+
+            document.getElementById("nextBtn").disabled = true;
+            document.getElementById("nextBtn").textContent = (current === QUESTIONS.length - 1) ? "Voir mon bilan →" : "Question suivante →";
+        }
+
+        function toggleMulti(idx, btn) {
+            if (locked) return;
+            if (multiSelected.has(idx)) { multiSelected.delete(idx);
+                btn.classList.remove("selected"); } else { multiSelected.add(idx);
+                btn.classList.add("selected"); }
+            document.getElementById("validateBtn").disabled = multiSelected.size === 0;
+        }
+
+        document.getElementById("validateBtn").addEventListener("click", () => {
+            if (locked || multiSelected.size === 0) return;
+            locked = true;
+            const item = QUESTIONS[current];
+            answers[current] = Array.from(multiSelected);
+            const correctSet = new Set(item.correct);
+            const opts = document.querySelectorAll("#optsWrap .opt");
+            opts.forEach((el, i) => {
+                el.classList.add("disabled");
+                const wasSelected = multiSelected.has(i);
+                const isCorrectOpt = correctSet.has(i);
+                if (isCorrectOpt && wasSelected) el.classList.add("correct");
+                else if (isCorrectOpt && !wasSelected) el.classList.add("missed");
+                else if (!isCorrectOpt && wasSelected) el.classList.add("incorrect");
+            });
+            const ok = isCorrectAnswer(item, answers[current]);
+            const explainBox = document.getElementById("explainBox");
+            explainBox.innerHTML = (ok ? "<b>✓ Bonne réponse.</b> " : "<b>✗ Réponse incomplète ou incorrecte.</b> ") + item.exp + '<span class="src">' + item.srcLabel + '</span>';
+            explainBox.classList.add("show");
+            document.getElementById("validateBtn").classList.add("hidden");
+            document.getElementById("nextBtn").disabled = false;
+        });
+
+        function selectAnswer(idx) {
+            if (locked) return;
+            locked = true;
+            answers[current] = idx;
+            const item = QUESTIONS[current];
+            const opts = document.querySelectorAll("#optsWrap .opt");
+            opts.forEach((el, i) => {
+                el.classList.add("disabled");
+                if (i === item.correct) el.classList.add("correct");
+                if (i === idx && idx !== item.correct) el.classList.add("incorrect");
+                if (i === idx) el.classList.add("selected");
+            });
+            const explainBox = document.getElementById("explainBox");
+            explainBox.innerHTML = (idx === item.correct ? "<b>✓ Bonne réponse.</b> " : "<b>✗ Réponse incorrecte.</b> ") + item.exp + '<span class="src">' + item.srcLabel + '</span>';
+            explainBox.classList.add("show");
+            document.getElementById("nextBtn").disabled = false;
+        }
+
+        document.getElementById("nextBtn").addEventListener("click", () => {
+            current++;
+            if (current >= QUESTIONS.length) {
+                showResults();
+            } else {
+                renderQuestion();
+            }
+        });
+
+        function showResults() {
+            screenQuiz.classList.add("hidden");
+            topbar.classList.add("hidden");
+            screenResults.classList.remove("hidden");
+
+            const total = QUESTIONS.length;
+            const score = answers.filter((a, i) => isCorrectAnswer(QUESTIONS[i], a)).length;
+            const pct = Math.round(score / total * 100);
+
+            document.getElementById("scoreVal").textContent = score;
+            const circumference = 339;
+            const offset = circumference - (pct / 100) * circumference;
+            document.getElementById("gaugeCircle").style.strokeDashoffset = offset;
+
+            let levelLabel, levelDesc, levelColorVar;
+            if (pct >= 90) { levelLabel = "Prêt pour la soutenance";
+                levelDesc = "Maîtrise solide du projet GT2S et des questions avancées du jury.";
+                levelColorVar = "success"; } else if (pct >= 75) { levelLabel = "Bon niveau, quelques révisions ciblées";
+                levelDesc = "Reprenez les thèmes où le score est plus bas. Les questions avancées sont souvent plus exigeantes.";
+                levelColorVar = "success"; } else if (pct >= 60) { levelLabel = "Niveau correct, à consolider";
+                levelDesc = "Certains aspects techniques ou de gestion restent fragiles. Révisez le corrigé.";
+                levelColorVar = "warning"; } else if (pct >= 40) { levelLabel = "Fragile — travail de fond requis";
+                levelDesc = "Trop d'écarts sur les questions avancées. Reprenez le dossier projet méthodiquement.";
+                levelColorVar = "danger"; } else { levelLabel = "À reprendre depuis le début";
+                levelDesc = "Revoyez l'ensemble du projet GT2S avant de retenter ce QCM.";
+                levelColorVar = "danger"; }
+
+            const badge = document.getElementById("levelBadge");
+            badge.textContent = levelLabel;
+            badge.style.background = "var(--" + levelColorVar + "-dim, var(--surface-2))";
+            badge.style.color = "var(--" + levelColorVar + ")";
+            badge.style.border = "1px solid var(--" + levelColorVar + ")";
+            document.getElementById("levelDesc").textContent = levelDesc;
+
+            const comps = ["Réseau", "Sécurité", "Services", "Exploitation", "Conception", "Gestion"];
+            const compStats = {};
+            comps.forEach(c => {
+                const idxs = QUESTIONS.map((q, i) => q.comp === c ? i : -1).filter(i => i >= 0);
+                const correctCount = idxs.filter(i => isCorrectAnswer(QUESTIONS[i], answers[i])).length;
+                compStats[c] = { correct: correctCount, total: idxs.length, pct: Math.round(correctCount / idxs.length *
+                        100) };
+            });
+
+            const barsWrap = document.getElementById("compBars");
+            barsWrap.innerHTML = "";
+            comps.forEach(c => {
+                const s = compStats[c];
+                const color = s.pct >= 75 ? "var(--success)" : s.pct >= 50 ? "var(--warning)" : "var(--danger)";
+                const row = document.createElement("div");
+                row.className = "barrow";
+                row.innerHTML = '<span class="lbl">' + c + '</span>' +
+                    '<span class="track"><span class="fill" style="width:' + s.pct + '%; background:' + color +
+                    ';"></span></span>' +
+                    '<span class="pct">' + s.correct + "/" + s.total + '</span>';
+                barsWrap.appendChild(row);
+            });
+
+            const sorted = comps.slice().sort((a, b) => compStats[b].pct - compStats[a].pct);
+            const strengths = sorted.filter(c => compStats[c].pct >= 65);
+            const weaknesses = sorted.filter(c => compStats[c].pct < 65);
+            const strengthsList = document.getElementById("strengthsList");
+            const weaknessesList = document.getElementById("weaknessesList");
+            strengthsList.innerHTML = "";
+            weaknessesList.innerHTML = "";
+            if (strengths.length === 0) {
+                strengthsList.innerHTML = "<li>Aucun thème au-dessus de 65% pour l'instant.</li>";
+            } else {
+                strengths.forEach(c => { const li = document.createElement("li");
+                    li.textContent = c + " (" + compStats[c].pct + "%)";
+                    strengthsList.appendChild(li); });
+            }
+            if (weaknesses.length === 0) {
+                weaknessesList.innerHTML = "<li>Aucune faiblesse marquée — tous les thèmes sont à 65% ou plus.</li>";
+            } else {
+                weaknesses.forEach(c => { const li = document.createElement("li");
+                    li.textContent = c + " (" + compStats[c].pct + "%)";
+                    weaknessesList.appendChild(li); });
+            }
+
+            renderReview("all");
+            document.querySelectorAll(".filterbtn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".filterbtn").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    renderReview(btn.dataset.f);
+                });
+            });
+        }
+
+        function renderReview(filter) {
+            const list = document.getElementById("reviewList");
+            list.innerHTML = "";
+            const letters = ["A", "B", "C", "D", "E", "F", "G"];
+            QUESTIONS.forEach((item, i) => {
+                const ans = answers[i];
+                const isCorrect = isCorrectAnswer(item, ans);
+                if (filter === "wrong" && isCorrect) return;
+                if (["Réseau", "Sécurité", "Services", "Exploitation", "Conception", "Gestion"].includes(filter) &&
+                    item.comp !== filter) return;
+                const div = document.createElement("div");
+                div.className = "reviewitem " + (isCorrect ? "right" : "wrong");
+                let yourAnswerText;
+                if (ans === null || (Array.isArray(ans) && ans.length === 0)) yourAnswerText = "(sans réponse)";
+                else if (Array.isArray(ans)) yourAnswerText = ans.slice().sort().map(x => letters[x] + ". " + item.opts[x])
+                    .join(" ; ");
+                else yourAnswerText = letters[ans] + ". " + item.opts[ans];
+                let correctText;
+                if (Array.isArray(item.correct)) correctText = item.correct.slice().sort().map(x => letters[x] + ". " + item
+                    .opts[x]).join(" ; ");
+                else correctText = letters[item.correct] + ". " + item.opts[item.correct];
+                div.innerHTML =
+                    '<div class="rtop"><span class="chip">' + item.comp + (item.type === "multi" ? " · choix multiples" :
+                        "") + '</span><span class="chip">' + (isCorrect ? "Correct" : "Erreur") + '</span></div>' +
+                    '<div class="rq">' + (i + 1) + ". " + item.q + '</div>' +
+                    '<div class="ryour" style="color:' + (isCorrect ? "var(--success)" : "var(--danger)") +
+                    '">Votre réponse : ' + yourAnswerText + '</div>' +
+                    (isCorrect ? "" : '<div class="rcorrect">Bonne réponse : ' + correctText + '</div>') +
+                    '<div class="rexp">' + item.exp + '</div>' +
+                    '<div class="rsrc">' + item.srcLabel + '</div>';
+                list.appendChild(div);
+            });
+        }
+
+        document.getElementById("restartBtn").addEventListener("click", () => {
+            current = 0;
+            answers = new Array(QUESTIONS.length).fill(null);
+            screenResults.classList.add("hidden");
+            screenIntro.classList.remove("hidden");
+        });
+    </script>
+</body>
+</html>
