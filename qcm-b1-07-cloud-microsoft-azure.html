@@ -1,0 +1,593 @@
+<title>QCM Bloc 1 — Cloud Microsoft (Azure, Entra, M365)</title>
+<style>
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1413; --surface: #101c1b; --surface-2: #16211f;
+      --ink: #e7eeec; --ink-soft: #9fb0ac; --line: #24332f;
+      --accent: #3fc2b9; --accent-ink: #bff3ee; --accent-dim: #1c3a38;
+      --success: #4fbe7b; --success-dim: #16302170;
+      --danger: #e2685d; --danger-dim: #3a1c1970;
+      --warning: #e0ac55; --warning-dim: #3a2f1670; --shadow: 0 12px 32px -16px rgba(0,0,0,.55);
+    }
+  }
+  :root {
+    --bg: #f3f6f4; --surface: #ffffff; --surface-2: #e9edeb;
+    --ink: #142221; --ink-soft: #526460; --line: #d9e1de;
+    --accent: #0e7c86; --accent-ink: #063c42; --accent-dim: #dcefee;
+    --success: #2e8b57; --success-dim: #e3f3e8;
+    --danger: #c1443b; --danger-dim: #fbe7e5;
+    --warning: #a3701f; --warning-dim: #f7ecda; --shadow: 0 12px 32px -18px rgba(20,40,38,.28);
+    --font-mono: ui-monospace, "Cascadia Code", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    --font-sans: "Segoe UI", "Segoe UI Variable", "Helvetica Neue", Arial, sans-serif;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1413; --surface: #101c1b; --surface-2: #16211f;
+    --ink: #e7eeec; --ink-soft: #9fb0ac; --line: #24332f;
+    --accent: #3fc2b9; --accent-ink: #bff3ee; --accent-dim: #1c3a38;
+    --success: #4fbe7b; --success-dim: #16302170;
+    --danger: #e2685d; --danger-dim: #3a1c1970;
+    --warning: #e0ac55; --warning-dim: #3a2f1670; --shadow: 0 12px 32px -16px rgba(0,0,0,.55);
+  }
+  :root[data-theme="light"] {
+    --bg: #f3f6f4; --surface: #ffffff; --surface-2: #e9edeb;
+    --ink: #142221; --ink-soft: #526460; --line: #d9e1de;
+    --accent: #0e7c86; --accent-ink: #063c42; --accent-dim: #dcefee;
+    --success: #2e8b57; --success-dim: #e3f3e8;
+    --danger: #c1443b; --danger-dim: #fbe7e5;
+    --warning: #a3701f; --warning-dim: #f7ecda; --shadow: 0 12px 32px -18px rgba(20,40,38,.28);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink); font-family: var(--font-sans);
+    line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 80px; }
+
+  .topbar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding-top: 6px; padding-bottom: 10px; }
+  .linkbar { height: 6px; border-radius: 4px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--line); }
+  .linkbar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-ink)); transition: width .35s ease; }
+  .topmeta { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); letter-spacing: .02em; }
+
+  .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  h1 { font-size: clamp(24px, 4vw, 32px); line-height: 1.15; margin: 0 0 12px; text-wrap: balance; letter-spacing: -.01em; }
+  h2 { font-size: 19px; margin: 0 0 10px; text-wrap: balance; }
+  p { color: var(--ink-soft); margin: 0 0 14px; }
+  strong { color: var(--ink); }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; box-shadow: var(--shadow); }
+  .grid4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 18px 0 22px; }
+  @media (max-width: 520px) { .grid4 { grid-template-columns: 1fr; } }
+  .comp-tile { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--surface-2); }
+  .comp-tile .tag { font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: .05em; }
+  .comp-tile .name { font-size: 13.5px; margin-top: 3px; color: var(--ink); }
+
+  button.primary {
+    font-family: var(--font-mono); font-size: 14px; letter-spacing: .02em; cursor: pointer;
+    background: var(--accent); color: var(--surface); border: none; border-radius: 9px;
+    padding: 13px 22px; box-shadow: var(--shadow);
+  }
+  button.primary:hover { filter: brightness(1.06); }
+  button.primary:focus-visible, button.ghost:focus-visible, .opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button.ghost {
+    font-family: var(--font-mono); font-size: 13px; cursor: pointer; background: transparent;
+    color: var(--ink-soft); border: 1px solid var(--line); border-radius: 9px; padding: 11px 18px;
+  }
+  button.ghost:hover { color: var(--ink); border-color: var(--ink-soft); }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  .btnrow { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; padding: 4px 9px; border-radius: 100px; border: 1px solid var(--line); color: var(--ink-soft); background: var(--surface-2); text-transform: uppercase; }
+
+  .qhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .qnum { font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .qtext { font-size: 17px; color: var(--ink); margin: 0 0 8px; text-wrap: balance; }
+  .qhint { font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin: 0 0 14px; text-transform: uppercase; letter-spacing: .05em; min-height: 14px; }
+
+  .opt { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px; margin-bottom: 9px; cursor: pointer; font-family: var(--font-sans); font-size: 14.5px; color: var(--ink); transition: border-color .15s, background .15s; }
+  .opt:hover { border-color: var(--accent); }
+  .opt .letter { font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 5px; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; flex: none; margin-top: 1px; }
+  .opt.selected { border-color: var(--accent); background: var(--accent-dim); }
+  .opt.correct { border-color: var(--success); background: var(--success-dim); }
+  .opt.incorrect { border-color: var(--danger); background: var(--danger-dim); }
+  .opt.missed { border-color: var(--warning); background: var(--warning-dim); }
+  .opt.correct .letter { border-color: var(--success); color: var(--success); }
+  .opt.incorrect .letter { border-color: var(--danger); color: var(--danger); }
+  .opt.missed .letter { border-color: var(--warning); color: var(--warning); }
+  .opt.disabled { cursor: default; }
+
+  .explain { display: none; margin-top: 4px; padding: 13px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); font-size: 13.5px; color: var(--ink-soft); }
+  .explain.show { display: block; }
+  .explain b { color: var(--ink); }
+  .explain .src { display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--accent); }
+
+  .scorewrap { display: flex; align-items: center; gap: 22px; margin-bottom: 20px; flex-wrap: wrap; }
+  .scoregauge { position: relative; width: 128px; height: 128px; flex: none; }
+  .scoregauge svg { transform: rotate(-90deg); }
+  .scoregauge .num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--font-mono); }
+  .scoregauge .num .val { font-size: 26px; font-variant-numeric: tabular-nums; }
+  .scoregauge .num .max { font-size: 11px; color: var(--ink-soft); }
+  .level-badge { font-family: var(--font-mono); font-size: 13px; letter-spacing: .02em; padding: 5px 11px; border-radius: 100px; display: inline-block; margin-bottom: 6px; }
+
+  .barrow { display: grid; grid-template-columns: 150px 1fr 48px; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .barrow .lbl { font-size: 13px; color: var(--ink); }
+  .barrow .track { height: 9px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .barrow .fill { height: 100%; border-radius: 6px; }
+  .barrow .pct { font-family: var(--font-mono); font-size: 12px; text-align: right; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+  .col2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0; }
+  @media (max-width: 560px) { .col2 { grid-template-columns: 1fr; } }
+  .verdict-box { border-radius: 12px; padding: 16px 17px; border: 1px solid var(--line); }
+  .verdict-box.good { background: var(--success-dim); border-color: var(--success); }
+  .verdict-box.bad { background: var(--danger-dim); border-color: var(--danger); }
+  .verdict-box .vt { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+  .verdict-box.good .vt { color: var(--success); }
+  .verdict-box.bad .vt { color: var(--danger); }
+  .verdict-box ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink); }
+  .verdict-box li { margin-bottom: 4px; }
+
+  .reviewfilters { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 16px; }
+  .filterbtn { font-family: var(--font-mono); font-size: 12px; padding: 7px 12px; border-radius: 100px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-soft); cursor: pointer; }
+  .filterbtn.active { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+
+  .reviewitem { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; background: var(--surface-2); }
+  .reviewitem.wrong { border-left: 3px solid var(--danger); }
+  .reviewitem.right { border-left: 3px solid var(--success); }
+  .reviewitem .rtop { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .reviewitem .rq { font-size: 14px; color: var(--ink); margin-bottom: 6px; }
+  .reviewitem .ryour { font-size: 13px; margin-bottom: 3px; }
+  .reviewitem .rcorrect { font-size: 13px; color: var(--success); margin-bottom: 6px; }
+  .reviewitem .rexp { font-size: 13px; color: var(--ink-soft); }
+  .reviewitem .rsrc { font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin-top: 4px; }
+
+  footer.note { margin-top: 26px; font-size: 12px; color: var(--ink-soft); font-family: var(--font-mono); }
+  .hidden { display: none !important; }
+</style>
+
+<div class="wrap">
+  <div class="topbar hidden" id="topbar">
+    <div class="linkbar"><span id="progressFill" style="width:0%"></span></div>
+    <div class="topmeta">
+      <span id="progressText">Question 0/100</span>
+      <span id="scoreLiveText">Score provisoire : 0</span>
+    </div>
+  </div>
+
+  <section id="screenIntro">
+    <p class="eyebrow">Révision transversale · Bloc 1 · CP4 « Infrastructures virtualisées »</p>
+    <h1>QCM Cloud Microsoft<br>Azure, Microsoft Entra, Microsoft 365, hybride</h1>
+    <p>Construit à partir du support « Révision Cloud Microsoft — Titre AIS » (564 paragraphes, lu intégralement, contenu vérifié août 2026). Le guide précise sa limite : « le stagiaire doit savoir décrire une architecture, gérer les identités et les droits, connecter le réseau local, superviser, sauvegarder et maîtriser les coûts. Il n'est pas attendu qu'il conçoive seul une plateforme mondiale complexe. »</p>
+
+    <div class="card">
+      <h2>Répartition par thème</h2>
+      <div class="grid4">
+        <div class="comp-tile"><div class="tag">CLD1 · 25 questions</div><div class="name">Fondamentaux cloud, IaaS/PaaS/SaaS, organisation Azure</div></div>
+        <div class="comp-tile"><div class="tag">CLD2 · 25 questions</div><div class="name">Services et réseau Azure (VNet, NSG, VPN, ExpressRoute...)</div></div>
+        <div class="comp-tile"><div class="tag">CLD3 · 25 questions</div><div class="name">Identités (Entra/AD/Intune), supervision, hybride/Arc</div></div>
+        <div class="comp-tile"><div class="tag">CLD4 · 25 questions</div><div class="name">Disponibilité/PRA, gouvernance, coûts, mises en situation</div></div>
+      </div>
+      <p>Chaque explication renvoie à la section exacte du support.</p>
+      <p style="margin-bottom:0">Une seule bonne réponse par question, sauf mention « plusieurs réponses possibles » — pas de retour en arrière.</p>
+      <div class="btnrow">
+        <button class="primary" id="startBtn">Commencer le QCM →</button>
+      </div>
+    </div>
+    <footer class="note">Source unique : Revision_Cloud_Microsoft_AIS.docx.</footer>
+  </section>
+
+  <section id="screenQuiz" class="hidden">
+    <div class="card">
+      <div class="qhead">
+        <span class="chip" id="compChip">CLD1</span>
+        <span class="qnum" id="qNumLabel">Q1/100</span>
+      </div>
+      <p class="qtext" id="qText"></p>
+      <p class="qhint" id="qHint"></p>
+      <div id="optsWrap"></div>
+      <div class="explain" id="explainBox"></div>
+      <div class="btnrow">
+        <button class="primary hidden" id="validateBtn" disabled>Valider ma réponse</button>
+        <button class="primary" id="nextBtn" disabled>Question suivante →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenResults" class="hidden">
+    <p class="eyebrow">Résultat</p>
+    <h1 id="resultsTitle">Bilan de votre passage blanc</h1>
+
+    <div class="card">
+      <div class="scorewrap">
+        <div class="scoregauge">
+          <svg width="128" height="128" viewBox="0 0 128 128">
+            <circle cx="64" cy="64" r="54" fill="none" stroke="var(--surface-2)" stroke-width="12"/>
+            <circle id="gaugeCircle" cx="64" cy="64" r="54" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="339" stroke-dashoffset="339"/>
+          </svg>
+          <div class="num"><span class="val" id="scoreVal">0</span><span class="max">/ 100</span></div>
+        </div>
+        <div>
+          <span class="level-badge" id="levelBadge">—</span>
+          <p id="levelDesc" style="margin:0; max-width:420px;"></p>
+        </div>
+      </div>
+
+      <h2>Score par thème</h2>
+      <div id="compBars"></div>
+
+      <div class="col2">
+        <div class="verdict-box good">
+          <div class="vt">Points forts</div>
+          <ul id="strengthsList"></ul>
+        </div>
+        <div class="verdict-box bad">
+          <div class="vt">Points à consolider</div>
+          <ul id="weaknessesList"></ul>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:30px;">Corrigé détaillé</h2>
+    <div class="reviewfilters" id="reviewFilters">
+      <button class="filterbtn active" data-f="all">Toutes (100)</button>
+      <button class="filterbtn" data-f="wrong">Erreurs</button>
+      <button class="filterbtn" data-f="CLD1">CLD1</button>
+      <button class="filterbtn" data-f="CLD2">CLD2</button>
+      <button class="filterbtn" data-f="CLD3">CLD3</button>
+      <button class="filterbtn" data-f="CLD4">CLD4</button>
+    </div>
+    <div id="reviewList"></div>
+
+    <div class="btnrow">
+      <button class="ghost" id="restartBtn">Recommencer un passage</button>
+    </div>
+    <footer class="note">Auto-évaluation générée localement dans votre navigateur — aucune donnée n'est envoyée.</footer>
+  </section>
+</div>
+
+<script>
+const COMP_NAMES = {
+  CLD1: "Fondamentaux, IaaS/PaaS/SaaS, organisation Azure",
+  CLD2: "Services et réseau Azure",
+  CLD3: "Identités, supervision, hybride/Arc",
+  CLD4: "Disponibilité, gouvernance, coûts, mises en situation"
+};
+
+const QUESTIONS = [
+{comp:"CLD1", q:"Comment le support définit-il le cloud computing, dans une optique utile pour l'AIS ?", opts:["L'utilisation de ressources informatiques fournies à la demande par un opérateur : calcul, stockage, réseau, bases de données, identités, sécurité ou logiciels", "L'achat unique de matériel informatique livré dans un datacenter externe", "Une technologie réservée exclusivement au stockage de fichiers en ligne", "Un service qui supprime totalement le besoin d'administration informatique"], correct:0, exp:"Le support définit le cloud computing par l'usage à la demande de ressources variées (calcul, stockage, réseau, bases de données, identités, sécurité, logiciels) fournies par un opérateur — pas seulement du stockage, et sans supprimer l'administration.", srcLabel:"cf. 1 — Le cloud computing : ce qui est vraiment utile"},
+{comp:"CLD1", q:"À quelle notion du cloud correspond la possibilité de « déployer rapidement sans acheter immédiatement du matériel » ?", opts:["À la demande", "Élasticité", "Service managé", "Accès mondial"], correct:0, exp:"La notion « à la demande » permet de créer une ressource (ex. VM ou compte de stockage Azure) sans acquisition matérielle préalable — à distinguer de l'élasticité, qui concerne l'ajustement de la charge une fois la ressource déployée.", srcLabel:"cf. 1 — Le cloud computing : ce qui est vraiment utile"},
+{comp:"CLD1", q:"Quelle notion du cloud correspond à « augmenter ou réduire les ressources selon la charge », par exemple en redimensionnant une VM ou via un groupe de machines virtuelles identiques ?", opts:["Élasticité", "À la demande", "Paiement à l'usage", "Service managé"], correct:0, exp:"L'élasticité désigne la capacité à ajuster dynamiquement les ressources allouées selon la charge réelle — illustrée par le redimensionnement d'une VM ou l'usage d'un groupe de machines virtuelles identiques (scale set).", srcLabel:"cf. 1 — Le cloud computing : ce qui est vraiment utile"},
+{comp:"CLD1", q:"Qu'illustre un service comme Azure SQL Database ou Azure App Service, du point de vue de la notion « service managé » ?", opts:["Microsoft prend en charge une partie de l'exploitation du service", "Le client doit lui-même installer et maintenir le système d'exploitation sous-jacent", "Le service ne peut être utilisé qu'après achat d'une licence perpétuelle", "Microsoft facture uniquement un montant fixe, indépendant de l'usage réel"], correct:0, exp:"Un service managé délègue une partie de l'exploitation à Microsoft (mises à jour, disponibilité de la plateforme...) — Azure SQL Database et Azure App Service en sont les exemples donnés par le support.", srcLabel:"cf. 1 — Le cloud computing : ce qui est vraiment utile"},
+{comp:"CLD1", q:"Sur quoi dépend précisément la facture dans le modèle « paiement à l'usage » du cloud, selon le support ?", opts:["Les services utilisés, leurs tailles, leurs durées et leurs volumes", "Uniquement le nombre total d'utilisateurs de l'entreprise, quel que soit l'usage réel", "Un montant forfaitaire annuel fixé une fois pour toutes à la souscription", "Le nombre de régions Azure existantes dans le monde, indépendamment de l'usage"], correct:0, exp:"Le paiement à l'usage lie directement la facture aux services réellement consommés (VM en fonctionnement, stockage, transfert de données...), à leurs tailles, durées et volumes — pas à un forfait fixe.", srcLabel:"cf. 1 — Le cloud computing : ce qui est vraiment utile"},
+{comp:"CLD1", q:"Quelle différence distingue le cloud public du cloud hybride, selon le support ?", opts:["Le cloud public exploite les ressources dans l'infrastructure du fournisseur (ex. Azure, Microsoft 365), tandis que l'hybride combine services locaux et cloud fonctionnant ensemble", "Cloud public et cloud hybride désignent exactement le même modèle, sous deux noms différents", "Le cloud hybride ne peut techniquement jamais inclure de services Microsoft 365", "Le cloud public nécessite obligatoirement un VPN vers Azure, contrairement à l'hybride"], correct:0, exp:"Le cloud public s'appuie entièrement sur l'infrastructure du fournisseur (Azure, Microsoft 365) ; l'hybride associe des services locaux (AD DS, applications internes) à des services cloud (Microsoft Entra ID, VPN vers Azure, Intune) fonctionnant ensemble.", srcLabel:"cf. 1 — Public, privé et hybride"},
+{comp:"CLD1", q:"Le support affirme-t-il que le cloud supprime le besoin d'administration informatique ?", opts:["Non : le cloud déplace une partie des tâches vers le fournisseur et renforce l'importance des identités, des droits, des configurations, de la supervision et des coûts", "Oui, le cloud supprime intégralement et définitivement tout besoin d'administration côté client", "Non, car le cloud ne fait qu'ajouter de l'administration sans jamais en retirer", "Oui, mais uniquement pour les services classés comme SaaS"], correct:0, exp:"L'« avantage réel » précisé par le support n'est pas la disparition de l'administration, mais son déplacement partiel vers le fournisseur — avec un renforcement de l'importance des identités, droits, configurations, supervision et coûts côté client.", srcLabel:"cf. 1 — Avantage réel"},
+{comp:"CLD1", q:"Dans le modèle IaaS (ex. Azure Virtual Machines), que doit surtout gérer l'AIS selon le support ?", opts:["Le système invité, les correctifs, les applications, la sauvegarde, les comptes, les règles réseau et la supervision", "Uniquement la couche physique du datacenter et l'hyperviseur sous-jacent", "Rien : Microsoft gère intégralement toutes les couches dès qu'une VM est déployée dans Azure", "Uniquement les données stockées, sans aucune responsabilité sur le système d'exploitation"], correct:0, exp:"En IaaS, le client (l'AIS) reste responsable du système d'exploitation invité, des correctifs, des applications, de la sauvegarde, des comptes, des règles réseau et de la supervision — Microsoft ne gère que l'infrastructure physique et l'hyperviseur.", srcLabel:"cf. 2 — IaaS, PaaS, SaaS et responsabilité partagée"},
+{comp:"CLD1", q:"Dans le modèle PaaS (ex. Azure App Service, Azure SQL Database), que doit surtout gérer l'AIS selon le support ?", opts:["Les données, les identités, les accès, la configuration, les secrets, la journalisation et l'application", "Le système d'exploitation invité et l'application des correctifs de sécurité de ce système", "L'intégralité de l'infrastructure physique et de l'hyperviseur sous-jacent", "Uniquement les licences logicielles, sans aucune autre responsabilité"], correct:0, exp:"En PaaS, Microsoft gère la plateforme (OS, runtime), tandis que le client reste responsable des données, identités, accès, configuration, secrets, journalisation et de l'application elle-même.", srcLabel:"cf. 2 — IaaS, PaaS, SaaS et responsabilité partagée"},
+{comp:"CLD1", q:"Dans le modèle SaaS (ex. Microsoft 365, Exchange Online, Teams), que doit surtout gérer l'AIS selon le support ?", opts:["Les utilisateurs, les groupes, les licences, le MFA, l'accès conditionnel, le partage et la protection des données", "L'intégralité du code applicatif du service SaaS utilisé par l'organisation", "La couche réseau physique reliant les datacenters de Microsoft entre eux", "Rien du tout : en SaaS, l'organisation cliente n'a strictement aucune responsabilité"], correct:0, exp:"En SaaS, l'application complète est fournie par Microsoft ; le client reste responsable des utilisateurs, groupes, licences, MFA, accès conditionnel, partage et protection des données — jamais d'une responsabilité nulle.", srcLabel:"cf. 2 — IaaS, PaaS, SaaS et responsabilité partagée"},
+{comp:"CLD1", q:"Qui corrige le système d'exploitation Windows à l'intérieur d'une VM Azure, selon le support ?", opts:["L'entreprise, car une VM est un service IaaS ; Microsoft gère l'infrastructure physique et l'hyperviseur, mais pas le système invité", "Microsoft, qui applique automatiquement tous les correctifs à l'intérieur de chaque VM cliente", "Aucun des deux acteurs, les VM Azure ne recevant jamais de correctifs", "Un prestataire tiers obligatoire, indépendant de Microsoft et du client"], correct:0, exp:"Une VM Azure étant un service IaaS, la correction du système d'exploitation invité relève de l'entreprise cliente — Microsoft ne gère que la couche physique et l'hyperviseur, pas ce qui tourne à l'intérieur de la VM.", srcLabel:"cf. 2 — Question : Qui corrige Windows dans une VM Azure ?"},
+{comp:"CLD1", q:"Dans Azure App Service (PaaS), qui gère le système d'exploitation et le runtime sous-jacents, par opposition à une VM IaaS ?", opts:["Microsoft, contrairement à une VM IaaS où cette responsabilité reste côté client", "L'entreprise cliente, exactement comme pour une VM IaaS classique", "Un prestataire externe désigné obligatoirement par contrat", "Aucun des deux : Azure App Service ne comporte ni système d'exploitation ni runtime"], correct:0, exp:"C'est précisément la différence entre IaaS et PaaS : en App Service (PaaS), Microsoft gère le système d'exploitation et le runtime, le client se concentrant sur l'application, les données et la configuration — contrairement à une VM IaaS où le client garde cette responsabilité.", srcLabel:"cf. 2 — Relance possible : Et dans Azure App Service ?"},
+{comp:"CLD1", q:"Quel élément reste, selon le support, « toujours côté client », quel que soit le modèle de service (IaaS, PaaS ou SaaS) ?", opts:["Les données, les comptes, les droits et les choix de configuration", "L'intégralité de l'infrastructure physique du datacenter", "La gestion de l'hyperviseur sous-jacent aux ressources cloud", "Le réseau physique interconnectant les régions Azure entre elles"], correct:0, exp:"Quel que soit le modèle de service, le support rappelle que les données, les comptes, les droits et les choix de configuration restent une responsabilité essentielle et permanente du client — c'est le socle constant de la responsabilité partagée.", srcLabel:"cf. 2 — Toujours côté client"},
+{comp:"CLD1", q:"Qu'est-ce qu'un tenant (locataire) Microsoft Entra, selon le support ?", opts:["Le répertoire des identités, groupes, appareils et applications d'une organisation", "Un simple dossier de stockage de fichiers dans Azure", "Une région géographique spécifique où sont hébergés les services Azure", "Un abonnement Azure dédié exclusivement à la facturation"], correct:0, exp:"Le tenant Microsoft Entra est le répertoire central des identités, groupes, appareils et applications d'une organisation — la base de toute l'architecture d'identité dans l'écosystème Microsoft.", srcLabel:"cf. 3 — Comprendre l'organisation d'Azure"},
+{comp:"CLD1", q:"À quoi sert un groupe de gestion (management group) dans l'organisation Azure ?", opts:["Regrouper des abonnements afin d'appliquer une gouvernance commune", "Contenir directement les ressources techniques comme les VM ou les VNet", "Remplacer entièrement le besoin d'un tenant Microsoft Entra", "Définir uniquement le mode de facturation d'un abonnement unique"], correct:0, exp:"Le groupe de gestion se situe au-dessus des abonnements dans la hiérarchie Azure et permet d'appliquer une gouvernance (politiques, rôles) commune à plusieurs abonnements à la fois.", srcLabel:"cf. 3 — Comprendre l'organisation d'Azure"},
+{comp:"CLD1", q:"À quoi correspond un abonnement Azure, selon le support ?", opts:["Une frontière de facturation, de quotas et d'administration des ressources Azure", "Un simple compte utilisateur individuel au sein de Microsoft Entra ID", "Une zone géographique unique où sont physiquement situées les ressources", "Un service managé spécifique comme Azure SQL Database"], correct:0, exp:"L'abonnement Azure constitue une frontière de facturation, de quotas et d'administration — il se situe entre le groupe de gestion (gouvernance de plusieurs abonnements) et les groupes de ressources (regroupement logique des ressources elles-mêmes).", srcLabel:"cf. 3 — Comprendre l'organisation d'Azure"},
+{comp:"CLD1", q:"Un groupe de ressources Azure est-il, selon le support, équivalent à un VLAN ou à un dossier de fichiers ?", opts:["Non : il sert au cycle de vie, aux droits, aux politiques et au suivi des coûts des ressources qu'il contient", "Oui, un groupe de ressources est exactement équivalent à un VLAN sur le plan technique", "Oui, un groupe de ressources fonctionne exactement comme un dossier de fichiers classique", "Non, car un groupe de ressources ne peut techniquement contenir qu'une seule ressource à la fois"], correct:0, exp:"Le « bon réflexe » du support corrige explicitement cette confusion fréquente : un groupe de ressources n'est ni un VLAN ni un dossier de fichiers, mais un conteneur logique servant au cycle de vie, aux droits, aux politiques et au suivi des coûts des ressources associées.", srcLabel:"cf. 3 — Bon réflexe"},
+{comp:"CLD1", q:"Comment le support définit-il une région Azure ?", opts:["Une zone géographique correspondant à un ensemble de datacenters Microsoft", "Un unique serveur physique dédié à un client précis", "Un abonnement Azure réservé à un pays donné", "Un groupe de ressources contenant uniquement des VM"], correct:0, exp:"Une région Azure est une zone géographique dans laquelle Microsoft propose ses services cloud, généralement composée de plusieurs datacenters — un déploiement précise systématiquement dans quelle région il s'effectue.", srcLabel:"cf. 3 — Régions et zones de disponibilité"},
+{comp:"CLD1", q:"Qu'est-ce qu'une zone de disponibilité Azure, par opposition à une région ?", opts:["Un emplacement physique distinct au sein d'une région, avec alimentation, refroidissement et réseau indépendants", "Une région géographique entière regroupant plusieurs pays", "Un simple paramètre de facturation appliqué à un abonnement", "Un service managé spécifique dédié à la haute disponibilité uniquement"], correct:0, exp:"La zone de disponibilité est un sous-ensemble physique et indépendant (alimentation, refroidissement, réseau) au sein d'une même région — plusieurs zones dans une région permettent de tolérer la panne d'une infrastructure locale.", srcLabel:"cf. 3 — Régions et zones de disponibilité"},
+{comp:"CLD1", q:"Déployer une application sur plusieurs zones de disponibilité garantit-il automatiquement, selon le support, une meilleure disponibilité de l'application ?", opts:["Non : cela améliore la disponibilité potentielle, mais l'application doit aussi être conçue pour supporter la panne d'une zone", "Oui, le déploiement multi-zone garantit automatiquement et intégralement la haute disponibilité de toute application", "Non, car les zones de disponibilité n'ont techniquement aucun effet sur la disponibilité réelle", "Oui, mais uniquement pour les applications classées comme SaaS"], correct:0, exp:"Le support précise que le déploiement multi-zone améliore la disponibilité potentielle, mais que l'application elle-même doit être conçue (redondance applicative, réplication de données...) pour réellement tolérer la panne d'une zone.", srcLabel:"cf. 3 — Régions et zones de disponibilité"},
+{comp:"CLD1", q:"Quel compromis le support associe-t-il à la redondance géographique (réplication entre régions) par rapport à une redondance limitée à une seule région ?", opts:["Elle protège mieux contre une panne régionale, mais peut augmenter le coût et le risque de perte de données lié à la réplication asynchrone", "Elle est toujours moins chère qu'une redondance limitée à une seule région, sans aucune contrepartie", "Elle élimine totalement tout risque de perte de données, quel que soit le mode de réplication utilisé", "Elle ne présente strictement aucun avantage par rapport à une redondance mono-région"], correct:0, exp:"Le support pose ce compromis explicitement : la redondance géographique protège contre une panne régionale complète, mais implique généralement un coût plus élevé et un risque de perte de données lié au caractère souvent asynchrone de la réplication inter-régions.", srcLabel:"cf. 3 — Régions et zones de disponibilité"},
+{comp:"CLD1", q:"Qu'est-ce qu'une ressource Azure, dans la hiérarchie organisationnelle décrite par le support ?", opts:["L'objet réellement déployé : une VM, un VNet, un compte de stockage, un coffre ou un service", "Un simple regroupement logique de plusieurs abonnements distincts", "Le tenant Microsoft Entra dans son intégralité", "Un mécanisme de facturation appliqué à l'échelle d'un groupe de gestion"], correct:0, exp:"La ressource est l'élément final et concret de la hiérarchie Azure (tenant → groupe de gestion → abonnement → groupe de ressources → ressource) : un objet réellement déployé comme une VM, un VNet, un stockage ou un coffre.", srcLabel:"cf. 3 — Comprendre l'organisation d'Azure"},
+{comp:"CLD1", q:"Dans quel ordre s'organise la hiérarchie Azure décrite par le support, du niveau le plus large au plus précis ?", opts:["Tenant Microsoft Entra → groupe de gestion → abonnement → groupe de ressources → ressource", "Ressource → groupe de ressources → abonnement → groupe de gestion → tenant Microsoft Entra", "Abonnement → tenant Microsoft Entra → groupe de gestion → ressource → groupe de ressources", "Groupe de ressources → tenant Microsoft Entra → abonnement → ressource → groupe de gestion"], correct:0, exp:"La hiérarchie complète va du plus large au plus précis : le tenant Microsoft Entra (identités), les groupes de gestion (gouvernance de plusieurs abonnements), les abonnements (facturation/quotas), les groupes de ressources (conteneur logique) puis les ressources elles-mêmes.", srcLabel:"cf. 3 — Comprendre l'organisation d'Azure"},
+{comp:"CLD1", type:"multi", q:"Parmi les éléments suivants, lesquels font partie de la hiérarchie organisationnelle Azure décrite par le support ?", opts:["Tenant Microsoft Entra", "Groupe de gestion (management group)", "Groupe de ressources", "Un VLAN 802.1Q sur un commutateur physique", "Ressource (VM, VNet, stockage...)"], correct:[0,1,2,4], exp:"La hiérarchie Azure du support comprend le tenant Microsoft Entra, le groupe de gestion, l'abonnement, le groupe de ressources et la ressource elle-même — un VLAN 802.1Q relève du réseau physique local, pas de l'organisation Azure.", srcLabel:"cf. 3 — Comprendre l'organisation d'Azure"},
+{comp:"CLD1", q:"Comment le support caractérise-t-il le cloud privé, par opposition au cloud public ?", opts:["Une infrastructure dédiée à une seule organisation, hébergée sur site ou chez un tiers, sous son contrôle direct", "Une infrastructure exploitée exclusivement dans les datacenters partagés d'un fournisseur comme Microsoft Azure", "Un modèle strictement identique au cloud hybride, sous une appellation différente", "Un modèle qui ne peut techniquement jamais coexister avec des services Microsoft 365"], correct:0, exp:"Le cloud privé désigne une infrastructure dédiée à une seule organisation (sur site ou hébergée chez un tiers), sous son contrôle direct — à distinguer du cloud public (infrastructure partagée du fournisseur) et du cloud hybride (combinaison des deux).", srcLabel:"cf. 1 — Public, privé et hybride"},
+
+{comp:"CLD2", q:"Le jury attend-il, selon le support, la récitation exhaustive de cinquante services Azure ?", opts:["Non : il attend que le candidat choisisse quelques services adaptés au besoin et explique les responsabilités, la sécurité, la disponibilité et le coût", "Oui, la récitation exhaustive du catalogue de services Azure est explicitement exigée à l'oral", "Non, car aucune connaissance d'aucun service Azure n'est jamais nécessaire pour le titre AIS", "Oui, mais uniquement pour les services classés dans la famille « Calcul »"], correct:0, exp:"Le support est explicite (« à éviter ») : le jury attend un choix argumenté de quelques services pertinents pour le besoin, avec une explication des responsabilités, de la sécurité, de la disponibilité et du coût — pas une récitation de catalogue.", srcLabel:"cf. 4 — Les services Azure réellement utiles à un AIS"},
+{comp:"CLD2", q:"Quels services Azure le support associe-t-il à la famille « Calcul », destinée à héberger des systèmes ou applications ?", opts:["Azure Virtual Machines, VM Scale Sets, App Service", "Virtual Network, NSG, VPN Gateway", "Storage Account, Blob, disques managés", "Azure Backup, Recovery Services vault, Azure Site Recovery"], correct:0, exp:"La famille « Calcul » regroupe Azure Virtual Machines, VM Scale Sets et App Service, avec différents niveaux de gestion — à distinguer des familles Réseau (connectivité) ou Stockage (données).", srcLabel:"cf. 4 — Les services Azure réellement utiles à un AIS"},
+{comp:"CLD2", q:"Quels services Azure relèvent de la famille « Sauvegarde et PRA » selon le support ?", opts:["Azure Backup, Recovery Services vault, Azure Site Recovery", "Azure Monitor, Log Analytics, alertes et workbooks", "Microsoft Entra ID, MFA, accès conditionnel, PIM", "Defender for Cloud, Defender XDR, Microsoft Sentinel"], correct:0, exp:"La famille « Sauvegarde et PRA » regroupe Azure Backup, Recovery Services vault et Azure Site Recovery, permettant de sauvegarder, restaurer et orchestrer la reprise après sinistre.", srcLabel:"cf. 4 — Les services Azure réellement utiles à un AIS"},
+{comp:"CLD2", q:"Quels services relèvent de la famille « Hybride » du support, destinée à rattacher et gérer des ressources hors Azure ?", opts:["Azure Arc, Entra Connect ou Cloud Sync", "Azure Virtual Machines, VM Scale Sets, App Service", "Storage Account, Blob, Azure Files, disques managés", "Azure Monitor, Log Analytics, alertes et workbooks"], correct:0, exp:"La famille « Hybride » regroupe Azure Arc, Entra Connect et Cloud Sync, dont la fonction commune est de rattacher et gérer des ressources situées hors d'Azure (serveurs locaux, identités locales).", srcLabel:"cf. 4 — Les services Azure réellement utiles à un AIS"},
+{comp:"CLD2", q:"Qu'est-ce qu'un VNet (Virtual Network) Azure, selon le support ?", opts:["Un réseau privé logique dans Azure, contenant des plages d'adresses et des sous-réseaux", "Un service de supervision des métriques et journaux Azure", "Un compte de stockage destiné aux fichiers et objets", "Un mécanisme de facturation appliqué au niveau d'un abonnement"], correct:0, exp:"Le VNet est le réseau privé logique fondamental d'Azure : il définit des plages d'adresses IP et peut être découpé en sous-réseaux pour organiser les ressources qui y sont connectées.", srcLabel:"cf. 5 — Réseau Azure : les concepts essentiels"},
+{comp:"CLD2", q:"Pourquoi diviser un VNet Azure en plusieurs sous-réseaux, selon le support ?", opts:["Pour séparer les rôles ou les zones de sécurité au sein d'un même réseau privé virtuel", "Pour créer automatiquement autant d'abonnements Azure distincts que de sous-réseaux", "Pour dupliquer intégralement les mêmes ressources dans chaque sous-réseau créé", "Pour remplacer entièrement le besoin d'un NSG sur le VNet concerné"], correct:0, exp:"Le découpage en sous-réseaux permet d'organiser un VNet selon les rôles ou les zones de sécurité souhaités (ex. serveurs applicatifs, bases de données, administration) — une base structurelle sur laquelle s'appliquent ensuite les contrôles comme les NSG.", srcLabel:"cf. 5 — Réseau Azure : les concepts essentiels"},
+{comp:"CLD2", q:"Le routage entre sous-réseaux d'un même VNet existe-t-il automatiquement, et cela suffit-il selon le support ?", opts:["Le routage interne existe automatiquement, mais il faut ajouter les contrôles de flux nécessaires (NSG, pare-feu) pour sécuriser réellement les échanges", "Non, aucun routage n'existe automatiquement entre les sous-réseaux d'un même VNet", "Oui, le routage automatique suffit intégralement à sécuriser les échanges entre sous-réseaux", "Le routage entre sous-réseaux n'est possible qu'après achat d'une licence Azure Firewall"], correct:0, exp:"Le support précise que le routage interne existe par défaut entre sous-réseaux d'un même VNet, mais que cela ne constitue pas une sécurisation : des contrôles de flux (NSG notamment) doivent être ajoutés pour séparer réellement les rôles ou zones de sécurité.", srcLabel:"cf. 5 — Réseau Azure : les concepts essentiels"},
+{comp:"CLD2", q:"Comment le support décrit-il un NSG (Network Security Group) ?", opts:["Un filtrage stateful distribué par règles IP, ports et protocoles, pouvant être associé à un sous-réseau ou une interface réseau", "Un pare-feu managé et centralisé unique pour l'ensemble des réseaux Azure d'une organisation", "Un service exclusivement dédié à la supervision des journaux réseau", "Un mécanisme qui chiffre automatiquement tout le trafic entrant et sortant d'un VNet"], correct:0, exp:"Le NSG applique un filtrage stateful distribué (par règles IP/ports/protocoles), associable à un sous-réseau ou une interface réseau spécifique — à distinguer d'Azure Firewall, plus centralisé.", srcLabel:"cf. 5 — Réseau Azure : les concepts essentiels"},
+{comp:"CLD2", q:"Quel est le rôle d'Azure Firewall, par rapport aux NSG, selon le support ?", opts:["Un pare-feu managé et centralisé pour plusieurs réseaux, qui complète les NSG dans une logique de défense en profondeur", "Un remplacement complet et systématique des NSG, rendant leur usage inutile", "Un service exclusivement destiné à la supervision des coûts Azure", "Un mécanisme limité à la protection d'un seul sous-réseau à la fois, comme un NSG"], correct:0, exp:"Azure Firewall centralise une protection pour plusieurs réseaux à la fois, en complément des NSG (filtrage distribué) — les deux mécanismes coexistent dans une logique de défense en profondeur, l'un ne remplaçant pas l'autre.", srcLabel:"cf. 5 — Réseau Azure : les concepts essentiels"},
+{comp:"CLD2", q:"Quelle différence distingue précisément un NSG d'Azure Firewall, selon la question type du support ?", opts:["Le NSG fournit un filtrage réseau distribué au niveau des sous-réseaux ou interfaces ; Azure Firewall centralise une protection stateful réseau et applicative pour plusieurs réseaux", "NSG et Azure Firewall désignent exactement le même service, sous deux noms commerciaux différents", "Azure Firewall ne peut filtrer que les adresses MAC, contrairement au NSG qui filtre les adresses IP", "Le NSG ne peut être utilisé que dans un environnement hybride, jamais dans un VNet Azure pur"], correct:0, exp:"Cette distinction est explicitement formulée par le support : filtrage distribué et local pour le NSG, protection centralisée (et potentiellement applicative) pour Azure Firewall à l'échelle de plusieurs réseaux.", srcLabel:"cf. 5 — Question : Quelle différence entre un NSG et Azure Firewall ?"},
+{comp:"CLD2", q:"Le support valide-t-il l'idée qu'Azure Firewall serait obligatoire dans tous les petits environnements Azure ?", opts:["Non : c'est justement l'erreur à éviter identifiée par le support, tout comme présenter le NSG comme un pare-feu périmétrique complet", "Oui, Azure Firewall est explicitement présenté comme obligatoire dans absolument tous les environnements Azure, quelle que soit leur taille", "Non, car Azure Firewall ne peut techniquement jamais être déployé dans un petit environnement", "Oui, mais uniquement pour les environnements comportant plus de dix VNet"], correct:0, exp:"Le support identifie deux erreurs symétriques à éviter : présenter le NSG comme suffisant à lui seul (pare-feu périmétrique complet), et présenter Azure Firewall comme systématiquement obligatoire même dans les petits environnements.", srcLabel:"cf. 5 — Erreur à éviter"},
+{comp:"CLD2", q:"À quoi sert le peering entre deux VNet Azure, selon le support ?", opts:["À connecter deux VNet via le réseau Microsoft, ce qui nécessite de maîtriser le routage, le filtrage et la transitivité", "À créer automatiquement un tunnel VPN chiffré entre deux régions Azure distinctes", "À fusionner définitivement deux VNet en un seul réseau unique et indissociable", "À remplacer entièrement le besoin de sous-réseaux au sein d'un même VNet"], correct:0, exp:"Le peering connecte deux VNet via le réseau interne de Microsoft (sans passer par Internet), mais nécessite de maîtriser le routage, le filtrage et la transitivité entre les réseaux ainsi reliés — sans fusion ni chiffrement VPN automatique.", srcLabel:"cf. 5 — Réseau Azure : les concepts essentiels"},
+{comp:"CLD2", q:"À quel usage correspond le VPN Gateway Azure, selon le support ?", opts:["Un tunnel IPsec vers un site ou un utilisateur, adapté à la connectivité hybride via Internet", "Une connexion privée directe fournie par un opérateur, sans passer par Internet", "Un service exclusivement destiné à équilibrer la charge entre plusieurs VM", "Un mécanisme de sauvegarde chiffrée des disques managés Azure"], correct:0, exp:"Le VPN Gateway établit un tunnel IPsec (chiffré) vers un site distant ou un utilisateur individuel, en s'appuyant sur Internet — la solution de connectivité hybride la plus courante et la moins coûteuse à mettre en œuvre.", srcLabel:"cf. 5 — Réseau Azure : les concepts essentiels"},
+{comp:"CLD2", q:"ExpressRoute chiffre-t-il le trafic par défaut, selon le support ?", opts:["Non : le trafic n'est pas chiffré par défaut, il faut ajouter IPsec ou MACsec selon le scénario", "Oui, ExpressRoute chiffre systématiquement et automatiquement l'intégralité du trafic transporté", "Non, car ExpressRoute ne peut techniquement jamais transporter de trafic chiffré, même en ajout", "Oui, mais uniquement pour le trafic à destination de Microsoft 365"], correct:0, exp:"Contrairement à une idée reçue fréquente, ExpressRoute (connexion privée via opérateur) n'est pas chiffrée par défaut malgré sa nature privée : un chiffrement additionnel (IPsec, MACsec) doit être ajouté si le scénario l'exige.", srcLabel:"cf. 5 — Réseau Azure : les concepts essentiels"},
+{comp:"CLD2", q:"À quoi sert Azure Bastion, selon le support ?", opts:["À fournir un accès RDP/SSH managé vers les VM, évitant d'exposer directement un port RDP/SSH public sur la VM", "À chiffrer automatiquement l'ensemble du trafic entre deux VNet Azure distincts", "À sauvegarder automatiquement les VM Azure selon une politique définie", "À équilibrer la charge réseau entre plusieurs machines virtuelles identiques"], correct:0, exp:"Azure Bastion fournit un accès RDP/SSH managé directement depuis le portail Azure, ce qui évite d'exposer directement un port RDP/SSH public sur la VM cible — une mesure de réduction de la surface d'attaque.", srcLabel:"cf. 5 — Réseau Azure : les concepts essentiels"},
+{comp:"CLD2", q:"Quel service de répartition de charge Azure opère à la couche 4 et distribue des flux TCP/UDP vers des VM ou groupes de VM ?", opts:["Azure Load Balancer", "Application Gateway", "Azure Front Door", "Azure Bastion"], correct:0, exp:"Azure Load Balancer opère à la couche 4 (transport) pour distribuer des flux TCP/UDP — à distinguer d'Application Gateway (couche 7, HTTP/HTTPS, option WAF) et d'Azure Front Door (service global distribué).", srcLabel:"cf. 5 — Répartition de charge"},
+{comp:"CLD2", q:"Quel service Azure agit comme proxy et équilibrage pour des applications Web, avec routage HTTP/HTTPS et option WAF ?", opts:["Application Gateway", "Azure Load Balancer", "Azure Bastion", "Azure Firewall"], correct:0, exp:"Application Gateway opère à un niveau applicatif (couche 7), traitant spécifiquement le routage HTTP/HTTPS des applications Web, avec une option d'intégration WAF — contrairement à Azure Load Balancer, plus générique (couche 4).", srcLabel:"cf. 5 — Répartition de charge"},
+{comp:"CLD2", q:"Quel est le rôle d'Azure Front Door, selon le support ?", opts:["Un service global pour l'accélération, le routage et la protection d'applications Web distribuées", "Un service limité exclusivement à la distribution de flux TCP/UDP au sein d'une seule région", "Un mécanisme de sauvegarde des bases de données PaaS Azure", "Un outil de gestion des identités et des rôles RBAC Azure"], correct:0, exp:"Azure Front Door se positionne à l'échelle globale pour accélérer, router et protéger des applications Web distribuées sur plusieurs régions — un niveau au-dessus d'Application Gateway, plus régional.", srcLabel:"cf. 5 — Répartition de charge"},
+{comp:"CLD2", type:"multi", q:"Parmi les éléments suivants, lesquels relèvent explicitement du réseau Azure décrit par le support ?", opts:["Virtual Network (VNet) et sous-réseaux", "Network Security Group (NSG)", "Peering entre VNet", "Un groupe de ressources destiné à la facturation", "VPN Gateway"], correct:[0,1,2,4], exp:"VNet, sous-réseaux, NSG, peering et VPN Gateway relèvent tous du réseau Azure ; le groupe de ressources, lui, appartient à l'organisation/gouvernance Azure (facturation, droits, cycle de vie), pas au réseau lui-même.", srcLabel:"cf. 5 — Réseau Azure : les concepts essentiels"},
+{comp:"CLD2", q:"Une application interne tourne sur un serveur physique vieillissant, et l'entreprise envisage une migration vers Azure (Contexte 1 du support). Quelle démarche est attendue avant de choisir IaaS ou PaaS ?", opts:["Analyser les dépendances, les performances, les données, les licences, le réseau, le RTO/RPO et la compatibilité, avant de préparer tests, sauvegarde et retour arrière", "Copier directement le serveur physique vers une VM Azure sans aucune analyse préalable", "Choisir systématiquement le service PaaS le moins cher disponible, sans étude du contexte", "Migrer immédiatement en production sans phase de test ni plan de retour arrière"], correct:0, exp:"Le support insiste : une migration ne se limite pas à un « copier-coller » du serveur — elle nécessite une analyse complète (dépendances, performances, données, licences, réseau, RTO/RPO, compatibilité) avant de choisir le modèle de service et de préparer tests, sauvegarde et retour arrière.", srcLabel:"cf. 14 — Contexte 1 : Migrer un serveur applicatif vers Azure"},
+{comp:"CLD2", q:"Quelle erreur le support met-il en garde d'éviter lors d'une migration de serveur applicatif vers Azure ?", opts:["Faire un simple copier-coller du serveur sans étude préalable des dépendances, performances, licences et compatibilité", "Comparer le coût entre une solution IaaS et un service managé équivalent", "Prévoir le DNS, l'identité, les flux, les secrets et la supervision de la nouvelle solution", "Choisir la région et le dimensionnement adaptés au besoin réel"], correct:0, exp:"L'erreur explicitement identifiée est de traiter la migration comme un simple copier-coller technique, sans étude préalable — les autres éléments cités (comparaison de coût, DNS/identité/flux, choix de région) sont au contraire des bonnes pratiques attendues.", srcLabel:"cf. 14 — Contexte 1 : Migrer un serveur applicatif vers Azure"},
+{comp:"CLD2", q:"Des VM Azure doivent communiquer avec l'AD, le DNS et une application du siège de l'entreprise (Contexte 2 du support). Quelle démarche est attendue ?", opts:["Mettre en place un plan d'adressage sans chevauchement, un VPN site à site ou ExpressRoute selon les besoins, puis contrôler le routage, les NSG, le pare-feu, le DNS et la supervision", "Créer directement un peering entre le VNet Azure et le réseau local du siège, sans autre configuration", "Publier l'ensemble des services du siège directement sur Internet pour simplifier l'accès depuis Azure", "Attribuer les mêmes plages d'adresses IP au siège et au VNet Azure pour simplifier la configuration"], correct:0, exp:"La réponse attendue combine plan d'adressage sans chevauchement, choix de connectivité (VPN ou ExpressRoute selon le besoin), puis contrôle du routage, des NSG, du pare-feu, du DNS et de la supervision — attribuer les mêmes plages IP créerait justement un chevauchement problématique.", srcLabel:"cf. 14 — Contexte 2 : Connecter le siège à Azure"},
+{comp:"CLD2", q:"Pourquoi le support recommande-t-il d'éviter les plages IP identiques entre le site local et le VNet Azure lors d'une interconnexion (Contexte 2) ?", opts:["Parce qu'un chevauchement d'adressage empêche un routage cohérent entre les deux environnements interconnectés", "Parce que Microsoft interdit techniquement toute plage d'adresses privées dans un VNet Azure", "Parce que les plages IP identiques rendent automatiquement le VPN plus lent, sans autre conséquence", "Parce que cela n'a aucune conséquence technique, mais uniquement une conséquence esthétique dans le portail Azure"], correct:0, exp:"Un chevauchement d'adressage IP entre le site local et le VNet Azure rend le routage incohérent (impossible de distinguer les deux réseaux), ce qui empêche une interconnexion fonctionnelle — un point de vigilance explicite du support.", srcLabel:"cf. 14 — Contexte 2 : Connecter le siège à Azure"},
+{comp:"CLD2", q:"Quelle différence distingue VPN Gateway et ExpressRoute, selon la comparaison du support ?", opts:["Le VPN utilise IPsec sur Internet, tandis qu'ExpressRoute fournit une liaison privée via un opérateur mais n'est pas chiffrée par défaut", "VPN Gateway et ExpressRoute désignent exactement le même service, sous deux appellations commerciales différentes", "ExpressRoute utilise systématiquement IPsec sur Internet, contrairement au VPN Gateway", "Le VPN Gateway ne peut techniquement jamais être utilisé pour une connectivité hybride"], correct:0, exp:"La comparaison du support est directe : VPN Gateway = tunnel IPsec chiffré via Internet ; ExpressRoute = liaison privée via un opérateur télécom, plus prévisible mais non chiffrée par défaut.", srcLabel:"cf. 13 — Comparaisons à savoir expliquer"},
+{comp:"CLD2", q:"Quelle différence distingue Azure Load Balancer d'Application Gateway, selon la comparaison du support ?", opts:["Load Balancer distribue surtout en couche 4, tandis qu'Application Gateway traite les flux Web et peut intégrer un WAF", "Load Balancer et Application Gateway désignent exactement le même service Azure", "Application Gateway ne peut fonctionner qu'en couche 4, contrairement à Load Balancer", "Load Balancer intègre systématiquement un WAF, contrairement à Application Gateway"], correct:0, exp:"La comparaison du support est claire : Azure Load Balancer opère principalement en couche 4 (TCP/UDP), tandis qu'Application Gateway se concentre sur les flux Web (HTTP/HTTPS) avec une option d'intégration WAF.", srcLabel:"cf. 13 — Comparaisons à savoir expliquer"},
+
+{comp:"CLD3", q:"Comment le support décrit-il AD DS local, par rapport aux autres solutions d'identité Microsoft ?", opts:["Un annuaire de domaine traditionnel pour serveurs, postes, GPO et applications internes, utilisant Kerberos, NTLM, LDAP et le DNS intégré", "Un service d'identité exclusivement cloud, utilisant OAuth, OpenID Connect et SAML", "Un domaine managé entièrement hébergé et administré par Microsoft dans Azure", "Un service limité à la gestion des licences Microsoft 365"], correct:0, exp:"AD DS local reste l'annuaire de domaine traditionnel (Kerberos, NTLM, LDAP, DNS intégré, jonction de domaine), destiné aux serveurs, postes et applications internes — à distinguer de Microsoft Entra ID, orienté cloud.", srcLabel:"cf. 6 — Microsoft Entra ID et Active Directory"},
+{comp:"CLD3", q:"Quels protocoles et usages le support associe-t-il à Microsoft Entra ID ?", opts:["OAuth, OpenID Connect, SAML, MFA et accès conditionnel, pour Microsoft 365, Azure et les applications SaaS", "Kerberos, NTLM et LDAP, exactement comme AD DS local", "Uniquement le protocole SMB pour l'accès aux partages de fichiers", "Aucun protocole standardisé, Entra ID reposant sur des mécanismes propriétaires non documentés"], correct:0, exp:"Microsoft Entra ID s'appuie sur des protocoles d'identité modernes orientés cloud (OAuth, OpenID Connect, SAML), enrichis par MFA et accès conditionnel — un modèle distinct des protocoles historiques d'AD DS.", srcLabel:"cf. 6 — Microsoft Entra ID et Active Directory"},
+{comp:"CLD3", q:"Qu'est-ce que Microsoft Entra Domain Services, selon le support ?", opts:["Un domaine managé fourni dans Azure pour des applications ayant besoin de LDAP, Kerberos ou de jonction de domaine, dont Microsoft gère les contrôleurs de domaine", "Un simple synonyme de Microsoft Entra ID, sans aucune différence fonctionnelle", "Un service exclusivement destiné à la supervision des journaux de sécurité", "Un outil de sauvegarde des contrôleurs de domaine locaux vers Azure"], correct:0, exp:"Entra Domain Services propose un domaine managé (LDAP, Kerberos, jonction de domaine) directement dans Azure, avec des contrôleurs de domaine gérés par Microsoft — une troisième option distincte d'AD DS local et d'Entra ID pur cloud.", srcLabel:"cf. 6 — Microsoft Entra ID et Active Directory"},
+{comp:"CLD3", q:"Microsoft Entra ID est-il, selon le support, un contrôleur de domaine Active Directory simplement hébergé dans le cloud ?", opts:["Non : c'est justement l'erreur fréquente identifiée par le support — les modèles d'identité, protocoles et usages sont différents, même s'ils peuvent fonctionner ensemble", "Oui, Microsoft Entra ID est exactement un contrôleur de domaine Active Directory traditionnel, simplement hébergé dans le cloud Microsoft", "Non, car Microsoft Entra ID ne peut techniquement jamais fonctionner avec un AD DS local existant", "Oui, mais uniquement pour les organisations n'utilisant pas Microsoft 365"], correct:0, exp:"Le support corrige explicitement cette « erreur fréquente » : Entra ID n'est pas un simple AD hébergé dans le cloud, mais un modèle d'identité différent (protocoles, usages) — les deux peuvent cependant fonctionner ensemble dans une architecture hybride.", srcLabel:"cf. 6 — Erreur fréquente"},
+{comp:"CLD3", q:"Quelle différence distingue un rôle Microsoft Entra d'un rôle Azure RBAC, selon la question type du support ?", opts:["Le rôle Entra administre le répertoire et ses objets, tandis que le rôle Azure RBAC autorise des actions sur les ressources Azure à un périmètre donné", "Rôle Entra et rôle Azure RBAC désignent exactement la même chose, sous deux appellations différentes", "Le rôle Azure RBAC ne peut techniquement s'appliquer qu'aux identités, jamais aux ressources techniques", "Le rôle Entra ne concerne que la facturation des abonnements Azure"], correct:0, exp:"Cette distinction est essentielle et explicitement testée par le support : les rôles Entra gèrent le répertoire d'identités lui-même (utilisateurs, groupes), tandis que les rôles Azure RBAC autorisent des actions sur des ressources Azure à un périmètre précis (abonnement, groupe de ressources...).", srcLabel:"cf. 6 — Question : Quelle différence entre un rôle Microsoft Entra et un rôle Azure RBAC ?"},
+{comp:"CLD3", q:"Quelle confusion le support met-il en garde d'éviter concernant les rôles administratifs Microsoft ?", opts:["Confondre Administrateur général Microsoft Entra et Propriétaire d'un abonnement Azure", "Confondre Microsoft Entra ID et Azure Monitor", "Confondre Azure Backup et Azure Site Recovery", "Confondre un VNet et un groupe de ressources"], correct:0, exp:"Le support identifie précisément cette confusion : l'Administrateur général Microsoft Entra (répertoire d'identités complet) et le Propriétaire d'un abonnement Azure (ressources d'un abonnement précis) sont deux rôles à portée très différente.", srcLabel:"cf. 6 — Erreur à éviter"},
+{comp:"CLD3", type:"multi", q:"Parmi les mécanismes suivants, lesquels relèvent de la protection des identités décrite par le support ?", opts:["MFA pour les utilisateurs et particulièrement les administrateurs", "Accès conditionnel selon le risque, l'emplacement, l'application et l'état de l'appareil", "Privileged Identity Management (PIM) pour activer temporairement certains rôles privilégiés", "Le partage d'un compte administrateur unique entre plusieurs techniciens pour simplifier la gestion", "Identités managées pour éviter de stocker des mots de passe dans les applications Azure"], correct:[0,1,2,4], exp:"Le support liste MFA, accès conditionnel, RBAC Azure, PIM, comptes d'urgence protégés et identités managées comme mécanismes de protection des identités — le partage d'un compte administrateur unique contredit directement ces bonnes pratiques (traçabilité, moindre privilège).", srcLabel:"cf. 6 — Protection des identités"},
+{comp:"CLD3", q:"À quoi sert précisément Privileged Identity Management (PIM), selon le support ?", opts:["À activer temporairement certains rôles privilégiés, plutôt que de les attribuer de façon permanente", "À chiffrer automatiquement l'ensemble des communications réseau d'une organisation", "À remplacer entièrement le besoin de MFA pour les comptes administrateurs", "À sauvegarder automatiquement les identités Microsoft Entra ID vers un stockage externe"], correct:0, exp:"PIM permet une élévation de privilège temporaire et contrôlée (activation à la demande, durée limitée), plutôt qu'une attribution permanente d'un rôle sensible — une application concrète du moindre privilège dans le temps.", srcLabel:"cf. 6 — Protection des identités"},
+{comp:"CLD3", q:"Pourquoi le support recommande-t-il l'usage d'identités managées pour les applications Azure ?", opts:["Pour éviter de stocker des mots de passe ou secrets directement dans le code ou la configuration des applications", "Pour remplacer entièrement le besoin d'authentification des utilisateurs finaux de l'application", "Pour augmenter automatiquement les performances de calcul de l'application concernée", "Pour permettre à l'application de gérer elle-même les licences Microsoft 365 de l'organisation"], correct:0, exp:"Les identités managées permettent à une ressource Azure de s'authentifier auprès d'autres services sans qu'un développeur ait à stocker et gérer manuellement des secrets ou mots de passe dans le code — une réduction directe du risque de fuite de secrets.", srcLabel:"cf. 6 — Protection des identités"},
+{comp:"CLD3", q:"Que regroupe Microsoft 365, selon le support ?", opts:["Un ensemble de services SaaS : Exchange Online, SharePoint Online, OneDrive, Teams et applications associées", "Un unique service de stockage de fichiers en ligne, sans autre fonctionnalité", "Un service IaaS permettant d'héberger des machines virtuelles Windows", "Un outil exclusivement dédié à la gestion des appareils mobiles de l'entreprise"], correct:0, exp:"Microsoft 365 regroupe un ensemble de services SaaS (messagerie, collaboration, stockage, communication) — Exchange Online, SharePoint Online, OneDrive, Teams et les applications associées.", srcLabel:"cf. 7 — Microsoft 365, Intune et Windows Autopilot"},
+{comp:"CLD3", q:"À quoi servent les comptes d'urgence protégés (« break glass ») dans la protection des identités décrite par le support ?", opts:["À garantir un accès administratif de secours en cas de blocage des mécanismes habituels (MFA, accès conditionnel), tout en restant étroitement surveillés", "À remplacer purement et simplement le compte administrateur quotidien de chaque technicien", "À permettre à n'importe quel utilisateur de contourner l'accès conditionnel en cas de besoin", "À automatiser la sauvegarde des identités Microsoft Entra ID vers un stockage externe"], correct:0, exp:"Les comptes d'urgence protégés constituent un filet de sécurité pour garantir l'accès administratif si les mécanismes habituels (MFA, accès conditionnel) venaient à bloquer tous les accès légitimes — leur usage doit rester exceptionnel et étroitement surveillé, pas un compte de contournement courant.", srcLabel:"cf. 6 — Protection des identités"},
+{comp:"CLD3", q:"Quel est le rôle de Microsoft Intune, selon le support ?", opts:["La gestion cloud des appareils, applications, configurations et conformité", "La gestion exclusive des identités et des rôles RBAC au sein d'un abonnement Azure", "La supervision des métriques et journaux des ressources Azure", "La sauvegarde automatique des machines virtuelles Azure IaaS"], correct:0, exp:"Intune est la solution de gestion cloud des appareils (MDM/MAM) : applications, configurations, politiques de conformité — un pilier de l'administration moderne des postes, à distinguer de la gestion des identités (Entra ID).", srcLabel:"cf. 7 — Microsoft 365, Intune et Windows Autopilot"},
+{comp:"CLD3", q:"Que permet Windows Autopilot, selon le support ?", opts:["De préparer et configurer un poste Windows neuf ou réinitialisé, avec peu d'intervention locale", "De remplacer entièrement le besoin d'un système d'exploitation Windows sur le poste", "De sauvegarder automatiquement les données d'un poste avant sa réinitialisation", "De gérer exclusivement les licences Microsoft 365 d'une organisation"], correct:0, exp:"Windows Autopilot automatise la préparation et la configuration d'un poste Windows neuf ou réinitialisé (application du profil, jonction Entra, inscription Intune, déploiement des politiques), avec un minimum d'intervention manuelle locale.", srcLabel:"cf. 7 — Microsoft 365, Intune et Windows Autopilot"},
+{comp:"CLD3", q:"Quelle différence distingue Microsoft Entra Join de Hybrid Microsoft Entra Join, selon le support ?", opts:["Entra Join est cloud natif (l'appareil rejoint directement Microsoft Entra ID), tandis que Hybrid Join conserve l'appartenance au domaine AD DS local tout en enregistrant l'appareil dans Microsoft Entra", "Entra Join et Hybrid Entra Join désignent exactement le même mode de jonction, sous deux noms différents", "Hybrid Entra Join ne peut techniquement jamais être géré par Intune, contrairement à Entra Join", "Entra Join nécessite obligatoirement un domaine AD DS local existant, contrairement à Hybrid Join"], correct:0, exp:"Entra Join rejoint directement Microsoft Entra ID (cloud natif, sans domaine local) ; Hybrid Entra Join conserve la jonction au domaine AD DS local tout en enregistrant également l'appareil dans Entra — deux stratégies adaptées à des contextes différents.", srcLabel:"cf. 7 — Microsoft 365, Intune et Windows Autopilot"},
+{comp:"CLD3", q:"Dans le scénario pratique du support (ordinateur livré directement au salarié), que se passe-t-il au premier démarrage grâce à Windows Autopilot ?", opts:["Le profil est appliqué, l'appareil rejoint Microsoft Entra ID, s'inscrit dans Intune, et les politiques et applications prévues sont déployées", "Le poste reste totalement vierge jusqu'à l'intervention physique d'un technicien du support informatique", "L'appareil ne peut fonctionner qu'après avoir été physiquement rapporté dans les locaux de l'entreprise", "L'appareil rejoint automatiquement un domaine AD DS local, sans passer par Microsoft Entra ID"], correct:0, exp:"Le scénario illustre précisément l'automatisation Autopilot : dès le premier démarrage, le profil est appliqué, l'appareil rejoint Entra ID, s'inscrit dans Intune, et les politiques/applications prévues se déploient sans intervention physique du support.", srcLabel:"cf. 7 — Scénario pratique"},
+{comp:"CLD3", type:"multi", q:"Parmi les éléments suivants, lesquels doivent être vérifiés avant de choisir un mode de jonction (Entra Join ou Hybrid Join), selon le support ?", opts:["Les applications héritées dépendantes de l'AD local, de Kerberos ou des GPO", "L'accès aux fichiers, imprimantes et services internes", "La capacité à gérer le poste avec Intune et les politiques de sécurité modernes", "Le nombre exact de couleurs disponibles dans le thème visuel de Windows", "Les licences nécessaires pour Intune, l'accès conditionnel et les fonctions avancées"], correct:[0,1,2,4], exp:"Le support liste cinq points de vérification avant de choisir un mode de jonction : applications héritées, accès aux ressources internes, capacité de gestion Intune, dépendance réseau pendant le déploiement, et licences nécessaires — le thème visuel de Windows n'entre évidemment pas en ligne de compte.", srcLabel:"cf. 7 — À vérifier avant de choisir le mode de jonction"},
+{comp:"CLD3", q:"Quel est le rôle d'Azure Monitor, selon le support ?", opts:["Une plateforme de supervision pour métriques, journaux, traces, alertes et tableaux de bord", "Un SIEM cloud dédié exclusivement à la détection et la réponse aux menaces de sécurité", "Un outil de gestion des identités et des accès conditionnels", "Un service de sauvegarde des machines virtuelles Azure"], correct:0, exp:"Azure Monitor est la plateforme de supervision générale d'Azure : métriques, journaux, traces, alertes et tableaux de bord — orientée santé et performance des ressources, à distinguer de Sentinel (sécurité).", srcLabel:"cf. 8 — Supervision et sécurité dans l'écosystème Microsoft"},
+{comp:"CLD3", q:"Quel est le rôle de Log Analytics workspace, selon le support ?", opts:["Un espace de stockage et d'analyse des journaux, notamment interrogeable avec le langage KQL", "Un service de facturation dédié exclusivement aux abonnements Azure", "Un mécanisme de chiffrement automatique des disques managés Azure", "Un outil de gestion des rôles RBAC au sein d'un groupe de ressources"], correct:0, exp:"Log Analytics workspace stocke et permet d'analyser les journaux collectés, notamment via le langage de requête KQL (Kusto Query Language) — le socle de données exploité ensuite par Azure Monitor et Microsoft Sentinel.", srcLabel:"cf. 8 — Supervision et sécurité dans l'écosystème Microsoft"},
+{comp:"CLD3", q:"Quel est le rôle de Microsoft Sentinel, selon le support ?", opts:["Un SIEM cloud pour la corrélation, l'investigation, la recherche de menaces (hunting) et l'automatisation de réponse", "Une plateforme générique de supervision des métriques et performances des ressources Azure", "Un service exclusivement dédié à la gestion des licences Microsoft 365", "Un outil de sauvegarde des identités Microsoft Entra ID"], correct:0, exp:"Microsoft Sentinel est le SIEM cloud de Microsoft : corrélation des événements de sécurité, investigation, recherche de menaces (threat hunting) et automatisation de la réponse — orienté détection et réponse, contrairement à Azure Monitor (santé/performance).", srcLabel:"cf. 8 — Supervision et sécurité dans l'écosystème Microsoft"},
+{comp:"CLD3", q:"Quelle différence distingue Azure Monitor de Microsoft Sentinel, selon la question type du support ?", opts:["Azure Monitor supervise la santé et les performances des ressources ; Sentinel utilise notamment les journaux pour la détection et la réponse aux menaces", "Azure Monitor et Microsoft Sentinel désignent exactement le même service, sous deux noms commerciaux différents", "Microsoft Sentinel remplace entièrement toutes les fonctions d'Azure Monitor, rendant ce dernier inutile", "Azure Monitor est exclusivement dédié à la sécurité, contrairement à Microsoft Sentinel"], correct:0, exp:"Le support est explicite sur ce point, avec l'erreur à éviter associée : dire que Sentinel remplace toutes les fonctions d'Azure Monitor est incorrect — les deux services sont complémentaires, l'un pour la performance, l'autre pour la sécurité.", srcLabel:"cf. 8 — Question : Quelle différence entre Azure Monitor et Microsoft Sentinel ?"},
+{comp:"CLD3", q:"Quel est le rôle de Microsoft Defender XDR, selon le support ?", opts:["Corréler les signaux de sécurité des identités, postes, e-mails, applications et données Microsoft", "Superviser exclusivement les performances CPU et mémoire des machines virtuelles Azure", "Gérer les licences et abonnements Microsoft 365 d'une organisation", "Remplacer entièrement le besoin d'un pare-feu réseau dans une architecture Azure"], correct:0, exp:"Defender XDR corrèle les signaux de sécurité provenant de plusieurs couches (identités, postes, messagerie, applications, données) pour une détection et une réponse unifiées — complémentaire à Defender for Cloud (posture et protection des charges).", srcLabel:"cf. 8 — Supervision et sécurité dans l'écosystème Microsoft"},
+{comp:"CLD3", q:"Pourquoi le support met-il en garde sur le coût lié à la collecte de journaux dans l'écosystème Microsoft ?", opts:["Parce que la collecte de journaux peut représenter une part importante du coût, ce qui impose de choisir les sources, volumes et durées de conservation utiles", "Parce que la collecte de journaux est systématiquement gratuite, quel que soit le volume collecté", "Parce que seuls les journaux de sécurité génèrent un coût, jamais les journaux de performance", "Parce que le coût des journaux ne dépend jamais de leur durée de conservation"], correct:0, exp:"Le support alerte explicitement : la collecte de journaux (via Log Analytics notamment) peut représenter une part importante de la facture Azure, d'où la nécessité de sélectionner les sources, volumes et durées de rétention réellement utiles.", srcLabel:"cf. 8 — Coût à surveiller"},
+{comp:"CLD3", q:"Quel est le rôle d'Entra Connect ou Cloud Sync dans une architecture hybride, selon le support ?", opts:["Synchroniser ou approvisionner les identités locales vers Microsoft Entra ID selon l'architecture retenue", "Chiffrer automatiquement l'ensemble du trafic réseau entre le site local et Azure", "Sauvegarder automatiquement les contrôleurs de domaine locaux vers Azure Backup", "Remplacer entièrement le besoin d'un annuaire AD DS local existant"], correct:0, exp:"Entra Connect (ou Cloud Sync, sa variante plus légère) synchronise ou approvisionne les identités d'un AD DS local vers Microsoft Entra ID, permettant une authentification cohérente entre environnements local et cloud.", srcLabel:"cf. 9 — Infrastructure hybride et Azure Arc"},
+{comp:"CLD3", q:"Que permet Azure Arc-enabled servers, selon le support ?", opts:["Représenter et gérer dans Azure des serveurs Windows ou Linux situés localement ou dans un autre cloud", "Migrer automatiquement un serveur physique local vers une VM Azure IaaS", "Remplacer entièrement l'hyperviseur d'un serveur virtualisé local par Azure", "Héberger physiquement un serveur local directement dans un datacenter Microsoft"], correct:0, exp:"Azure Arc-enabled servers rattache des serveurs Windows ou Linux situés hors Azure (locaux ou autre cloud) pour leur appliquer une gestion, des politiques et une supervision cohérentes avec Azure — sans les migrer ni les héberger physiquement.", srcLabel:"cf. 9 — Infrastructure hybride et Azure Arc"},
+{comp:"CLD3", q:"Azure Arc héberge-t-il automatiquement un serveur local dans Azure, ou remplace-t-il son hyperviseur, selon le support ?", opts:["Non : Azure Arc n'héberge pas automatiquement le serveur dans Azure et ne remplace pas l'hyperviseur ; il rattache la machine à Azure pour la gestion, la politique, la supervision et certains services", "Oui, Azure Arc héberge automatiquement et physiquement chaque serveur rattaché directement dans un datacenter Azure", "Oui, Azure Arc remplace systématiquement l'hyperviseur local par l'hyperviseur Azure sous-jacent", "Non, car Azure Arc ne peut techniquement rattacher que des serveurs déjà hébergés dans un autre cloud public"], correct:0, exp:"Le support corrige explicitement cette confusion (« ce qu'Azure Arc ne fait pas ») : le serveur reste physiquement où il est, avec son hyperviseur d'origine — Arc ne fait que le rattacher à Azure pour bénéficier de sa gestion, ses politiques et sa supervision.", srcLabel:"cf. 9 — Ce qu'Azure Arc ne fait pas"},
+
+{comp:"CLD4", q:"Quel objectif poursuit la haute disponibilité dans l'écosystème Azure, selon le support ?", opts:["Réduire l'interruption lors d'une panne locale, par exemple via plusieurs VM réparties sur des zones avec équilibrage de charge", "Garantir qu'aucune donnée ne sera jamais perdue, quel que soit le type d'incident", "Remplacer entièrement le besoin de sauvegardes indépendantes des ressources", "Réduire uniquement le coût d'exploitation des ressources Azure, sans lien avec la disponibilité"], correct:0, exp:"La haute disponibilité vise à réduire l'interruption de service lors d'une panne locale (ex. plusieurs VM réparties sur des zones de disponibilité avec équilibrage de charge) — elle ne garantit pas l'absence de perte de données ni ne remplace la sauvegarde.", srcLabel:"cf. 10 — Disponibilité, sauvegarde et PRA"},
+{comp:"CLD4", q:"Quelle différence distingue une sauvegarde Azure Backup d'un snapshot, selon le support ?", opts:["La sauvegarde conserve des points de récupération indépendants, tandis que le snapshot reste un point rapide lié à une ressource ou un disque, sans remplacer la sauvegarde", "Sauvegarde et snapshot désignent exactement le même mécanisme, sous deux noms différents", "Un snapshot constitue à lui seul une stratégie de sauvegarde complète et suffisante", "La sauvegarde ne peut techniquement être utilisée que pour des machines virtuelles, jamais pour d'autres ressources"], correct:0, exp:"Azure Backup fournit des points de récupération réellement indépendants ; un snapshot reste un instantané rapide et lié à la ressource ou au disque d'origine (utile avant une opération risquée), sans se substituer à une véritable stratégie de sauvegarde.", srcLabel:"cf. 10 — Disponibilité, sauvegarde et PRA"},
+{comp:"CLD4", q:"À quoi sert Azure Site Recovery, dans le cadre d'un PRA (plan de reprise d'activité) ?", opts:["Reprendre après un sinistre majeur, via la réplication et un plan de basculement orchestré", "Sauvegarder quotidiennement des fichiers individuels dans un compte de stockage", "Superviser les métriques CPU et mémoire des machines virtuelles Azure", "Gérer les rôles et permissions RBAC d'un abonnement Azure"], correct:0, exp:"Azure Site Recovery orchestre la réplication continue et le plan de basculement nécessaires pour reprendre l'activité après un sinistre majeur — un outil de PRA, distinct d'Azure Backup qui restaure des données ou systèmes.", srcLabel:"cf. 10 — Disponibilité, sauvegarde et PRA"},
+{comp:"CLD4", q:"Dans l'exemple du support, à quoi correspondent un RPO de 30 minutes et un RTO de 4 heures ?", opts:["Le RPO de 30 minutes indique la perte de données maximale acceptable dans le temps, tandis que le RTO de 4 heures indique la durée maximale acceptable pour rétablir le service", "Le RPO et le RTO désignent tous deux la même durée maximale de rétablissement du service", "Le RTO de 4 heures indique la perte de données maximale acceptable, et le RPO de 30 minutes le délai de rétablissement", "Ces deux valeurs concernent exclusivement les VM Azure et jamais les services PaaS ou SaaS"], correct:0, exp:"Le RPO (Recovery Point Objective) mesure la perte de données maximale tolérée exprimée en temps (ici 30 minutes) ; le RTO (Recovery Time Objective) mesure la durée maximale acceptable pour rétablir le service (ici 4 heures) — deux indicateurs complémentaires du PRA.", srcLabel:"cf. 10 — Disponibilité, sauvegarde et PRA"},
+{comp:"CLD4", q:"Quelle différence distingue la redondance LRS de la redondance ZRS pour le stockage Azure, selon le support ?", opts:["LRS conserve des copies dans la région primaire (protection contre des pannes matérielles locales), tandis que ZRS répartit des copies synchrones sur plusieurs zones de disponibilité au sein d'une même région", "LRS et ZRS désignent exactement la même option de redondance, sous deux noms différents", "ZRS ne protège que contre une panne totale d'une région entière, contrairement à LRS", "LRS réplique systématiquement les données vers une région secondaire distante, contrairement à ZRS"], correct:0, exp:"LRS (Locally Redundant Storage) protège contre une panne matérielle locale au sein d'une même localisation ; ZRS (Zone Redundant Storage) va plus loin en répartissant des copies synchrones sur plusieurs zones de disponibilité d'une même région — une meilleure résilience locale, mais toujours limitée à une seule région.", srcLabel:"cf. 10 — Redondance du stockage Azure"},
+{comp:"CLD4", q:"Quelle différence distingue GRS de GZRS pour le stockage Azure, selon le support ?", opts:["GRS combine réplication locale dans la région primaire puis réplication asynchrone vers une région secondaire, tandis que GZRS utilise ZRS dans la région primaire avant de répliquer vers une région secondaire", "GRS et GZRS désignent exactement la même option de redondance, sous deux noms différents", "GZRS ne réplique jamais les données vers une région secondaire, contrairement à GRS", "GRS protège uniquement contre une panne locale au sein d'une même zone de disponibilité, comme LRS"], correct:0, exp:"GRS (Geo-Redundant Storage) réplique en local dans la région primaire (comme LRS) puis de façon asynchrone vers une région secondaire ; GZRS combine la résilience zonale (ZRS) dans la région primaire avec cette même réplication géographique — le niveau de redondance le plus complet parmi les quatre options.", srcLabel:"cf. 10 — Redondance du stockage Azure"},
+{comp:"CLD4", q:"Le support considère-t-il que redondance, sauvegarde et PRA répondent tous au même besoin de sécurité des données ?", opts:["Non : ils répondent à des risques différents ; une donnée répliquée peut aussi répliquer une suppression ou une corruption, d'où la nécessité de points de restauration testés", "Oui, redondance, sauvegarde et PRA répondent exactement au même besoin et sont pleinement interchangeables", "Non, car la redondance ne présente techniquement aucun risque de propagation d'erreur, contrairement à la sauvegarde", "Oui, mais uniquement pour les ressources classées comme critiques par l'organisation"], correct:0, exp:"Le « à retenir » du support reprend un principe déjà rencontré ailleurs dans le corpus : une réplication (redondance) peut propager instantanément une suppression ou une corruption — seuls des points de restauration réellement testés (sauvegarde) protègent contre ce scénario.", srcLabel:"cf. 10 — À retenir"},
+{comp:"CLD4", q:"À quelle question répond Azure RBAC, selon le support ?", opts:["Qui peut faire quoi et sur quel périmètre ?", "Les ressources respectent-elles les règles de l'entreprise ?", "Comment classer et analyser les ressources ?", "Comment éviter une suppression ou modification accidentelle ?"], correct:0, exp:"Azure RBAC répond à la question des autorisations : qui (quelle identité) peut faire quoi (quelle action) et sur quel périmètre (quelle ressource, quel groupe de ressources...) — à distinguer d'Azure Policy, qui contrôle la conformité des ressources elles-mêmes.", srcLabel:"cf. 11 — Gouvernance : RBAC, Policy, tags et verrouillage"},
+{comp:"CLD4", q:"À quelle question répond Azure Policy, selon le support ?", opts:["Les ressources respectent-elles les règles de l'entreprise, par exemple en refusant les IP publiques ou en exigeant certains tags ?", "Qui peut faire quoi et sur quel périmètre ?", "Comment appliquer une gouvernance à plusieurs abonnements à la fois ?", "Comment éviter une suppression ou modification accidentelle d'une ressource ?"], correct:0, exp:"Azure Policy évalue et impose l'état attendu des ressources (refuser des IP publiques, exiger des tags...), indépendamment de l'identité qui effectue le changement — une conformité de configuration, distincte des autorisations RBAC.", srcLabel:"cf. 11 — Gouvernance : RBAC, Policy, tags et verrouillage"},
+{comp:"CLD4", q:"Quelle différence distingue Azure RBAC d'Azure Policy, selon la question type du support ?", opts:["RBAC contrôle les autorisations des identités, tandis qu'Azure Policy évalue et impose l'état attendu des ressources, indépendamment de la personne qui effectue le changement", "Azure RBAC et Azure Policy désignent exactement le même mécanisme de gouvernance", "Azure Policy contrôle uniquement les autorisations des identités, exactement comme RBAC", "RBAC vérifie la conformité technique des ressources, tandis que Policy contrôle les autorisations"], correct:0, exp:"Le support met en garde contre l'erreur inverse (« dire que Policy remplace les rôles, ou que RBAC vérifie la conformité technique ») : RBAC = autorisations des identités ; Policy = conformité de configuration des ressources, deux mécanismes complémentaires et non interchangeables.", srcLabel:"cf. 11 — Question : Quelle différence entre Azure RBAC et Azure Policy ?"},
+{comp:"CLD4", q:"À quoi servent les tags dans la gouvernance Azure, selon le support ?", opts:["À classer et analyser les ressources, par exemple Environnement=Production, Application=ERP, Propriétaire=DSI", "À définir les autorisations précises accordées à chaque identité sur une ressource", "À chiffrer automatiquement les données stockées dans un compte de stockage", "À empêcher techniquement toute suppression accidentelle d'une ressource"], correct:0, exp:"Les tags permettent de classer et d'analyser les ressources selon des critères métier (environnement, application, propriétaire...) — un outil central pour le suivi des coûts et l'organisation, distinct du verrouillage (Resource Lock).", srcLabel:"cf. 11 — Gouvernance : RBAC, Policy, tags et verrouillage"},
+{comp:"CLD4", q:"À quoi sert un Resource Lock (verrou de ressource) tel que CanNotDelete, selon le support ?", opts:["À éviter une suppression ou modification accidentelle d'une ressource, par exemple un coffre de sauvegarde critique", "À classer et analyser les ressources selon des critères métier définis par l'organisation", "À contrôler les autorisations précises accordées à chaque identité sur une ressource", "À appliquer une gouvernance commune à l'ensemble des abonnements d'une organisation"], correct:0, exp:"Le Resource Lock (verrou), tel que CanNotDelete, protège une ressource sensible (ex. un coffre de sauvegarde) contre une suppression ou modification accidentelle — un filet de sécurité distinct des autorisations RBAC ou de la conformité Policy.", srcLabel:"cf. 11 — Gouvernance : RBAC, Policy, tags et verrouillage"},
+{comp:"CLD4", q:"À quoi servent les groupes de gestion (management groups) dans la gouvernance Azure, au-delà de leur rôle organisationnel déjà vu ?", opts:["À appliquer une gouvernance à plusieurs abonnements à la fois, par exemple des initiatives de sécurité communes à tous les abonnements de production", "À classer individuellement chaque ressource selon des tags métier précis", "À empêcher la suppression accidentelle d'une ressource isolée", "À définir uniquement le mode de facturation d'un abonnement unique"], correct:0, exp:"Les groupes de gestion permettent d'appliquer une gouvernance cohérente (politiques, initiatives de sécurité) à l'échelle de plusieurs abonnements simultanément — un niveau de gouvernance globale complémentaire aux tags, RBAC et Policy appliqués plus finement.", srcLabel:"cf. 11 — Gouvernance : RBAC, Policy, tags et verrouillage"},
+{comp:"CLD4", type:"multi", q:"Parmi les bonnes pratiques de structure gouvernance listées par le support, lesquelles sont recommandées ?", opts:["Séparer production, préproduction et test selon le niveau de risque et la gouvernance", "Appliquer les rôles au groupe plutôt qu'aux utilisateurs individuellement", "Éviter le rôle Propriétaire lorsqu'un rôle plus limité suffit", "Attribuer systématiquement le rôle Propriétaire à chaque nouvel utilisateur pour simplifier la gestion", "Utiliser des conventions de nommage et des tags cohérents"], correct:[0,1,2,4], exp:"Le support recommande de séparer les environnements, d'attribuer les rôles à des groupes plutôt qu'individuellement, d'éviter le rôle Propriétaire quand un rôle limité suffit, et d'utiliser des conventions de nommage/tags cohérentes — attribuer systématiquement le rôle Propriétaire à chaque utilisateur contredit directement le principe de moindre privilège.", srcLabel:"cf. 11 — Bonnes pratiques de structure"},
+{comp:"CLD4", q:"Face à une VM Azure surdimensionnée, quelle action pratique recommande le support pour maîtriser les coûts ?", opts:["Analyser le CPU, la mémoire, le disque, puis redimensionner la VM en conséquence", "Supprimer immédiatement la VM sans analyse préalable de son usage réel", "Ignorer le surdimensionnement tant que le budget global n'est pas dépassé", "Migrer automatiquement la VM vers un modèle de service SaaS équivalent"], correct:0, exp:"Le support recommande une analyse factuelle de la consommation réelle (CPU, mémoire, disque) avant de redimensionner la VM à la taille adaptée — plutôt qu'une suppression brutale ou une inaction jusqu'au dépassement de budget.", srcLabel:"cf. 12 — Coûts et réflexes FinOps pour un AIS"},
+{comp:"CLD4", q:"Quelle action pratique le support recommande-t-il face à une VM de laboratoire allumée en permanence ?", opts:["Planifier l'arrêt automatique ou supprimer l'environnement de laboratoire après usage", "Convertir automatiquement la VM de laboratoire en ressource de production", "Augmenter systématiquement sa taille pour anticiper de futurs besoins de test", "Ignorer ce cas, les VM de laboratoire ne générant jamais de coût significatif"], correct:0, exp:"Une VM de laboratoire allumée en permanence sans usage continu génère un coût inutile — le support recommande de planifier son arrêt automatique ou de supprimer l'environnement une fois l'usage terminé.", srcLabel:"cf. 12 — Coûts et réflexes FinOps pour un AIS"},
+{comp:"CLD4", q:"Quelle action pratique le support recommande-t-il face à des disques, snapshots ou adresses IP publiques orphelins (non attachés à une ressource active) ?", opts:["Faire un inventaire régulier des ressources non attachées pour identifier et traiter ces coûts oubliés", "Les conserver indéfiniment par précaution, sans jamais les analyser", "Les convertir automatiquement en ressources de sauvegarde permanentes", "Ignorer ce risque, les ressources orphelines ne générant techniquement aucun coût"], correct:0, exp:"Des ressources orphelines (disques, snapshots, IP non attachés) continuent à générer un coût sans apporter de valeur — le support recommande un inventaire régulier pour les identifier et les traiter.", srcLabel:"cf. 12 — Coûts et réflexes FinOps pour un AIS"},
+{comp:"CLD4", q:"Face à un volume de journaux (logs) excessif générant un coût élevé, quelle action le support recommande-t-il ?", opts:["Filtrer les sources, choisir une durée de rétention adaptée et surveiller le volume d'ingestion", "Désactiver intégralement toute journalisation pour éliminer ce coût, sans autre analyse", "Augmenter systématiquement la fréquence de collecte pour obtenir plus de détails", "Ignorer ce coût, la journalisation étant toujours gratuite dans l'écosystème Microsoft"], correct:0, exp:"Le support recommande de filtrer les sources réellement utiles, de choisir une durée de rétention adaptée au besoin, et de surveiller le volume d'ingestion — plutôt qu'une suppression totale de la journalisation, qui nuirait à la sécurité et au diagnostic.", srcLabel:"cf. 12 — Coûts et réflexes FinOps pour un AIS"},
+{comp:"CLD4", q:"Un budget Azure est configuré avec une alerte de dépassement. Coupe-t-il automatiquement les ressources concernées dans tous les scénarios, selon le support ?", opts:["Non : un budget Azure alerte sur la dépense, mais ne coupe pas automatiquement les ressources dans tous les scénarios ; une automatisation doit être conçue avec prudence", "Oui, un budget Azure coupe systématiquement et automatiquement toutes les ressources dès que le seuil est dépassé", "Non, car un budget Azure ne peut techniquement jamais générer d'alerte, quel que soit le dépassement constaté", "Oui, mais uniquement pour les ressources classées dans la famille « Calcul »"], correct:0, exp:"Le support met en garde (« Attention ») : un budget Azure se contente par défaut d'alerter sur la dépense réelle ou prévisionnelle — il ne coupe pas automatiquement les ressources sans une automatisation spécifiquement conçue à cet effet, à mettre en place avec prudence.", srcLabel:"cf. 12 — Attention"},
+{comp:"CLD4", q:"Plusieurs techniciens disposent du rôle Propriétaire sur l'abonnement Azure avec leur compte quotidien habituel (Contexte 3 du support). Quelle démarche est attendue pour sécuriser cette situation ?", opts:["Séparer les comptes, imposer MFA et accès conditionnel, réduire les rôles au minimum nécessaire, utiliser PIM pour les privilèges temporaires et journaliser les opérations", "Conserver la situation telle quelle, le rôle Propriétaire étant nécessaire pour toute action d'administration courante", "Supprimer purement et simplement tous les comptes concernés, sans proposer d'alternative de gestion", "Attribuer le rôle Propriétaire à l'ensemble des utilisateurs de l'organisation pour uniformiser les droits"], correct:0, exp:"La réponse attendue combine séparation des comptes (bureautique/admin), MFA et accès conditionnel, réduction des rôles au strict nécessaire, usage de PIM pour l'élévation temporaire de privilèges, et journalisation des opérations — pas un statu quo ni une suppression sans alternative.", srcLabel:"cf. 14 — Contexte 3 : Sécuriser les administrateurs cloud"},
+{comp:"CLD4", q:"Des salariés reçoivent des PC chez eux et doivent accéder à Microsoft 365 sans intervention physique du support (Contexte 4 du support). Quelle solution est proposée ?", opts:["Microsoft Entra Join avec Windows Autopilot et Intune, puis application des politiques, applications, conformité, MFA et accès conditionnel", "L'envoi d'un technicien à domicile pour configurer manuellement chaque poste avant utilisation", "L'utilisation exclusive d'un domaine AD DS local, sans aucun recours au cloud", "L'absence de toute politique de sécurité, pour ne pas ralentir la mise en service des postes"], correct:0, exp:"La combinaison Entra Join + Windows Autopilot + Intune permet une configuration entièrement à distance dès le premier démarrage, avec application automatique des politiques de sécurité (MFA, accès conditionnel, conformité) — sans intervention physique du support.", srcLabel:"cf. 14 — Contexte 4 : Administrer des postes distants"},
+{comp:"CLD4", q:"L'entreprise veut suivre les VM Azure, les serveurs locaux et les connexions Microsoft 365 dans un même environnement (Contexte 5 du support). Quelle démarche est proposée ?", opts:["Collecter les métriques et journaux avec Azure Monitor et Log Analytics, rattacher les serveurs locaux avec Azure Arc, puis utiliser Sentinel pour la corrélation de sécurité si le besoin le justifie", "Utiliser exclusivement un antivirus local sur chaque serveur, sans aucune centralisation cloud", "Ignorer les serveurs locaux, la supervision cloud ne pouvant techniquement pas les inclure", "Déployer Microsoft Sentinel uniquement, sans jamais utiliser Azure Monitor en complément"], correct:0, exp:"La démarche combine Azure Monitor/Log Analytics pour la collecte générale, Azure Arc pour intégrer les serveurs locaux dans cette supervision, et Sentinel en complément si un besoin de corrélation de sécurité (SIEM) le justifie réellement.", srcLabel:"cf. 14 — Contexte 5 : Centraliser les journaux et alertes"},
+{comp:"CLD4", q:"Des VM locales critiques doivent pouvoir être restaurées après un sinistre du site (Contexte 6 du support). Une sauvegarde seule suffit-elle pour constituer un PRA complet ?", opts:["Non : il faut distinguer sauvegarde et reprise, étudier à la fois Azure Backup et Azure Site Recovery, protéger les accès, tester la restauration et documenter le basculement", "Oui, une sauvegarde régulière des VM locales suffit intégralement à constituer un plan de reprise d'activité complet", "Non, car aucune solution Azure ne peut techniquement protéger des VM situées en dehors d'Azure", "Oui, à condition que la sauvegarde soit réalisée au moins une fois par heure"], correct:0, exp:"Le support distingue clairement sauvegarde (restauration de données/systèmes) et reprise (orchestration du basculement) : un PRA complet nécessite les deux — Azure Backup et Azure Site Recovery — avec des tests réguliers de restauration et de basculement, pas une simple sauvegarde isolée.", srcLabel:"cf. 14 — Contexte 6 : Sauvegarde et PRA hybride"},
+{comp:"CLD4", q:"Comment le support définit-il une Landing Zone, dans les questions rapides du jury ?", opts:["Une fondation organisée pour déployer Azure avec identité, réseau, sécurité, gouvernance et supervision cohérentes", "Un simple groupe de ressources contenant uniquement des machines virtuelles", "Une zone de disponibilité physique unique au sein d'une région Azure", "Un service exclusivement dédié à la sauvegarde des identités Microsoft Entra ID"], correct:0, exp:"La Landing Zone désigne une fondation structurée (identité, réseau, sécurité, gouvernance, supervision) préparée avant de déployer des charges de travail dans Azure — un cadre de départ cohérent plutôt qu'un simple conteneur technique.", srcLabel:"cf. 15 — Questions rapides du jury"},
+{comp:"CLD4", type:"multi", q:"Parmi les « 8 réflexes Cloud Microsoft » de la fiche finale du support, lesquels en font partie ?", opts:["Structurer", "Protéger les identités", "Maîtriser les coûts", "Ignorer les journaux pour accélérer les déploiements", "Documenter"], correct:[0,1,2,4], exp:"Les 8 réflexes du support sont : Structurer — Protéger les identités — Segmenter — Sauvegarder — Superviser — Gouverner — Maîtriser les coûts — Documenter. Ignorer les journaux pour accélérer les déploiements contredit directement le réflexe « Superviser » et « Documenter ».", srcLabel:"cf. 16 — Fiche finale de mémorisation"}
+];
+
+function isCorrectAnswer(item, ans) {
+  if (item.type === "multi") {
+    if (!Array.isArray(ans) || ans.length === 0) return false;
+    return ans.slice().sort().join(",") === item.correct.slice().sort().join(",");
+  }
+  return ans === item.correct;
+}
+
+let current = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+let locked = false;
+let multiSelected = new Set();
+
+const screenIntro = document.getElementById("screenIntro");
+const screenQuiz = document.getElementById("screenQuiz");
+const screenResults = document.getElementById("screenResults");
+const topbar = document.getElementById("topbar");
+
+document.getElementById("startBtn").addEventListener("click", () => {
+  screenIntro.classList.add("hidden");
+  screenQuiz.classList.remove("hidden");
+  topbar.classList.remove("hidden");
+  renderQuestion();
+});
+
+function renderQuestion() {
+  locked = false;
+  multiSelected = new Set();
+  const item = QUESTIONS[current];
+  const isMulti = item.type === "multi";
+  document.getElementById("compChip").textContent = item.comp;
+  document.getElementById("qNumLabel").textContent = "Q" + (current + 1) + "/" + QUESTIONS.length;
+  document.getElementById("qText").textContent = item.q;
+  document.getElementById("qHint").textContent = isMulti ? "Plusieurs réponses possibles — sélectionnez-les puis cliquez sur Valider." : "";
+  document.getElementById("progressFill").style.width = ((current) / QUESTIONS.length * 100) + "%";
+  document.getElementById("progressText").textContent = "Question " + (current + 1) + "/" + QUESTIONS.length;
+  const scoreSoFar = answers.filter((a,i) => a !== null && isCorrectAnswer(QUESTIONS[i], a)).length;
+  document.getElementById("scoreLiveText").textContent = "Score provisoire : " + scoreSoFar;
+
+  const explainBox = document.getElementById("explainBox");
+  explainBox.classList.remove("show");
+  explainBox.innerHTML = "";
+
+  const wrap = document.getElementById("optsWrap");
+  wrap.innerHTML = "";
+  const letters = ["A","B","C","D","E"];
+  item.opts.forEach((optText, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "opt";
+    btn.innerHTML = '<span class="letter">' + letters[idx] + '</span><span>' + optText + '</span>';
+    btn.addEventListener("click", () => isMulti ? toggleMulti(idx, btn) : selectAnswer(idx));
+    wrap.appendChild(btn);
+  });
+
+  const validateBtn = document.getElementById("validateBtn");
+  if (isMulti) { validateBtn.classList.remove("hidden"); validateBtn.disabled = true; }
+  else { validateBtn.classList.add("hidden"); }
+
+  document.getElementById("nextBtn").disabled = true;
+  document.getElementById("nextBtn").textContent = (current === QUESTIONS.length - 1) ? "Voir mon bilan →" : "Question suivante →";
+}
+
+function toggleMulti(idx, btn) {
+  if (locked) return;
+  if (multiSelected.has(idx)) { multiSelected.delete(idx); btn.classList.remove("selected"); }
+  else { multiSelected.add(idx); btn.classList.add("selected"); }
+  document.getElementById("validateBtn").disabled = multiSelected.size === 0;
+}
+
+document.getElementById("validateBtn").addEventListener("click", () => {
+  if (locked || multiSelected.size === 0) return;
+  locked = true;
+  const item = QUESTIONS[current];
+  answers[current] = Array.from(multiSelected);
+  const correctSet = new Set(item.correct);
+  const opts = document.querySelectorAll("#optsWrap .opt");
+  opts.forEach((el, i) => {
+    el.classList.add("disabled");
+    const wasSelected = multiSelected.has(i);
+    const isCorrectOpt = correctSet.has(i);
+    if (isCorrectOpt && wasSelected) el.classList.add("correct");
+    else if (isCorrectOpt && !wasSelected) el.classList.add("missed");
+    else if (!isCorrectOpt && wasSelected) el.classList.add("incorrect");
+  });
+  const ok = isCorrectAnswer(item, answers[current]);
+  const explainBox = document.getElementById("explainBox");
+  explainBox.innerHTML = (ok ? "<b>✓ Bonne réponse.</b> " : "<b>✗ Réponse incomplète ou incorrecte.</b> ") + item.exp + '<span class="src">' + item.srcLabel + '</span>';
+  explainBox.classList.add("show");
+  document.getElementById("validateBtn").classList.add("hidden");
+  document.getElementById("nextBtn").disabled = false;
+});
+
+function selectAnswer(idx) {
+  if (locked) return;
+  locked = true;
+  answers[current] = idx;
+  const item = QUESTIONS[current];
+  const opts = document.querySelectorAll("#optsWrap .opt");
+  opts.forEach((el, i) => {
+    el.classList.add("disabled");
+    if (i === item.correct) el.classList.add("correct");
+    if (i === idx && idx !== item.correct) el.classList.add("incorrect");
+    if (i === idx) el.classList.add("selected");
+  });
+  const explainBox = document.getElementById("explainBox");
+  explainBox.innerHTML = (idx === item.correct ? "<b>✓ Bonne réponse.</b> " : "<b>✗ Réponse incorrecte.</b> ") + item.exp + '<span class="src">' + item.srcLabel + '</span>';
+  explainBox.classList.add("show");
+  document.getElementById("nextBtn").disabled = false;
+}
+
+document.getElementById("nextBtn").addEventListener("click", () => {
+  current++;
+  if (current >= QUESTIONS.length) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+});
+
+function showResults() {
+  screenQuiz.classList.add("hidden");
+  topbar.classList.add("hidden");
+  screenResults.classList.remove("hidden");
+
+  const total = QUESTIONS.length;
+  const score = answers.filter((a,i) => isCorrectAnswer(QUESTIONS[i], a)).length;
+  const pct = Math.round(score / total * 100);
+
+  document.getElementById("scoreVal").textContent = score;
+  const circumference = 339;
+  const offset = circumference - (pct/100)*circumference;
+  document.getElementById("gaugeCircle").style.strokeDashoffset = offset;
+
+  let levelLabel, levelDesc, levelColorVar;
+  if (pct >= 90) { levelLabel = "Prêt pour le jury"; levelDesc = "Vous maîtrisez l'écosystème Cloud Microsoft (Azure, Entra, M365, hybride) au niveau attendu. Relisez uniquement vos erreurs ci-dessous."; levelColorVar = "success"; }
+  else if (pct >= 75) { levelLabel = "Bon niveau, quelques révisions ciblées"; levelDesc = "Reprenez le thème le moins bien noté, en particulier les mises en situation professionnelles."; levelColorVar = "success"; }
+  else if (pct >= 60) { levelLabel = "Niveau correct, à consolider"; levelDesc = "Plusieurs distinctions clés (IaaS/PaaS/SaaS, RBAC/Policy, Monitor/Sentinel...) restent à consolider avant l'entretien."; levelColorVar = "warning"; }
+  else if (pct >= 40) { levelLabel = "Fragile — travail de fond requis"; levelDesc = "Trop d'écarts pour se présenter sereinement. Reprenez méthodiquement chaque thème en dessous de 60% ci-dessous."; levelColorVar = "danger"; }
+  else { levelLabel = "À reprendre depuis le début"; levelDesc = "Une relecture complète et active du support est nécessaire avant tout passage."; levelColorVar = "danger"; }
+
+  const badge = document.getElementById("levelBadge");
+  badge.textContent = levelLabel;
+  badge.style.background = "var(--" + levelColorVar + "-dim, var(--surface-2))";
+  badge.style.color = "var(--" + levelColorVar + ")";
+  badge.style.border = "1px solid var(--" + levelColorVar + ")";
+  document.getElementById("levelDesc").textContent = levelDesc;
+
+  const comps = ["CLD1","CLD2","CLD3","CLD4"];
+  const compStats = {};
+  comps.forEach(c => {
+    const idxs = QUESTIONS.map((q,i) => q.comp === c ? i : -1).filter(i => i >= 0);
+    const correctCount = idxs.filter(i => isCorrectAnswer(QUESTIONS[i], answers[i])).length;
+    compStats[c] = { correct: correctCount, total: idxs.length, pct: Math.round(correctCount / idxs.length * 100) };
+  });
+
+  const barsWrap = document.getElementById("compBars");
+  barsWrap.innerHTML = "";
+  comps.forEach(c => {
+    const s = compStats[c];
+    const color = s.pct >= 75 ? "var(--success)" : s.pct >= 50 ? "var(--warning)" : "var(--danger)";
+    const row = document.createElement("div");
+    row.className = "barrow";
+    row.innerHTML = '<span class="lbl">' + c + " — " + COMP_NAMES[c] + '</span>' +
+      '<span class="track"><span class="fill" style="width:' + s.pct + '%; background:' + color + ';"></span></span>' +
+      '<span class="pct">' + s.correct + "/" + s.total + '</span>';
+    barsWrap.appendChild(row);
+  });
+
+  const sorted = comps.slice().sort((a,b) => compStats[b].pct - compStats[a].pct);
+  const strengths = sorted.filter(c => compStats[c].pct >= 65).slice(0,2);
+  const weaknesses = sorted.filter(c => compStats[c].pct < 65);
+  const strengthsList = document.getElementById("strengthsList");
+  const weaknessesList = document.getElementById("weaknessesList");
+  strengthsList.innerHTML = "";
+  weaknessesList.innerHTML = "";
+  if (strengths.length === 0) {
+    strengthsList.innerHTML = "<li>Aucun thème au-dessus de 65% pour l'instant — voir le plan de révision à droite.</li>";
+  } else {
+    strengths.forEach(c => { const li = document.createElement("li"); li.textContent = c + " — " + COMP_NAMES[c] + " (" + compStats[c].pct + "%)"; strengthsList.appendChild(li); });
+  }
+  if (weaknesses.length === 0) {
+    weaknessesList.innerHTML = "<li>Aucune faiblesse marquée — tous les thèmes sont à 65% ou plus.</li>";
+  } else {
+    weaknesses.forEach(c => { const li = document.createElement("li"); li.textContent = c + " — " + COMP_NAMES[c] + " (" + compStats[c].pct + "%)"; weaknessesList.appendChild(li); });
+  }
+
+  renderReview("all");
+  document.querySelectorAll(".filterbtn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filterbtn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderReview(btn.dataset.f);
+    });
+  });
+}
+
+function renderReview(filter) {
+  const list = document.getElementById("reviewList");
+  list.innerHTML = "";
+  const letters = ["A","B","C","D","E"];
+  QUESTIONS.forEach((item, i) => {
+    const ans = answers[i];
+    const isCorrect = isCorrectAnswer(item, ans);
+    if (filter === "wrong" && isCorrect) return;
+    if (["CLD1","CLD2","CLD3","CLD4"].includes(filter) && item.comp !== filter) return;
+    const div = document.createElement("div");
+    div.className = "reviewitem " + (isCorrect ? "right" : "wrong");
+    let yourAnswerText;
+    if (ans === null || (Array.isArray(ans) && ans.length === 0)) yourAnswerText = "(sans réponse)";
+    else if (Array.isArray(ans)) yourAnswerText = ans.slice().sort().map(x => letters[x] + ". " + item.opts[x]).join(" ; ");
+    else yourAnswerText = letters[ans] + ". " + item.opts[ans];
+    let correctText;
+    if (Array.isArray(item.correct)) correctText = item.correct.slice().sort().map(x => letters[x] + ". " + item.opts[x]).join(" ; ");
+    else correctText = letters[item.correct] + ". " + item.opts[item.correct];
+    div.innerHTML =
+      '<div class="rtop"><span class="chip">' + item.comp + (item.type === "multi" ? " · choix multiples" : "") + '</span><span class="chip">' + (isCorrect ? "Correct" : "Erreur") + '</span></div>' +
+      '<div class="rq">' + (i+1) + ". " + item.q + '</div>' +
+      '<div class="ryour" style="color:' + (isCorrect ? "var(--success)" : "var(--danger)") + '">Votre réponse : ' + yourAnswerText + '</div>' +
+      (isCorrect ? "" : '<div class="rcorrect">Bonne réponse : ' + correctText + '</div>') +
+      '<div class="rexp">' + item.exp + '</div>' +
+      '<div class="rsrc">' + item.srcLabel + '</div>';
+    list.appendChild(div);
+  });
+}
+
+document.getElementById("restartBtn").addEventListener("click", () => {
+  current = 0;
+  answers = new Array(QUESTIONS.length).fill(null);
+  screenResults.classList.add("hidden");
+  screenIntro.classList.remove("hidden");
+});
+</script>
