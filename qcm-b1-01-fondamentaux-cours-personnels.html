@@ -1,40 +1,54 @@
-<title>QCM Bloc 1 — Administrateur d'Infrastructures Sécurisées</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"><style id="nx-neon">
+/* palette néon : nuit #080812, cadres #0d0d1e/#12122a, turquoise #4af2c8, 8 couleurs de zones */
+:root{--nx-bg:#080812;--nx-panel:#0d0d1e;--nx-panel2:#12122a;--nx-accent:#4af2c8;--nx-violet:#a855f7;--nx-text:#eef4ff;--nx-body:#c8d5e0;--nx-muted:#8899aa;--nx-line:rgba(74,242,200,.16);
+--nx-band:linear-gradient(90deg,#ef4444,#f97316,#eab308,#22c55e,#06b6d4,#4af2c8,#a855f7,#ec4899)}
+html{background:#080812}
+body{background-color:#080812}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:3px;background:var(--nx-band);z-index:2147483000;pointer-events:none}
+h1,h2{font-family:"Orbitron","JetBrains Mono",ui-monospace,monospace!important;letter-spacing:.02em!important}
+h1{text-shadow:0 0 18px rgba(74,242,200,.25);font-size:clamp(28px,3.4vw,50px)!important;line-height:1.15!important}
+h2{line-height:1.3!important}
+code,pre,kbd,samp{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace!important}
+::selection{background:rgba(74,242,200,.28);color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#080812}::-webkit-scrollbar-thumb{background:#12122a;border:1px solid rgba(74,242,200,.25);border-radius:8px}
+
+</style><title>QCM Bloc 1 — Administrateur d'Infrastructures Sécurisées</title>
 <style>
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0b1413; --surface: #101c1b; --surface-2: #16211f;
-      --ink: #e7eeec; --ink-soft: #9fb0ac; --line: #24332f;
-      --accent: #3fc2b9; --accent-ink: #bff3ee; --accent-dim: #1c3a38;
-      --success: #4fbe7b; --success-dim: #16302170;
-      --danger: #e2685d; --danger-dim: #3a1c1970;
-      --warning: #e0ac55; --shadow: 0 12px 32px -16px rgba(0,0,0,.55);
+      --bg: #080812; --surface: #0d0d1e; --surface-2: #12122a;
+      --ink: #eef4ff; --ink-soft: #9aa8ba; --line: rgba(74,242,200,.16);
+      --accent: #4af2c8; --accent-ink: #d6fff3; --accent-dim: rgba(74,242,200,.14);
+      --success: #22c55e; --success-dim: rgba(34,197,94,.14);
+      --danger: #ef4444; --danger-dim: rgba(239,68,68,.14);
+      --warning: #eab308; --shadow: 0 12px 32px -16px rgba(0,0,0,.55);
     }
   }
   :root {
-    --bg: #f3f6f4; --surface: #ffffff; --surface-2: #e9edeb;
-    --ink: #142221; --ink-soft: #526460; --line: #d9e1de;
-    --accent: #0e7c86; --accent-ink: #063c42; --accent-dim: #dcefee;
-    --success: #2e8b57; --success-dim: #e3f3e8;
-    --danger: #c1443b; --danger-dim: #fbe7e5;
-    --warning: #a3701f; --shadow: 0 12px 32px -18px rgba(20,40,38,.28);
+    --bg: #080812; --surface: #0d0d1e; --surface-2: #12122a;
+    --ink: #eef4ff; --ink-soft: #9aa8ba; --line: rgba(74,242,200,.16);
+    --accent: #4af2c8; --accent-ink: #d6fff3; --accent-dim: rgba(74,242,200,.14);
+    --success: #22c55e; --success-dim: rgba(34,197,94,.14);
+    --danger: #ef4444; --danger-dim: rgba(239,68,68,.14);
+    --warning: #eab308; --shadow: 0 12px 32px -18px rgba(20,40,38,.28);
     --font-mono: ui-monospace, "Cascadia Code", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
     --font-sans: "Segoe UI", "Segoe UI Variable", "Helvetica Neue", Arial, sans-serif;
   }
   :root[data-theme="dark"] {
-    --bg: #0b1413; --surface: #101c1b; --surface-2: #16211f;
-    --ink: #e7eeec; --ink-soft: #9fb0ac; --line: #24332f;
-    --accent: #3fc2b9; --accent-ink: #bff3ee; --accent-dim: #1c3a38;
-    --success: #4fbe7b; --success-dim: #16302170;
-    --danger: #e2685d; --danger-dim: #3a1c1970;
-    --warning: #e0ac55; --shadow: 0 12px 32px -16px rgba(0,0,0,.55);
+    --bg: #080812; --surface: #0d0d1e; --surface-2: #12122a;
+    --ink: #eef4ff; --ink-soft: #9aa8ba; --line: rgba(74,242,200,.16);
+    --accent: #4af2c8; --accent-ink: #d6fff3; --accent-dim: rgba(74,242,200,.14);
+    --success: #22c55e; --success-dim: rgba(34,197,94,.14);
+    --danger: #ef4444; --danger-dim: rgba(239,68,68,.14);
+    --warning: #eab308; --shadow: 0 12px 32px -16px rgba(0,0,0,.55);
   }
   :root[data-theme="light"] {
-    --bg: #f3f6f4; --surface: #ffffff; --surface-2: #e9edeb;
-    --ink: #142221; --ink-soft: #526460; --line: #d9e1de;
-    --accent: #0e7c86; --accent-ink: #063c42; --accent-dim: #dcefee;
-    --success: #2e8b57; --success-dim: #e3f3e8;
-    --danger: #c1443b; --danger-dim: #fbe7e5;
-    --warning: #a3701f; --shadow: 0 12px 32px -18px rgba(20,40,38,.28);
+    --bg: #080812; --surface: #0d0d1e; --surface-2: #12122a;
+    --ink: #eef4ff; --ink-soft: #9aa8ba; --line: rgba(74,242,200,.16);
+    --accent: #4af2c8; --accent-ink: #d6fff3; --accent-dim: rgba(74,242,200,.14);
+    --success: #22c55e; --success-dim: rgba(34,197,94,.14);
+    --danger: #ef4444; --danger-dim: rgba(239,68,68,.14);
+    --warning: #eab308; --shadow: 0 12px 32px -18px rgba(20,40,38,.28);
   }
 
   * { box-sizing: border-box; }
