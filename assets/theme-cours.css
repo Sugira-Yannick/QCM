@@ -1,0 +1,35 @@
+/* Thème « cours » pour les QCM : seulement les couleurs et les titres des modules
+   de Cours-Admin-Systeme. Chargé après le style de la page, il ne touche pas la structure. */
+:root,:root[data-theme],:root[data-theme="dark"],:root[data-theme="light"]{
+  --bg:#f5f6fa;--surface:#ffffff;--surface-2:#eceef5;
+  --ink:#0d0d1e;--ink-soft:#5c6878;--line:rgba(13,13,30,.12);
+  --accent:#0d0d1e;--accent-ink:#ffffff;--accent-dim:rgba(74,242,200,.16);
+  --success:#15803d;--success-dim:#eaf7ef;--danger:#b91c1c;--danger-dim:#fdecec;
+  --warning:#b45309;--warning-dim:#fdf3e4;--shadow:0 14px 34px -24px rgba(13,13,30,.45);
+  --font-sans:Rajdhani,"Segoe UI",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --nx-bg:#f5f6fa;--nx-text:#0d0d1e;--nx-body:#2b3544;--nx-muted:#5c6878;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#f5f6fa;--surface:#ffffff;--surface-2:#eceef5;--ink:#0d0d1e;--ink-soft:#5c6878;--line:rgba(13,13,30,.12);
+  --accent:#0d0d1e;--accent-ink:#ffffff;--success-dim:#eaf7ef;--danger-dim:#fdecec;--warning-dim:#fdf3e4}}
+html,body{background:#f5f6fa!important;color:#2b3544}
+body{font-size:18px}
+/* titres : Orbitron noir, comme les modules de cours (sans halo néon) */
+h1,h2{color:#0d0d1e!important;text-shadow:none!important}
+h1{font-family:Orbitron,sans-serif!important;font-weight:700!important}
+h2{font-family:Rajdhani,sans-serif!important;font-weight:700!important;letter-spacing:0!important;font-size:24px}
+.eyebrow{color:#5c6878!important;font-family:"JetBrains Mono",monospace!important;letter-spacing:.5px!important}
+/* boutons principaux : noir et turquoise, comme le badge des cours */
+button.primary{background:#0d0d1e!important;color:#4af2c8!important;border-color:#0d0d1e!important}
+button.primary:disabled{opacity:.35}
+/* tuiles de thèmes : une couleur de zone chacune, comme les stations */
+.comp-tile{border-left:6px solid var(--z,#4af2c8)!important;background:#fff!important}
+.comp-tile:nth-child(8n+1){--z:#ef4444}.comp-tile:nth-child(8n+2){--z:#f97316}.comp-tile:nth-child(8n+3){--z:#eab308}.comp-tile:nth-child(8n+4){--z:#22c55e}
+.comp-tile:nth-child(8n+5){--z:#06b6d4}.comp-tile:nth-child(8n+6){--z:#a855f7}.comp-tile:nth-child(8n+7){--z:#4af2c8}.comp-tile:nth-child(8n+8){--z:#ec4899}
+.comp-tile .tag{color:#5c6878!important}
+.card{background:#fff!important;border-color:rgba(13,13,30,.10)!important}
+/* barres « Score par thème » : la span de remplissage était en ligne, donc sans largeur (défaut d'origine) */
+.barrow .fill{display:block}
+::selection{background:rgba(74,242,200,.35);color:#0d0d1e}

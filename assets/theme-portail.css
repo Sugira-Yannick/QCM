@@ -1,0 +1,36 @@
+/* Portail des QCM en clair : couleurs et titres des modules de Cours-Admin-Systeme.
+   Chargé après le style de index.html ; la mise en page reste la même. */
+:root{
+  --bg:#f5f6fa;--bg2:#ffffff;--panel:#ffffff;--panel2:#eceef5;
+  --line:rgba(13,13,30,.10);--line-strong:rgba(13,13,30,.30);
+  --text:#0d0d1e;--muted:#5c6878;--accent:#0e9f86;
+  --shadow:0 18px 44px -30px rgba(13,13,30,.45);
+  --light-surface:#ffffff;--light-line:rgba(13,13,30,.10);--light-text:#2b3544;--light-muted:#5c6878;
+  color-scheme:light;
+}
+html,body{background:#f5f6fa!important;color:#2b3544;font-family:Rajdhani,"Segoe UI",system-ui,sans-serif!important;font-size:17px}
+.hero,.panel{background:#ffffff!important;border-color:rgba(13,13,30,.10)!important}
+.hero::before,.panel::before{display:none!important}
+/* titres : Orbitron noir, sans halo */
+h1,h2,.side-title{color:#0d0d1e!important;text-shadow:none!important;letter-spacing:.01em!important}
+h1,.native-source h1{font-family:Orbitron,sans-serif!important}
+.native-source h2,.native-source h3,.side-title{font-family:Rajdhani,sans-serif!important;font-weight:700!important}
+.eyebrow{color:#5c6878!important;font-family:"JetBrains Mono",monospace!important;letter-spacing:.08em!important}
+.hero-copy,.meta{color:#5c6878!important}
+/* navigation : pastille noire pour l'élément actif, comme les boutons des cours */
+.nav a{color:#2b3544!important;background:#ffffff!important;border-color:rgba(13,13,30,.12)!important}
+.nav a:hover,.nav a.active{background:#0d0d1e!important;color:#4af2c8!important;border-color:#0d0d1e!important}
+.native-source > :where(section,article,div){background:#ffffff!important;border-color:rgba(13,13,30,.10)!important;box-shadow:none!important}
+.native-source h2{border-bottom-color:rgba(13,13,30,.10)!important}
+.native-source .badge{background:#eceef5!important;color:#2b3544!important;border-color:rgba(13,13,30,.12)!important;font-family:"JetBrains Mono",monospace}
+/* cartes de QCM : couleur de zone à gauche, comme les stations des cours */
+.native-source .modules a{background:#ffffff!important;color:#0d0d1e!important;border:1px solid rgba(13,13,30,.12)!important;border-left:6px solid var(--z,#4af2c8)!important;box-shadow:0 12px 28px -24px rgba(13,13,30,.5)!important}
+.native-source .modules a:hover{border-color:#0d0d1e!important;border-left-color:var(--z,#4af2c8)!important;color:#0d0d1e!important}
+.native-source .modules a .msub{color:#5c6878!important}
+.native-source .modules a:nth-child(8n+1){--z:#ef4444}.native-source .modules a:nth-child(8n+2){--z:#f97316}
+.native-source .modules a:nth-child(8n+3){--z:#eab308}.native-source .modules a:nth-child(8n+4){--z:#22c55e}
+.native-source .modules a:nth-child(8n+5){--z:#06b6d4}.native-source .modules a:nth-child(8n+6){--z:#a855f7}
+.native-source .modules a:nth-child(8n+7){--z:#4af2c8}.native-source .modules a:nth-child(8n+8){--z:#ec4899}
+.native-source .modules a.empty{background:#f5f6fa!important}
+code,pre{background:#eceef5!important;color:#2b3544!important}
+::selection{background:rgba(74,242,200,.35);color:#0d0d1e}
