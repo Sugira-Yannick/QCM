@@ -1,3 +1,5 @@
+![QCM du titre AIS](https://repository-images.githubusercontent.com/1489051568/4f33f7bc-19e3-4aa7-8e7e-84af683f0ba0)
+
 # QCM du titre Administrateur d'Infrastructures Sécurisées
 
 Quatorze questionnaires d'auto-évaluation, classés par bloc de compétences du titre AIS. Score final et explication pour chaque réponse.
